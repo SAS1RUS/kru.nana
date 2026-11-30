@@ -1047,9 +1047,12 @@ function setCardCollapsed(card, collapse) {
   let preview = header.querySelector('.admin-card-preview');
   if (!preview) {
     preview = document.createElement('span');
-    preview.className = 'admin-card-preview text-xs font-normal text-gray-500 dark:text-gray-400 truncate max-w-[150px] sm:max-w-[240px] ml-1.5';
+    preview.className = 'admin-card-preview text-xs font-normal text-gray-500 dark:text-gray-400 truncate flex-1 min-w-0 mx-2';
     const titleSpan = header.querySelector('span');
-    if (titleSpan) titleSpan.after(preview);
+    if (titleSpan) {
+      titleSpan.classList.add('shrink-0');
+      titleSpan.after(preview);
+    }
   }
 
   const firstInput = card.querySelector('input, textarea');
@@ -1068,14 +1071,6 @@ function setCardCollapsed(card, collapse) {
     cardBtn.title = collapse ? 'กางออก' : 'ย่อเก็บ';
   }
   card.dataset.collapsed = collapse ? '1' : '0';
-}
-
-function toggleSingleAdminCard(btn) {
-  const header = btn.closest('.flex');
-  const card = header ? header.parentElement : null;
-  if (!card) return;
-  const isCollapsed = card.dataset.collapsed === '1';
-  setCardCollapsed(card, !isCollapsed);
 }
 
 function toggleAdminSection(listId, toggleBtn) {
@@ -1121,10 +1116,11 @@ function setupAdminCollapsible() {
           btn.className = 'admin-card-toggle px-2 py-0.5 rounded bg-gray-200 dark:bg-gray-700 text-xs text-gray-600 dark:text-gray-300 hover:bg-gray-300 transition';
           btn.innerHTML = '<i class="fa-solid fa-chevron-up"></i>';
           btn.title = 'ย่อเก็บ';
-          btn.onclick = () => toggleSingleAdminCard(btn);
+          btn.onclick = () => setCardCollapsed(card, card.dataset.collapsed !== '1');
 
           const rightBox = header.lastElementChild;
           if (rightBox && rightBox.tagName === 'DIV') {
+            rightBox.classList.add('shrink-0');
             rightBox.prepend(btn);
           } else {
             header.appendChild(btn);
