@@ -290,20 +290,20 @@
       <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
         <div>
           <span class="text-primary font-semibold text-sm uppercase tracking-wider">Voices & Feedback</span>
-          <!-- ปุ่มเลือกเรียงลำดับรีวิว -->
-<div class="flex items-center justify-center gap-2 mt-4 mb-6">
-  <button id="sort-newest" onclick="setTestimonialSort('newest')"
-    class="px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-[#2C3539] text-white dark:bg-white dark:text-gray-900 shadow-sm">
-    Newest
-  </button>
-  <button id="sort-oldest" onclick="setTestimonialSort('oldest')"
-    class="px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300">
-    Oldest
-  </button>
-</div>
           <h2 class="text-3xl md:text-4xl font-bold mt-2">Testimonials</h2>
         </div>
         <div class="flex items-center gap-2">
+          <!-- ปุ่มเลือกเรียงลำดับรีวิว -->
+            <div class="flex items-center gap-1.5 mr-2">
+              <button id="sort-newest" onclick="setTestimonialSort('newest')"
+                class="px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-[#2C3539] text-white dark:bg-white dark:text-gray-900 shadow-sm">
+                Newest
+              </button>
+              <button id="sort-oldest" onclick="setTestimonialSort('oldest')"
+                class="px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300">
+                Oldest
+              </button>
+            </div>
           <button onclick="scrollCarousel('testimonials-carousel', -360)" class="w-10 h-10 rounded-full bg-white dark:bg-darkCard border border-gray-200 dark:border-gray-700 shadow-sm hover:border-primary hover:text-primary hover:scale-110 transition flex items-center justify-center"><i class="fa-solid fa-chevron-left text-sm"></i></button>
           <button onclick="scrollCarousel('testimonials-carousel', 360)" class="w-10 h-10 rounded-full bg-white dark:bg-darkCard border border-gray-200 dark:border-gray-700 shadow-sm hover:border-primary hover:text-primary hover:scale-110 transition flex items-center justify-center"><i class="fa-solid fa-chevron-right text-sm"></i></button>
         </div>
