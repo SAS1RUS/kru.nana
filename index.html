@@ -290,6 +290,17 @@
       <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
         <div>
           <span class="text-primary font-semibold text-sm uppercase tracking-wider">Voices & Feedback</span>
+          <!-- ปุ่มเลือกเรียงลำดับรีวิว -->
+<div class="flex items-center justify-center gap-2 mt-4 mb-6">
+  <button id="sort-newest" onclick="setTestimonialSort('newest')"
+    class="px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-[#2C3539] text-white dark:bg-white dark:text-gray-900 shadow-sm">
+    Newest
+  </button>
+  <button id="sort-oldest" onclick="setTestimonialSort('oldest')"
+    class="px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300">
+    Oldest
+  </button>
+</div>
           <h2 class="text-3xl md:text-4xl font-bold mt-2">Testimonials</h2>
         </div>
         <div class="flex items-center gap-2">
@@ -702,7 +713,9 @@
 
       const testGrid = document.getElementById('testimonials-carousel');
       testGrid.innerHTML = '';
-      (siteData.testimonials || defaultData.testimonials).forEach(t => {
+      const sortedTestimonials = [...(siteData.testimonials || defaultData.testimonials)];
+if (testimonialSort === 'newest') sortedTestimonials.reverse();
+sortedTestimonials.forEach(t => {
         const roleLower = String(t.role || '').toLowerCase();
         const badgeStyle = roleLower.includes('supervisor') ? 'bg-yellow-50 dark:bg-yellow-900/30 text-yellow-600 dark:text-yellow-400'
           : roleLower.includes('colleague') ? 'bg-blue-50 dark:bg-blue-900/30 text-secondary'
@@ -1007,6 +1020,23 @@ function moveCertRow(idx, dir) {
       setupScrollAnimations();
       loadFromCloud();
     });
+    let testimonialSort = 'newest';
+
+function setTestimonialSort(order) {
+  testimonialSort = order;
+
+  const btnNewest = document.getElementById('sort-newest');
+  const btnOldest = document.getElementById('sort-oldest');
+  const activeClass = "px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-[#2C3539] text-white dark:bg-white dark:text-gray-900 shadow-sm";
+  const inactiveClass = "px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300";
+
+  if (btnNewest && btnOldest) {
+    btnNewest.className = order === 'newest' ? activeClass : inactiveClass;
+    btnOldest.className = order === 'oldest' ? activeClass : inactiveClass;
+  }
+
+  renderSite(); // <-- อย่าลืมเช็กชื่อฟังก์ชันนี้ให้ตรงกับในข้อ 3 นะครับ
+}
   </script>
 </body>
 </html>
