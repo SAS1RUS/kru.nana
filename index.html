@@ -1037,6 +1037,115 @@ function setTestimonialSort(order) {
 
   renderSite(); // <-- อย่าลืมเช็กชื่อฟังก์ชันนี้ให้ตรงกับในข้อ 3 นะครับ
 }
+  // ระบบย่อ-ขยายรายการใน Admin Panel (Certificates & Testimonials)
+const collapsedAdminSections = {};
+
+function setCardCollapsed(card, collapse) {
+  const header = card.firstElementChild;
+  if (!header) return;
+
+  let preview = header.querySelector('.admin-card-preview');
+  if (!preview) {
+    preview = document.createElement('span');
+    preview.className = 'admin-card-preview text-xs font-normal text-gray-500 dark:text-gray-400 truncate max-w-[150px] sm:max-w-[240px] ml-1.5';
+    const titleSpan = header.querySelector('span');
+    if (titleSpan) titleSpan.after(preview);
+  }
+
+  const firstInput = card.querySelector('input, textarea');
+  const val = firstInput ? firstInput.value.trim() : '';
+  preview.textContent = collapse && val ? `— ${val}` : '';
+
+  Array.from(card.children).forEach((child, idx) => {
+    if (idx > 0) child.classList.toggle('hidden', collapse);
+  });
+
+  const cardBtn = header.querySelector('.admin-card-toggle');
+  if (cardBtn) {
+    cardBtn.innerHTML = collapse
+      ? '<i class="fa-solid fa-chevron-down"></i>'
+      : '<i class="fa-solid fa-chevron-up"></i>';
+    cardBtn.title = collapse ? 'กางออก' : 'ย่อเก็บ';
+  }
+  card.dataset.collapsed = collapse ? '1' : '0';
+}
+
+function toggleSingleAdminCard(btn) {
+  const header = btn.closest('.flex');
+  const card = header ? header.parentElement : null;
+  if (!card) return;
+  const isCollapsed = card.dataset.collapsed === '1';
+  setCardCollapsed(card, !isCollapsed);
+}
+
+function toggleAdminSection(listId, toggleBtn) {
+  const list = document.getElementById(listId);
+  if (!list) return;
+  const nextState = !collapsedAdminSections[listId];
+  collapsedAdminSections[listId] = nextState;
+
+  Array.from(list.children).forEach(card => setCardCollapsed(card, nextState));
+
+  toggleBtn.innerHTML = nextState
+    ? '<i class="fa-solid fa-up-right-and-down-left-from-center mr-1"></i> กางรายการทั้งหมด'
+    : '<i class="fa-solid fa-down-left-and-up-right-to-center mr-1"></i> ย่อรายการทั้งหมด';
+}
+
+function setupAdminCollapsible() {
+  const targetLists = Array.from(document.querySelectorAll('[id^="ed-"]')).filter(el =>
+    el.id.includes('cert') || el.id.includes('test')
+  );
+
+  targetLists.forEach(list => {
+    if (!document.getElementById(`toggle-btn-${list.id}`)) {
+      const bar = document.createElement('div');
+      bar.className = 'flex justify-end mb-2';
+      bar.innerHTML = `
+        <button type="button" id="toggle-btn-${list.id}" onclick="toggleAdminSection('${list.id}', this)"
+          class="px-3 py-1 rounded-lg text-xs font-semibold bg-gray-200/80 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200 transition">
+          <i class="fa-solid fa-down-left-and-up-right-to-center mr-1"></i> ย่อรายการทั้งหมด
+        </button>
+      `;
+      list.parentNode.insertBefore(bar, list);
+    }
+
+    const enhanceCards = () => {
+      const isSectionCollapsed = !!collapsedAdminSections[list.id];
+      Array.from(list.children).forEach(card => {
+        const header = card.firstElementChild;
+        if (!header) return;
+
+        if (!header.querySelector('.admin-card-toggle')) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'admin-card-toggle px-2 py-0.5 rounded bg-gray-200 dark:bg-gray-700 text-xs text-gray-600 dark:text-gray-300 hover:bg-gray-300 transition';
+          btn.innerHTML = '<i class="fa-solid fa-chevron-up"></i>';
+          btn.title = 'ย่อเก็บ';
+          btn.onclick = () => toggleSingleAdminCard(btn);
+
+          const rightBox = header.lastElementChild;
+          if (rightBox && rightBox.tagName === 'DIV') {
+            rightBox.prepend(btn);
+          } else {
+            header.appendChild(btn);
+          }
+        }
+
+        if (isSectionCollapsed) {
+          const firstInput = card.querySelector('input, textarea');
+          const isNewEmpty = firstInput && !firstInput.value.trim();
+          setCardCollapsed(card, !isNewEmpty);
+        }
+      });
+    };
+
+    enhanceCards();
+    const observer = new MutationObserver(enhanceCards);
+    observer.observe(list, { childList: true });
+  });
+}
+
+setupAdminCollapsible();
   </script>
 </body>
 </html>
