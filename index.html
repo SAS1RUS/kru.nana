@@ -1088,7 +1088,7 @@ function toggleAdminSection(listId, toggleBtn) {
 
 function setupAdminCollapsible() {
   const targetLists = Array.from(document.querySelectorAll('[id^="ed-"]')).filter(el =>
-    el.id.includes('cert') || el.id.includes('test')
+    el.id.includes('proj') || el.id.includes('cert') || el.id.includes('test')
   );
 
   targetLists.forEach(list => {
@@ -1129,8 +1129,9 @@ function setupAdminCollapsible() {
 
         if (isSectionCollapsed) {
           const firstInput = card.querySelector('input, textarea');
-          const isNewEmpty = firstInput && !firstInput.value.trim();
-          setCardCollapsed(card, !isNewEmpty);
+          const val = firstInput ? firstInput.value.trim() : '';
+          const isNewItem = !val || val === 'New Project';
+          setCardCollapsed(card, !isNewItem);
         }
       });
     };
