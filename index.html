@@ -1092,13 +1092,15 @@ function setupAdminCollapsible() {
   );
 
   targetLists.forEach(list => {
+    collapsedAdminSections[list.id] = true; // ตั้งค่าเริ่มต้นให้ย่อไว้ตลอด
+
     if (!document.getElementById(`toggle-btn-${list.id}`)) {
       const bar = document.createElement('div');
       bar.className = 'flex justify-end mb-2';
       bar.innerHTML = `
         <button type="button" id="toggle-btn-${list.id}" onclick="toggleAdminSection('${list.id}', this)"
           class="px-3 py-1 rounded-lg text-xs font-semibold bg-gray-200/80 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200 transition">
-          <i class="fa-solid fa-down-left-and-up-right-to-center mr-1"></i> ย่อรายการทั้งหมด
+          <i class="fa-solid fa-up-right-and-down-left-from-center mr-1"></i> กางรายการทั้งหมด
         </button>
       `;
       list.parentNode.insertBefore(bar, list);
