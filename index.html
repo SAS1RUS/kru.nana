@@ -276,6 +276,16 @@
           <h2 class="text-3xl md:text-4xl font-bold mt-2">Certificates & Achievements</h2>
         </div>
         <div class="flex items-center gap-2">
+          <div class="flex items-center gap-1.5 mr-2">
+              <button id="cert-sort-newest" onclick="setCertSort('newest')"
+                class="px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-[#2C3539] text-white dark:bg-white dark:text-gray-900 shadow-sm">
+                Newest
+              </button>
+              <button id="cert-sort-oldest" onclick="setCertSort('oldest')"
+                class="px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300">
+                Oldest
+              </button>
+            </div>
           <button onclick="scrollCarousel('certificates-carousel', -380)" class="w-10 h-10 rounded-full bg-white dark:bg-darkCard border border-gray-200 dark:border-gray-700 shadow-sm hover:border-primary hover:text-primary hover:scale-110 transition flex items-center justify-center"><i class="fa-solid fa-chevron-left text-sm"></i></button>
           <button onclick="scrollCarousel('certificates-carousel', 380)" class="w-10 h-10 rounded-full bg-white dark:bg-darkCard border border-gray-200 dark:border-gray-700 shadow-sm hover:border-primary hover:text-primary hover:scale-110 transition flex items-center justify-center"><i class="fa-solid fa-chevron-right text-sm"></i></button>
         </div>
@@ -673,7 +683,7 @@
 
       const certGrid = document.getElementById('certificates-carousel');
       certGrid.innerHTML = '';
-      (siteData.certificates || defaultData.certificates).forEach((c, idx) => {
+      (siteData.certificates || defaultData.certificates).slice().sort((a, b) => (window.certSort || 'newest') === 'newest' ? getCertTime(b) - getCertTime(a) : getCertTime(a) - getCertTime(b)).forEach((c, idx) => {
         const certImg = c.img || 'https://placehold.co/800x560/FFF0F5/FF85A2?text=Certificate';
         const linkBtn = (c.link && c.link !== '#') ? `<a href="${esc(c.link)}" target="_blank" class="text-xs font-semibold text-secondary hover:underline inline-flex items-center gap-1">Verify <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a>` : '';
         certGrid.innerHTML += `
@@ -681,7 +691,7 @@
             <div onclick="previewCert(${idx})" class="relative h-52 bg-gray-50 dark:bg-gray-900 overflow-hidden cursor-pointer group border-b border-gray-100 dark:border-gray-800">
               <img src="${esc(certImg)}" alt="${esc(c.title)}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
               <div class="absolute top-3 left-3 flex gap-1.5">
-                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/90 text-gray-800 shadow-sm">${esc(c.year || '2026')}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/90 text-gray-800 shadow-sm">${esc(formatCertDate(c) || '2026')}</span>
                 <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-primary text-white shadow-sm">${esc(c.type || 'Certificate')}</span>
               </div>
               <div class="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition duration-300 flex items-center justify-center">
@@ -861,10 +871,11 @@ function moveCertRow(idx, dir) {
           <div class="p-3 rounded-xl bg-gray-50 dark:bg-gray-800 space-y-2 border dark:border-gray-700">
             <div class="flex justify-between items-center"><span class="text-xs font-bold text-gray-500">Certificate #${idx + 1}</span><div class="flex items-center gap-1.5"><button type="button" onclick="moveCertRow(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="px-2 py-0.5 rounded bg-gray-200 dark:bg-gray-700 text-xs disabled:opacity-30" title="เลื่อนขึ้น"><i class="fa-solid fa-arrow-up"></i></button><button type="button" onclick="moveCertRow(${idx}, 1)" ${idx === siteData.certificates.length - 1 ? 'disabled' : ''} class="px-2 py-0.5 rounded bg-gray-200 dark:bg-gray-700 text-xs disabled:opacity-30" title="เลื่อนลง"><i class="fa-solid fa-arrow-down"></i></button><button onclick="removeCertRow(${idx})" class="text-xs text-red-500 hover:underline">Remove</button></div></div>
             <input value="${esc(c.title)}" onchange="siteData.certificates[${idx}].title=this.value" placeholder="Certificate / Award Title" class="w-full p-1.5 rounded border text-xs dark:bg-gray-900 dark:border-gray-700">
-            <div class="grid sm:grid-cols-3 gap-2">
-              <input value="${esc(c.issuer)}" onchange="siteData.certificates[${idx}].issuer=this.value" placeholder="Issuer" class="p-1.5 rounded border text-xs dark:bg-gray-900 dark:border-gray-700">
-              <input value="${esc(c.year)}" onchange="siteData.certificates[${idx}].year=this.value" placeholder="Year" class="p-1.5 rounded border text-xs dark:bg-gray-900 dark:border-gray-700">
-              <input value="${esc(c.type)}" onchange="siteData.certificates[${idx}].type=this.value" placeholder="Type" class="p-1.5 rounded border text-xs dark:bg-gray-900 dark:border-gray-700">
+            <div class="grid sm:grid-cols-4 gap-2">
+              <input value="${esc(c.issuer)}" onchange="siteData.certificates[${idx}].issuer=this.value" placeholder="Issuer" class="p-1.5 rounded-lg border dark:bg-gray-900 dark:border-gray-700 text-xs">
+              <input type="date" value="${esc(c.date || '')}" onchange="siteData.certificates[${idx}].date=this.value; if(this.value){ siteData.certificates[${idx}].year=this.value.slice(0,4); this.nextElementSibling.value=this.value.slice(0,4); }" title="Date Issued" class="p-1.5 rounded-lg border dark:bg-gray-900 dark:border-gray-700 text-xs">
+              <input value="${esc(c.year)}" onchange="siteData.certificates[${idx}].year=this.value" placeholder="Year" class="p-1.5 rounded-lg border dark:bg-gray-900 dark:border-gray-700 text-xs">
+              <input value="${esc(c.type)}" onchange="siteData.certificates[${idx}].type=this.value" placeholder="Type" class="p-1.5 rounded-lg border dark:bg-gray-900 dark:border-gray-700 text-xs">
             </div>
             <input value="${esc(c.img)}" onchange="siteData.certificates[${idx}].img=this.value" placeholder="Certificate Image URL" class="w-full p-1.5 rounded border text-xs dark:bg-gray-900 dark:border-gray-700">
             <input value="${esc(c.link)}" onchange="siteData.certificates[${idx}].link=this.value" placeholder="Verification / Drive Link (Optional)" class="w-full p-1.5 rounded border text-xs dark:bg-gray-900 dark:border-gray-700">
@@ -1156,6 +1167,39 @@ function setupAdminCollapsible() {
 }
 
 setupAdminCollapsible();
+    function getCertTime(c) {
+  if (c.date) {
+    const [y, m, d] = c.date.split('-').map(Number);
+    return new Date(y, m - 1, d).getTime();
+  }
+  let y = parseInt(c.year, 10) || 0;
+  if (y > 2400) y -= 543;
+  return new Date(y, 0, 1).getTime();
+}
+
+function formatCertDate(c) {
+  if (!c.date) return c.year || '';
+  const [y, m, d] = c.date.split('-').map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric'
+  });
+}
+
+function setCertSort(order) {
+  window.certSort = order;
+  const btnNewest = document.getElementById('cert-sort-newest');
+  const btnOldest = document.getElementById('cert-sort-oldest');
+  const activeClass = "px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-[#2C3539] text-white dark:bg-white dark:text-gray-900 shadow-sm";
+  const inactiveClass = "px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300";
+
+  if (btnNewest && btnOldest) {
+    btnNewest.className = order === 'newest' ? activeClass : inactiveClass;
+    btnOldest.className = order === 'oldest' ? activeClass : inactiveClass;
+  }
+  renderSite();
+}
   </script>
 </body>
 </html>
