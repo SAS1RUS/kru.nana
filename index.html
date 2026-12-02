@@ -643,6 +643,41 @@
       });
     }
 
+    var certSort = 'newest';
+
+function getCertTime(c) {
+  if (c.date) {
+    const [y, m, d] = c.date.split('-').map(Number);
+    return new Date(y, m - 1, d).getTime();
+  }
+  let y = parseInt(c.year, 10) || 0;
+  if (y > 2400) y -= 543;
+  return new Date(y, 0, 1).getTime();
+}
+
+function formatCertDate(c) {
+  if (!c.date) return c.year || '';
+  const [y, m, d] = c.date.split('-').map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric'
+  });
+}
+
+function setCertSort(order) {
+  certSort = order;
+  const btnNewest = document.getElementById('cert-sort-newest');
+  const btnOldest = document.getElementById('cert-sort-oldest');
+  const activeClass = "px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-[#2C3539] text-white dark:bg-white dark:text-gray-900 shadow-sm";
+  const inactiveClass = "px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300";
+
+  if (btnNewest && btnOldest) {
+    btnNewest.className = order === 'newest' ? activeClass : inactiveClass;
+    btnOldest.className = order === 'oldest' ? activeClass : inactiveClass;
+  }
+  renderSite();
+}
     function renderSite() {
       document.getElementById('nav-brand').textContent = siteData.name;
       document.getElementById('hero-name').textContent = siteData.heroName || "Nana.";
@@ -1193,19 +1228,6 @@ function formatCertDate(c) {
   });
 }
 
-function setCertSort(order) {
-  certSort = order;
-  const btnNewest = document.getElementById('cert-sort-newest');
-  const btnOldest = document.getElementById('cert-sort-oldest');
-  const activeClass = "px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-[#2C3539] text-white dark:bg-white dark:text-gray-900 shadow-sm";
-  const inactiveClass = "px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300";
-
-  if (btnNewest && btnOldest) {
-    btnNewest.className = order === 'newest' ? activeClass : inactiveClass;
-    btnOldest.className = order === 'oldest' ? activeClass : inactiveClass;
-  }
-  renderSite();
-}
   </script>
 </body>
 </html>
