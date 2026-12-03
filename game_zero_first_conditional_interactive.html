@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zero & First Conditional: Compare & Master (Grade 9)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka & Nunito for vibrant, friendly educational look -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tone.js for sound effects (no external audio files needed) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #FFDEE9 0%, #B5FFFC 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+        /* Custom 3D Button Effects */
+        .btn-3d {
+            transition: all 0.15s ease;
+            box-shadow: 0 6px 0 rgba(0,0,0,0.18);
+        }
+        .btn-3d:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 0 rgba(0,0,0,0.18);
+        }
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 rgba(0,0,0,0.18);
+        }
+        /* Puzzle Card Styling */
+        .puzzle-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            border: 4px solid #ffffff;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+        }
+        /* Animations */
+        @keyframes bounceIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            60% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); }
+        }
+        .animate-bounce-in {
+            animation: bounceIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(255,255,255,0.4); }
+        ::-webkit-scrollbar-thumb { background: #FF6B6B; border-radius: 10px; }
+    </style>
+</head>
+<body class="text-slate-800 pb-12">
+
+    <!-- Top Navigation / Header -->
+    <header class="sticky top-0 z-50 bg-white/85 backdrop-blur-md shadow-sm border-b-4 border-amber-400">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-rose-500 to-amber-400 flex items-center justify-center text-white text-2xl shadow-md transform -rotate-3">
+                    <i class="fa-solid fa-puzzle-piece"></i>
+                </div>
+                <div>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-700">Grade 9 • Basic English</span>
+                        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700"><i class="fa-solid fa-chalkboard-user mr-1"></i>Presented by Miss Sasirus Rukchart (T. Nana)</span>
+                    </div>
+                    <h1 class="text-xl sm:text-2xl font-bold text-slate-800 leading-tight mt-0.5">Zero vs. First Conditional</h1>
+                </div>
+            </div>
+
+            <!-- Mode Switcher & Sound Toggle -->
+            <div class="flex items-center gap-2">
+                <button id="soundToggle" onclick="toggleSound()" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition" title="Toggle Sound Effects">
+                    <i id="soundIcon" class="fa-solid fa-volume-high text-lg"></i>
+                </button>
+                <div class="bg-slate-100 p-1.5 rounded-2xl flex gap-1">
+                    <button id="tabLearn" onclick="switchTab('learn')" class="px-4 py-2 rounded-xl font-display font-semibold text-sm sm:text-base transition bg-amber-400 text-slate-900 shadow-sm">
+                        <i class="fa-solid fa-book-open mr-1.5"></i>Learn
+                    </button>
+                    <button id="tabGame" onclick="switchTab('game')" class="px-4 py-2 rounded-xl font-display font-semibold text-sm sm:text-base transition text-slate-600 hover:text-slate-900">
+                        <i class="fa-solid fa-gamepad mr-1.5"></i>Play Game
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-5xl mx-auto px-4 mt-6 sm:mt-8">
+
+        <!-- ==================== SECTION 1: INTERACTIVE LESSON ==================== -->
+        <section id="learnSection" class="space-y-8 animate-bounce-in">
+            
+            <!-- Hero Banner / Comparison Header -->
+            <div class="puzzle-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+                <!-- Decorative background blobs -->
+                <div class="absolute -top-10 -right-10 w-40 h-40 bg-yellow-300 rounded-full opacity-30 pointer-events-none"></div>
+                <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-pink-300 rounded-full opacity-30 pointer-events-none"></div>
+
+                <div class="text-center max-w-3xl mx-auto">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-indigo-100 text-indigo-700 font-bold text-sm mb-3">
+                        <i class="fa-solid fa-scale-balanced mr-1"></i> Spot the Difference & Avoid Confusion!
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-800 mb-3">
+                        <span class="text-sky-600">Zero Conditional</span> vs. <span class="text-rose-500">First Conditional</span>
+                    </h2>
+                    <p class="text-slate-600 text-base sm:text-lg">
+                        Both start with <strong>"If + Present Simple"</strong>, so look closely at the <strong>Result Clause</strong> to tell them apart!
+                    </p>
+                </div>
+
+                <!-- Side-by-Side Comparison Cards -->
+                <div class="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- ZERO CONDITIONAL CARD -->
+                    <div class="rounded-3xl bg-gradient-to-br from-sky-50 to-blue-100 border-4 border-sky-300 p-6 shadow-md flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-3.5 py-1 rounded-full bg-sky-600 text-white font-display font-bold text-sm tracking-wide">
+                                    0 • ZERO CONDITIONAL
+                                </span>
+                                <span class="text-2xl">🔬🌍</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-sky-900 mb-2">100% True Facts, Habits & Science</h3>
+                            <p class="text-sm text-sky-800 mb-4">
+                                Used when the result <strong>ALWAYS happens</strong> every time the condition is met (general truths, scientific facts, routines).
+                            </p>
+
+                            <!-- Formula Visual -->
+                            <div class="bg-white rounded-2xl p-3.5 border-2 border-sky-200 mb-4 text-center shadow-sm">
+                                <div class="text-xs font-extrabold uppercase text-slate-400 mb-1">Structure</div>
+                                <div class="font-display font-bold text-base sm:text-lg text-slate-800">
+                                    If + <span class="text-amber-600">S + V.1</span> , <span class="text-sky-600 underline decoration-wavy">S + V.1</span>
+                                </div>
+                                <div class="text-xs font-bold text-sky-600 mt-1">(Present Simple + Present Simple)</div>
+                            </div>
+                        </div>
+
+                        <!-- Example Box -->
+                        <div class="bg-white/80 rounded-2xl p-4 border border-sky-200">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-xs font-extrabold text-sky-700 uppercase">Example (Always True)</span>
+                                <button onclick="speakSentence('If you heat ice, it melts.')" class="w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center transition" title="Listen">
+                                    <i class="fa-solid fa-volume-high text-xs"></i>
+                                </button>
+                            </div>
+                            <p class="font-display font-bold text-lg text-slate-800">
+                                "If you <span class="text-amber-600">heat</span> ice, it <span class="text-sky-600 bg-sky-100 px-1.5 rounded">melts</span>."
+                            </p>
+                            <p class="text-xs text-slate-500 mt-1">💡 Tip: You can replace <strong>"If"</strong> with <strong>"When"</strong> and it still makes sense!</p>
+                        </div>
+                    </div>
+
+                    <!-- FIRST CONDITIONAL CARD -->
+                    <div class="rounded-3xl bg-gradient-to-br from-rose-50 to-amber-50 border-4 border-rose-300 p-6 shadow-md flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-3.5 py-1 rounded-full bg-rose-500 text-white font-display font-bold text-sm tracking-wide">
+                                    1 • FIRST CONDITIONAL
+                                </span>
+                                <span class="text-2xl">🔮🚀</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-rose-900 mb-2">Specific Future Possibilities</h3>
+                            <p class="text-sm text-rose-800 mb-4">
+                                Used for a <strong>specific situation in the future</strong> that is likely to happen (predictions, promises, warnings).
+                            </p>
+
+                            <!-- Formula Visual -->
+                            <div class="bg-white rounded-2xl p-3.5 border-2 border-rose-200 mb-4 text-center shadow-sm">
+                                <div class="text-xs font-extrabold uppercase text-slate-400 mb-1">Structure</div>
+                                <div class="font-display font-bold text-base sm:text-lg text-slate-800">
+                                    If + <span class="text-amber-600">S + V.1</span> , <span class="text-teal-600 underline decoration-wavy">S + will + V.1</span>
+                                </div>
+                                <div class="text-xs font-bold text-teal-600 mt-1">(Present Simple + Future Simple)</div>
+                            </div>
+                        </div>
+
+                        <!-- Example Box -->
+                        <div class="bg-white/80 rounded-2xl p-4 border border-rose-200">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-xs font-extrabold text-rose-700 uppercase">Example (Specific Future)</span>
+                                <button onclick="speakSentence('If it rains tomorrow, I will stay home.')" class="w-8 h-8 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-700 flex items-center justify-center transition" title="Listen">
+                                    <i class="fa-solid fa-volume-high text-xs"></i>
+                                </button>
+                            </div>
+                            <p class="font-display font-bold text-lg text-slate-800">
+                                "If it <span class="text-amber-600">rains</span> tomorrow, I <span class="text-teal-600 bg-teal-100 px-1.5 rounded">will stay</span> home."
+                            </p>
+                            <p class="text-xs text-slate-500 mt-1">💡 Tip: Look for future time clues like <strong>tomorrow, tonight, next week</strong>!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Formula Clicker (Quick Memory Trick) -->
+                <div class="mt-6 bg-amber-50 border-2 border-dashed border-amber-400 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <div id="formulaTip" class="text-slate-700 font-medium text-sm sm:text-base text-center sm:text-left">
+                        <i class="fa-solid fa-lightbulb text-amber-500 mr-2"></i>
+                        <span><strong>Golden Rule:</strong> Never put <strong>"will"</strong> inside the <strong>If-clause</strong>! Tap a button to compare:</span>
+                    </div>
+                    <div class="flex gap-2 shrink-0">
+                        <button onclick="highlightPart('zero')" class="px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs transition">Zero Trick</button>
+                        <button onclick="highlightPart('first')" class="px-3.5 py-1.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-xs transition">First Trick</button>
+                        <button onclick="highlightPart('trap')" class="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs transition">Common Trap!</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Same Situation, Different Meaning! (Head-to-Head Comparison) -->
+            <div class="puzzle-card rounded-3xl p-6 sm:p-8 border-t-8 border-indigo-500">
+                <div class="text-center mb-6">
+                    <h3 class="text-2xl font-bold text-slate-800">
+                        <i class="fa-solid fa-magnifying-glass text-indigo-500 mr-2"></i>Compare Side-by-Side: Habit vs. Future Plan
+                    </h3>
+                    <p class="text-slate-600 text-sm mt-1">See how changing just one word changes the meaning from a general habit to a specific future event!</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- Pair 1 -->
+                    <div class="bg-sky-50/80 rounded-2xl p-5 border-2 border-sky-200">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-2.5 py-0.5 rounded-lg bg-sky-600 text-white font-bold text-xs">ZERO • Always / Habit</span>
+                            <button onclick="speakSentence('If I drink coffee at night, I do not sleep well.')" class="text-sky-600 hover:text-sky-800"><i class="fa-solid fa-volume-high"></i></button>
+                        </div>
+                        <p class="font-display font-bold text-lg text-slate-800 mb-2">
+                            "If I <span class="text-amber-600">drink</span> coffee at night, I <span class="text-sky-600 underline">don't sleep</span> well."
+                        </p>
+                        <p class="text-xs text-slate-600">👉 Meaning: This happens <strong>every time</strong> I drink coffee at night (general fact about my body).</p>
+                    </div>
+
+                    <div class="bg-rose-50/80 rounded-2xl p-5 border-2 border-rose-200">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-2.5 py-0.5 rounded-lg bg-rose-500 text-white font-bold text-xs">FIRST • Tonight / Specific</span>
+                            <button onclick="speakSentence('If I drink coffee tonight, I will not sleep well.')" class="text-rose-600 hover:text-rose-800"><i class="fa-solid fa-volume-high"></i></button>
+                        </div>
+                        <p class="font-display font-bold text-lg text-slate-800 mb-2">
+                            "If I <span class="text-amber-600">drink</span> coffee tonight, I <span class="text-teal-600 underline">won't sleep</span> well."
+                        </p>
+                        <p class="text-xs text-slate-600">👉 Meaning: Talking specifically about <strong>tonight</strong> and its future consequence.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Zero vs. First Sentence Classifier & Mixer -->
+            <div class="puzzle-card rounded-3xl p-6 sm:p-8 border-4 border-indigo-200">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                    <div>
+                        <h3 class="text-2xl font-bold text-indigo-900 flex items-center gap-2">
+                            <i class="fa-solid fa-wand-magic-sparkles text-indigo-500"></i> Zero vs. First Sentence Lab
+                        </h3>
+                        <p class="text-slate-600 text-sm">Switch between a <strong>General Fact (Zero)</strong> and a <strong>Future Event (First)</strong> to see the verb change!</p>
+                    </div>
+                    <span class="px-3 py-1 bg-indigo-100 text-indigo-700 rounded-xl text-xs font-bold self-start">Interactive Lab</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                    <div>
+                        <label class="block text-xs font-extrabold uppercase text-amber-600 mb-2">1. Choose a Situation (10 Examples)</label>
+                        <select id="mixerIf" onchange="updateMixer()" class="w-full p-3.5 rounded-2xl bg-amber-50 border-2 border-amber-300 font-bold text-slate-800 focus:outline-none focus:border-amber-500">
+                            <option value="0">1. If you mix red and blue paint,</option>
+                            <option value="1">2. If you don't water plants,</option>
+                            <option value="2">3. If Sara studies hard for tomorrow's test,</option>
+                            <option value="3">4. If it rains this afternoon,</option>
+                            <option value="4">5. If you heat ice to room temperature,</option>
+                            <option value="5">6. If Tom eats too much spicy food,</option>
+                            <option value="6">7. If we miss the 7:30 AM school bus,</option>
+                            <option value="7">8. If you press this red button,</option>
+                            <option value="8">9. If babies are hungry or sleepy,</option>
+                            <option value="9">10. If I have enough free time tonight,</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold uppercase text-indigo-600 mb-2">2. Choose the Type of Result</label>
+                        <select id="mixerType" onchange="updateMixer()" class="w-full p-3.5 rounded-2xl bg-indigo-50 border-2 border-indigo-300 font-bold text-slate-800 focus:outline-none focus:border-indigo-500">
+                            <option value="zero">Zero Conditional (S + V.1 • Always True)</option>
+                            <option value="first">First Conditional (S + will + V.1 • Future)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Mixer Output Display -->
+                <div id="mixerBox" class="bg-gradient-to-r from-sky-600 to-indigo-600 rounded-2xl p-6 text-white text-center shadow-inner transition-all duration-300 relative">
+                    <div class="flex items-center justify-center gap-2 mb-2">
+                        <div id="mixerBadge" class="inline-block px-3 py-0.5 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider">
+                            Zero Conditional • Scientific Fact
+                        </div>
+                        <button onclick="speakMixerSentence()" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/35 text-white flex items-center justify-center transition" title="Listen to Sentence">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+                    <p id="mixerOutput" class="text-xl sm:text-2xl font-display font-bold tracking-wide">
+                        "If you mix red and blue paint, you get purple."
+                    </p>
+                    <div id="mixerFeedback" class="mt-2 text-xs sm:text-sm text-sky-100 font-medium">
+                        <i class="fa-solid fa-circle-check text-emerald-300 mr-1"></i> Both verbs are in Present Simple (mix → get) because this is always true!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Call to Action to Start Game -->
+            <div class="text-center pt-2">
+                <button onclick="switchTab('game')" class="btn-3d px-8 py-4 rounded-2xl bg-gradient-to-r from-sky-500 via-rose-500 to-amber-500 text-white font-display font-bold text-xl tracking-wide inline-flex items-center gap-3">
+                    <span>Ready? Test Zero vs. First in the Game!</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 2: INTERACTIVE PRACTICE GAME ==================== -->
+        <section id="gameSection" class="hidden animate-bounce-in">
+            
+            <!-- Game Start Screen -->
+            <div id="gameIntro" class="puzzle-card rounded-3xl p-8 sm:p-10 text-center max-w-2xl mx-auto">
+                <div class="w-24 h-24 mx-auto mb-5 rounded-3xl bg-gradient-to-br from-sky-400 via-rose-500 to-amber-400 flex items-center justify-center text-white text-5xl shadow-lg transform rotate-3">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-800 mb-3">Zero vs. First Challenge!</h2>
+                <p class="text-slate-600 text-base sm:text-lg mb-6">
+                    Can you tell the difference between <strong>always-true facts (Zero)</strong> and <strong>future possibilities (First)</strong>? Complete <strong>20 challenges</strong> without getting tricked!
+                </p>
+
+                <div class="grid grid-cols-3 gap-3 mb-8 text-left">
+                    <div class="bg-amber-50 p-3.5 rounded-2xl border-2 border-amber-200">
+                        <div class="text-amber-600 font-bold text-lg"><i class="fa-solid fa-list-check"></i> 20</div>
+                        <div class="text-xs font-bold text-slate-600">Mixed Questions</div>
+                    </div>
+                    <div class="bg-rose-50 p-3.5 rounded-2xl border-2 border-rose-200">
+                        <div class="text-rose-600 font-bold text-lg"><i class="fa-solid fa-heart"></i> 5</div>
+                        <div class="text-xs font-bold text-slate-600">Lives</div>
+                    </div>
+                    <div class="bg-sky-50 p-3.5 rounded-2xl border-2 border-sky-200">
+                        <div class="text-sky-600 font-bold text-lg"><i class="fa-solid fa-bolt"></i> +100</div>
+                        <div class="text-xs font-bold text-slate-600">Points / Hit</div>
+                    </div>
+                </div>
+
+                <button onclick="startGame()" class="btn-3d w-full sm:w-auto px-10 py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold text-xl">
+                    <i class="fa-solid fa-play mr-2"></i> Start Challenge
+                </button>
+            </div>
+
+            <!-- Active Gameplay Container -->
+            <div id="gamePlay" class="hidden max-w-3xl mx-auto space-y-5">
+                <!-- HUD (Heads-Up Display) -->
+                <div class="puzzle-card rounded-2xl px-5 py-3.5 flex items-center justify-between gap-4">
+                    <!-- Lives -->
+                    <div class="flex items-center gap-1" id="livesDisplay">
+                        <i class="fa-solid fa-heart text-rose-500 text-lg"></i>
+                        <i class="fa-solid fa-heart text-rose-500 text-lg"></i>
+                        <i class="fa-solid fa-heart text-rose-500 text-lg"></i>
+                        <i class="fa-solid fa-heart text-rose-500 text-lg"></i>
+                        <i class="fa-solid fa-heart text-rose-500 text-lg"></i>
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div class="flex-1 max-w-xs">
+                        <div class="flex justify-between text-xs font-bold text-slate-500 mb-1">
+                            <span>Question <span id="qCurrent">1</span>/20</span>
+                            <span id="streakBadge" class="text-amber-600 hidden"><i class="fa-solid fa-fire"></i> Streak!</span>
+                        </div>
+                        <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+                            <div id="progressBar" class="h-full bg-gradient-to-r from-sky-400 via-rose-500 to-amber-400 transition-all duration-300" style="width: 5%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Score -->
+                    <div class="bg-amber-100 text-amber-800 px-3.5 py-1.5 rounded-xl font-display font-bold text-lg">
+                        <i class="fa-solid fa-star text-amber-500 mr-1"></i><span id="scoreDisplay">0</span>
+                    </div>
+                </div>
+
+                <!-- Question Card -->
+                <div id="questionCard" class="puzzle-card rounded-3xl p-6 sm:p-8 relative">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <span id="qTypeBadge" class="px-3.5 py-1 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs uppercase tracking-wider">
+                            Multiple Choice
+                        </span>
+                        <span class="text-xs font-bold text-slate-400">Zero (V.1) vs. First (will + V.1)</span>
+                    </div>
+
+                    <!-- Question Prompt -->
+                    <h3 id="qPrompt" class="text-xl sm:text-2xl font-display font-bold text-slate-800 mb-6 leading-snug">
+                        Loading question...
+                    </h3>
+
+                    <!-- Mode A: Multiple Choice Options -->
+                    <div id="mcOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <!-- Buttons injected via JS -->
+                    </div>
+
+                    <!-- Mode B: Sentence Unscrambler (Word Puzzle) -->
+                    <div id="builderArea" class="hidden space-y-5">
+                        <!-- Answer Drop Zone -->
+                        <div class="min-h-[76px] p-4 rounded-2xl bg-slate-100 border-2 border-dashed border-indigo-300 flex flex-wrap items-center gap-2" id="selectedWordsZone">
+                            <span class="text-slate-400 text-sm font-medium italic">Tap words below to build the sentence...</span>
+                        </div>
+
+                        <!-- Available Word Bank -->
+                        <div class="flex flex-wrap justify-center gap-2.5" id="wordBankZone">
+                            <!-- Word tiles injected via JS -->
+                        </div>
+
+                        <div class="flex justify-center gap-3 pt-2">
+                            <button onclick="clearBuilder()" class="px-5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-sm transition">
+                                <i class="fa-solid fa-rotate-left mr-1"></i> Reset
+                            </button>
+                            <button id="checkBuilderBtn" onclick="checkBuilderAnswer()" class="btn-3d px-7 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold text-base">
+                                Check Sentence <i class="fa-solid fa-check ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Feedback Banner (Hidden until answered) -->
+                    <div id="feedbackBox" class="hidden mt-6 p-4 rounded-2xl border-2 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div class="flex items-start gap-3">
+                            <div id="feedbackIcon" class="text-2xl mt-0.5"></div>
+                            <div>
+                                <h4 id="feedbackTitle" class="font-display font-bold text-lg"></h4>
+                                <p id="feedbackText" class="text-sm opacity-90"></p>
+                            </div>
+                        </div>
+                        <button onclick="nextQuestion()" class="btn-3d w-full sm:w-auto px-6 py-2.5 rounded-xl bg-slate-800 text-white font-display font-bold text-sm whitespace-nowrap">
+                            Next <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Over / Victory Screen -->
+            <div id="gameResult" class="hidden puzzle-card rounded-3xl p-8 sm:p-10 text-center max-w-2xl mx-auto">
+                <div id="resultBadge" class="w-24 h-24 mx-auto mb-4 rounded-full bg-amber-100 flex items-center justify-center text-5xl">
+                    🏆
+                </div>
+                <h2 id="resultTitle" class="text-3xl sm:text-4xl font-bold text-slate-800 mb-2">Awesome Job!</h2>
+                <p id="resultSubtitle" class="text-slate-600 mb-6">You can now distinguish between Zero Conditional and First Conditional with confidence!</p>
+
+                <div class="bg-gradient-to-r from-sky-50 via-rose-50 to-amber-50 rounded-2xl p-6 border-2 border-amber-200 mb-8 grid grid-cols-2 gap-4">
+                    <div>
+                        <div class="text-xs font-bold uppercase text-slate-500">Final Score</div>
+                        <div id="finalScore" class="text-4xl font-display font-bold text-rose-600 mt-1">800</div>
+                    </div>
+                    <div>
+                        <div class="text-xs font-bold uppercase text-slate-500">Accuracy</div>
+                        <div id="finalAccuracy" class="text-4xl font-display font-bold text-teal-600 mt-1">80%</div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row justify-center gap-3">
+                    <button onclick="startGame()" class="btn-3d px-8 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold text-lg">
+                        <i class="fa-solid fa-rotate-right mr-2"></i> Play Again
+                    </button>
+                    <button onclick="switchTab('learn')" class="btn-3d px-8 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-500 text-slate-900 font-display font-bold text-lg">
+                        <i class="fa-solid fa-book-open mr-2"></i> Review Lesson
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer Credit -->
+    <footer class="max-w-5xl mx-auto px-4 mt-10 text-center">
+        <div class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/80 backdrop-blur-sm border-2 border-amber-300 shadow-sm text-sm font-bold text-slate-700">
+            <i class="fa-solid fa-sparkles text-amber-500"></i>
+            <span>Presented by <span class="text-rose-600">Miss Sasirus Rukchart (T. Nana)</span></span>
+        </div>
+    </footer>
+
+    <script>
+        // ==================== SOUND EFFECTS (Tone.js) ====================
+        let soundEnabled = true;
+        let synth = null;
+
+        function initAudio() {
+            if (!synth && typeof Tone !== 'undefined') {
+                synth = new Tone.PolySynth(Tone.Synth).toDestination();
+                synth.volume.value = -8;
+            }
+        }
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                if (Tone.context.state !== 'running') {
+                    Tone.start();
+                }
+                if (type === 'click') {
+                    synth.triggerAttackRelease("C5", "32n");
+                } else if (type === 'correct') {
+                    synth.triggerAttackRelease(["C5", "E5", "G5"], "16n");
+                } else if (type === 'wrong') {
+                    synth.triggerAttackRelease(["F3", "E3"], "8n");
+                } else if (type === 'win') {
+                    const now = Tone.now();
+                    synth.triggerAttackRelease("C5", "16n", now);
+                    synth.triggerAttackRelease("E5", "16n", now + 0.1);
+                    synth.triggerAttackRelease("G5", "16n", now + 0.2);
+                    synth.triggerAttackRelease("C6", "8n", now + 0.3);
+                }
+            } catch (e) {
+                console.log("Audio fallback:", e);
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('soundIcon');
+            icon.className = soundEnabled ? 'fa-solid fa-volume-high text-lg' : 'fa-solid fa-volume-xmark text-lg text-rose-500';
+        }
+
+        // Text-to-Speech for Example Sentences
+        function speakSentence(text) {
+            playSound('click');
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.92;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        // ==================== NAVIGATION & LESSON INTERACTIONS ====================
+        function switchTab(tab) {
+            playSound('click');
+            const learnSec = document.getElementById('learnSection');
+            const gameSec = document.getElementById('gameSection');
+            const tabLearn = document.getElementById('tabLearn');
+            const tabGame = document.getElementById('tabGame');
+
+            if (tab === 'learn') {
+                learnSec.classList.remove('hidden');
+                gameSec.classList.add('hidden');
+                tabLearn.className = "px-4 py-2 rounded-xl font-display font-semibold text-sm sm:text-base transition bg-amber-400 text-slate-900 shadow-sm";
+                tabGame.className = "px-4 py-2 rounded-xl font-display font-semibold text-sm sm:text-base transition text-slate-600 hover:text-slate-900";
+            } else {
+                learnSec.classList.add('hidden');
+                gameSec.classList.remove('hidden');
+                tabGame.className = "px-4 py-2 rounded-xl font-display font-semibold text-sm sm:text-base transition bg-rose-500 text-white shadow-sm";
+                tabLearn.className = "px-4 py-2 rounded-xl font-display font-semibold text-sm sm:text-base transition text-slate-600 hover:text-slate-900";
+            }
+        }
+
+        function highlightPart(part) {
+            playSound('click');
+            const tip = document.getElementById('formulaTip');
+            if (part === 'zero') {
+                tip.innerHTML = `<i class="fa-solid fa-flask text-sky-600 mr-2"></i><span><strong>Zero Trick:</strong> Replace <strong>"If"</strong> with <strong>"Whenever"</strong>. If it still makes sense (100% fact/habit), use <strong>S + V.1</strong>!</span>`;
+            } else if (part === 'first') {
+                tip.innerHTML = `<i class="fa-solid fa-crystal-ball text-rose-500 mr-2"></i><span><strong>First Trick:</strong> Look for future clues like <strong>tomorrow, tonight, next week</strong>. Use <strong>S + will + V.1</strong> in the result!</span>`;
+            } else {
+                tip.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-amber-600 mr-2"></i><span><strong>Common Trap:</strong> NEVER write <em>"If it will rain..."</em> ❌ Always use Present Simple right after <strong>If</strong> (<em>"If it rains..."</em> ✅)!</span>`;
+            }
+        }
+
+        const mixerData = [
+            {
+                ifPart: "If you mix red and blue paint,",
+                zeroResult: "you get purple.",
+                zeroBadge: "Zero Conditional • Scientific Fact",
+                zeroDesc: "Both verbs are in Present Simple (mix → get) because this color rule is ALWAYS true!",
+                firstResult: "you will get purple.",
+                firstBadge: "First Conditional • Specific Action",
+                firstDesc: "Using 'will get' focuses on the specific result when you mix them right now or later!"
+            },
+            {
+                ifPart: "If you don't water plants,",
+                zeroResult: "they die.",
+                zeroBadge: "Zero Conditional • Nature Fact",
+                zeroDesc: "General biological truth: plants always die without water (Present Simple + Present Simple).",
+                firstResult: "they will die.",
+                firstBadge: "First Conditional • Specific Warning",
+                firstDesc: "Warning about your specific plants in the near future if you forget to water them!"
+            },
+            {
+                ifPart: "If Sara studies hard for tomorrow's test,",
+                zeroResult: "she gets good grades.",
+                zeroBadge: "Zero Conditional • General Habit",
+                zeroDesc: "When talking about her usual habit in general, both verbs stay in Present Simple (studies → gets).",
+                firstResult: "she will pass with a high score.",
+                firstBadge: "First Conditional • Tomorrow's Exam",
+                firstDesc: "'Tomorrow's test' is a specific future event, so 'will pass' is the most natural choice!"
+            },
+            {
+                ifPart: "If it rains this afternoon,",
+                zeroResult: "the streets get wet.",
+                zeroBadge: "Zero Conditional • Natural Cause & Effect",
+                zeroDesc: "Rain always makes streets wet — a 100% natural fact (Present Simple + Present Simple).",
+                firstResult: "we will cancel the outdoor picnic.",
+                firstBadge: "First Conditional • Future Plan",
+                firstDesc: "'This afternoon' is a specific future time, so the planned consequence uses 'will cancel'!"
+            },
+            {
+                ifPart: "If you heat ice to room temperature,",
+                zeroResult: "it melts into water.",
+                zeroBadge: "Zero Conditional • Physics Fact",
+                zeroDesc: "Ice always melts when heated — a universal scientific truth (heat → melts).",
+                firstResult: "it will melt in a few minutes.",
+                firstBadge: "First Conditional • Specific Prediction",
+                firstDesc: "Predicting what will happen to this specific piece of ice in the next few minutes!"
+            },
+            {
+                ifPart: "If Tom eats too much spicy food,",
+                zeroResult: "he gets a stomachache.",
+                zeroBadge: "Zero Conditional • Personal Habit / Fact",
+                zeroDesc: "Describes what happens EVERY time Tom eats spicy food (eats → gets).",
+                firstResult: "he will get a stomachache tonight.",
+                firstBadge: "First Conditional • Tonight's Dinner",
+                firstDesc: "Warning about a specific meal tonight using Future Simple ('will get')."
+            },
+            {
+                ifPart: "If we miss the 7:30 AM school bus,",
+                zeroResult: "we arrive at school late.",
+                zeroBadge: "Zero Conditional • Routine Consequence",
+                zeroDesc: "Whenever we miss that bus, being late is the regular outcome (miss → arrive).",
+                firstResult: "we will take a taxi to school.",
+                firstBadge: "First Conditional • Today's Backup Plan",
+                firstDesc: "Describes a specific future decision if we miss the bus today ('will take')."
+            },
+            {
+                ifPart: "If you press this red button,",
+                zeroResult: "the machine stops immediately.",
+                zeroBadge: "Zero Conditional • How Things Work",
+                zeroDesc: "Explains the permanent function of the button — true every time (press → stops).",
+                firstResult: "the alarm will ring loudly.",
+                firstBadge: "First Conditional • Warning",
+                firstDesc: "Warns someone about the immediate future result if they press it right now!"
+            },
+            {
+                ifPart: "If babies are hungry or sleepy,",
+                zeroResult: "they cry.",
+                zeroBadge: "Zero Conditional • General Truth",
+                zeroDesc: "A well-known fact about all babies in general (are → cry).",
+                firstResult: "they will cry until you feed them.",
+                firstBadge: "First Conditional • Specific Situation",
+                firstDesc: "Talking about what the babies will do in a specific situation ('will cry')."
+            },
+            {
+                ifPart: "If I have enough free time tonight,",
+                zeroResult: "I usually read a comic book.",
+                zeroBadge: "Zero Conditional • Evening Routine",
+                zeroDesc: "With 'usually', this expresses a regular habit whenever I have free time (have → read).",
+                firstResult: "I will help you with your English homework.",
+                firstBadge: "First Conditional • Tonight's Promise",
+                firstDesc: "'Tonight' is a specific future time, making this a promise ('will help')."
+            }
+        ];
+
+        function speakMixerSentence() {
+            const rawText = document.getElementById('mixerOutput').textContent.replace(/^"|"$/g, '');
+            speakSentence(rawText);
+        }
+
+        function updateMixer() {
+            playSound('click');
+            const ifIdx = parseInt(document.getElementById('mixerIf').value, 10);
+            const type = document.getElementById('mixerType').value;
+            const item = mixerData[ifIdx];
+
+            const box = document.getElementById('mixerBox');
+            const badge = document.getElementById('mixerBadge');
+            const output = document.getElementById('mixerOutput');
+            const feedback = document.getElementById('mixerFeedback');
+
+            if (type === 'zero') {
+                box.className = "bg-gradient-to-r from-sky-600 to-indigo-600 rounded-2xl p-6 text-white text-center shadow-inner transition-all duration-300";
+                badge.textContent = item.zeroBadge;
+                output.textContent = `"${item.ifPart} ${item.zeroResult}"`;
+                feedback.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-300 mr-1"></i> ${item.zeroDesc}`;
+            } else {
+                box.className = "bg-gradient-to-r from-rose-500 to-amber-500 rounded-2xl p-6 text-white text-center shadow-inner transition-all duration-300";
+                badge.textContent = item.firstBadge;
+                output.textContent = `"${item.ifPart} ${item.firstResult}"`;
+                feedback.innerHTML = `<i class="fa-solid fa-circle-check text-yellow-200 mr-1"></i> ${item.firstDesc}`;
+            }
+        }
+
+        // ==================== GAME DATA & LOGIC (20 QUESTIONS: ZERO vs. FIRST) ====================
+        const questions = [
+            {
+                type: "mc",
+                category: "Zero Conditional • Scientific Fact",
+                prompt: "If you heat water to 100 degrees Celsius, it _____.",
+                options: ["boils", "will boil", "boiled", "is boiling"],
+                correct: 0,
+                explanation: "Zero Conditional! Water boiling at 100°C is a scientific fact that is ALWAYS true, so we use Present Simple ('boils')."
+            },
+            {
+                type: "mc",
+                category: "First Conditional • Specific Future",
+                prompt: "If it _____ tomorrow, we will stay at home and watch movies.",
+                options: ["will rain", "rains", "rained", "rain"],
+                correct: 1,
+                explanation: "First Conditional! Never put 'will' inside the If-clause. With 'it', use Present Simple ('rains')."
+            },
+            {
+                type: "mc",
+                category: "Spot the Difference • Zero vs. First",
+                prompt: "Which sentence describes a GENERAL FACT that is ALWAYS true?",
+                options: [
+                    "If you touch fire, you get burned.",
+                    "If you touch that hot pan, you will get burned.",
+                    "If it rains tonight, I will take an umbrella.",
+                    "If I see Tom tomorrow, I will tell him."
+                ],
+                correct: 0,
+                explanation: "'If you touch fire, you get burned' uses V.1 + V.1 (Zero Conditional) because it is always true for everyone."
+            },
+            {
+                type: "builder",
+                category: "Sentence Builder • Zero Conditional",
+                prompt: "Build a Zero Conditional sentence (General Fact):",
+                words: ["If", "babies", "are", "hungry,", "they", "cry."],
+                correctSentence: "If babies are hungry, they cry.",
+                explanation: "Zero Conditional: If + Present Simple ('are'), Present Simple ('cry') — a general truth!"
+            },
+            {
+                type: "mc",
+                category: "First Conditional • Future Prediction",
+                prompt: "If Sarah doesn't hurry up, she _____ the school bus this morning.",
+                options: ["misses", "will miss", "missed", "miss"],
+                correct: 1,
+                explanation: "First Conditional! 'This morning' is a specific situation, so the result uses Future Simple ('will miss')."
+            },
+            {
+                type: "mc",
+                category: "Zero Conditional • Everyday Routine",
+                prompt: "Whenever I _____ late at night, I feel tired the next morning.",
+                options: ["will sleep", "sleep", "slept", "am sleeping"],
+                correct: 1,
+                explanation: "Zero Conditional! 'Whenever' (= If) shows a repeated habit/routine, so both clauses use Present Simple ('sleep' / 'feel')."
+            },
+            {
+                type: "builder",
+                category: "Sentence Builder • First Conditional",
+                prompt: "Build a First Conditional sentence (Future Plan):",
+                words: ["If", "we", "finish", "early,", "we", "will", "play", "games."],
+                correctSentence: "If we finish early, we will play games.",
+                explanation: "First Conditional: If + S + V.1 ('finish'), S + will + V.1 ('will play')."
+            },
+            {
+                type: "mc",
+                category: "Exam Trap • Avoid 'Will' in If-Clause!",
+                prompt: "Choose the GRAMMATICALLY CORRECT sentence:",
+                options: [
+                    "If I will have enough money, I buy a new phone.",
+                    "If I have enough money, I will buy a new phone.",
+                    "If I had enough money, I will buy a new phone.",
+                    "If I has enough money, I will buy a new phone."
+                ],
+                correct: 1,
+                explanation: "In First Conditional, use Present Simple ('I have') in the If-clause and 'will + V.1' ('will buy') in the main clause."
+            },
+            {
+                type: "mc",
+                category: "Zero Conditional • Nature Fact",
+                prompt: "Plants _____ if they don't get enough sunlight and water.",
+                options: ["will died", "die", "dies", "would die"],
+                correct: 1,
+                explanation: "Zero Conditional! Notice the If-clause is at the end here. Since 'Plants' is plural and it's a general fact, use 'die'."
+            },
+            {
+                type: "builder",
+                category: "Sentence Builder • First Conditional Warning",
+                prompt: "Build a First Conditional warning:",
+                words: ["If", "you", "eat", "too", "fast,", "you", "will", "get", "hiccups."],
+                correctSentence: "If you eat too fast, you will get hiccups.",
+                explanation: "Awesome! First Conditional: If + you eat (V.1), you will get (will + V.1)."
+            },
+            {
+                type: "mc",
+                category: "Zero Conditional • Science & Nature",
+                prompt: "If you _____ yellow and blue together, you get green.",
+                options: ["mix", "will mix", "mixed", "mixing"],
+                correct: 0,
+                explanation: "Zero Conditional! Color mixing is a universal scientific fact, so both clauses stay in Present Simple ('mix' / 'get')."
+            },
+            {
+                type: "mc",
+                category: "First Conditional • Negative Result (won't)",
+                prompt: "If Ken doesn't wear a jacket tonight, he _____ warm enough.",
+                options: ["isn't", "won't be", "wasn't", "doesn't be"],
+                correct: 1,
+                explanation: "First Conditional! 'Tonight' points to a specific future situation, so we use 'won't be' (will not + V.1)."
+            },
+            {
+                type: "mc",
+                category: "Spot the Difference • Habit vs. Tonight",
+                prompt: "Which sentence talks about a SPECIFIC FUTURE EVENT (First Conditional)?",
+                options: [
+                    "If you freeze water, it turns into ice.",
+                    "If dogs are scared, they bark.",
+                    "If Maya passes her exam next week, her parents will buy her a bike.",
+                    "If I eat too much sugar, I get a headache."
+                ],
+                correct: 2,
+                explanation: "'Next week' is a specific future time, and the result uses 'will buy' — a classic First Conditional sentence!"
+            },
+            {
+                type: "builder",
+                category: "Sentence Builder • Zero Conditional (Science)",
+                prompt: "Build a Zero Conditional science rule:",
+                words: ["If", "ice", "gets", "warm,", "it", "melts."],
+                correctSentence: "If ice gets warm, it melts.",
+                explanation: "Zero Conditional! Both 'gets' and 'melts' use Present Simple (-s for singular 'ice/it') because it's always true."
+            },
+            {
+                type: "mc",
+                category: "First Conditional • Promise",
+                prompt: "I _____ you as soon as I arrive at the airport tomorrow.",
+                options: ["call", "will call", "called", "am calling"],
+                correct: 1,
+                explanation: "First Conditional! This is a promise for a specific future event ('tomorrow'), so use Future Simple ('will call')."
+            },
+            {
+                type: "mc",
+                category: "Zero Conditional • Daily Rules",
+                prompt: "If students _____ late for class, the teacher marks them tardy.",
+                options: ["are", "will be", "were", "is"],
+                correct: 0,
+                explanation: "Zero Conditional! School rules apply every time (general habit/rule), so use Present Simple ('are')."
+            },
+            {
+                type: "builder",
+                category: "Sentence Builder • First Conditional (Question)",
+                prompt: "Build a First Conditional question:",
+                words: ["What", "will", "you", "do", "if", "you", "miss", "the", "train?"],
+                correctSentence: "What will you do if you miss the train?",
+                explanation: "Great job! Even in questions, the If-clause stays in Present Simple ('if you miss') and the main clause uses 'will'!"
+            },
+            {
+                type: "mc",
+                category: "Subject-Verb Agreement • Zero Conditional",
+                prompt: "If a person _____ enough water every day, their skin stays healthy.",
+                options: ["drink", "drinks", "will drink", "drank"],
+                correct: 1,
+                explanation: "Zero Conditional! 'Every day' shows a general health fact, and 'a person' is singular, so add '-s' ('drinks')."
+            },
+            {
+                type: "mc",
+                category: "First Conditional • Warning",
+                prompt: "You _____ the bus if you don't leave the house right now!",
+                options: ["miss", "will miss", "missed", "missing"],
+                correct: 1,
+                explanation: "First Conditional! Warning someone about a specific situation happening right now uses 'will miss'."
+            },
+            {
+                type: "builder",
+                category: "Grand Finale • Zero Conditional Rule",
+                prompt: "Build the final Zero Conditional sentence:",
+                words: ["If", "you", "press", "this", "button,", "the", "machine", "stops."],
+                correctSentence: "If you press this button, the machine stops.",
+                explanation: "Master level! How a machine works every time is a Zero Conditional fact (Present Simple + Present Simple)."
+            }
+        ];
+
+        let currentQIndex = 0;
+        let score = 0;
+        let lives = 5;
+        let streak = 0;
+        let correctCount = 0;
+        let answeredCurrent = false;
+        let selectedBuilderWords = [];
+
+        function startGame() {
+            playSound('click');
+            currentQIndex = 0;
+            score = 0;
+            lives = 5;
+            streak = 0;
+            correctCount = 0;
+
+            document.getElementById('gameIntro').classList.add('hidden');
+            document.getElementById('gameResult').classList.add('hidden');
+            document.getElementById('gamePlay').classList.remove('hidden');
+
+            updateHUD();
+            loadQuestion();
+        }
+
+        function updateHUD() {
+            document.getElementById('scoreDisplay').textContent = score;
+            document.getElementById('qCurrent').textContent = currentQIndex + 1;
+            document.getElementById('progressBar').style.width = `${((currentQIndex + 1) / questions.length) * 100}%`;
+
+            // Lives hearts (5 lives for 20 questions)
+            const livesDiv = document.getElementById('livesDisplay');
+            livesDiv.innerHTML = '';
+            for (let i = 0; i < 5; i++) {
+                if (i < lives) {
+                    livesDiv.innerHTML += `<i class="fa-solid fa-heart text-rose-500 text-lg transition-transform"></i>`;
+                } else {
+                    livesDiv.innerHTML += `<i class="fa-regular fa-heart text-slate-300 text-lg"></i>`;
+                }
+            }
+
+            // Streak badge
+            const streakBadge = document.getElementById('streakBadge');
+            if (streak >= 2) {
+                streakBadge.classList.remove('hidden');
+                streakBadge.innerHTML = `<i class="fa-solid fa-fire"></i> ${streak}x Streak!`;
+            } else {
+                streakBadge.classList.add('hidden');
+            }
+        }
+
+        function loadQuestion() {
+            answeredCurrent = false;
+            const q = questions[currentQIndex];
+
+            document.getElementById('feedbackBox').classList.add('hidden');
+            
+            const badge = document.getElementById('qTypeBadge');
+            badge.textContent = q.category;
+            if (q.category.includes('Zero')) {
+                badge.className = "px-3.5 py-1 rounded-full bg-sky-100 text-sky-700 font-bold text-xs uppercase tracking-wider";
+            } else if (q.category.includes('First')) {
+                badge.className = "px-3.5 py-1 rounded-full bg-rose-100 text-rose-700 font-bold text-xs uppercase tracking-wider";
+            } else {
+                badge.className = "px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 font-bold text-xs uppercase tracking-wider";
+            }
+
+            document.getElementById('qPrompt').textContent = q.prompt;
+
+            const mcDiv = document.getElementById('mcOptions');
+            const builderDiv = document.getElementById('builderArea');
+
+            if (q.type === 'mc') {
+                mcDiv.classList.remove('hidden');
+                builderDiv.classList.add('hidden');
+                mcDiv.innerHTML = '';
+
+                const colors = [
+                    'bg-sky-50 hover:bg-sky-100 border-sky-300 text-sky-900',
+                    'bg-rose-50 hover:bg-rose-100 border-rose-300 text-rose-900',
+                    'bg-amber-50 hover:bg-amber-100 border-amber-300 text-amber-900',
+                    'bg-teal-50 hover:bg-teal-100 border-teal-300 text-teal-900'
+                ];
+
+                q.options.forEach((opt, idx) => {
+                    const btn = document.createElement('button');
+                    btn.className = `btn-3d p-4 rounded-2xl border-2 font-display font-bold text-left text-base sm:text-lg flex items-center gap-3 ${colors[idx % 4]}`;
+                    btn.innerHTML = `
+                        <span class="w-8 h-8 rounded-xl bg-white/80 flex items-center justify-center text-sm font-extrabold shrink-0">${String.fromCharCode(65 + idx)}</span>
+                        <span>${opt}</span>
+                    `;
+                    btn.onclick = () => checkMCAnswer(idx, btn);
+                    mcDiv.appendChild(btn);
+                });
+            } else {
+                mcDiv.classList.add('hidden');
+                builderDiv.classList.remove('hidden');
+                setupBuilder(q.words);
+            }
+        }
+
+        function checkMCAnswer(selectedIdx, btnElement) {
+            if (answeredCurrent) return;
+            answeredCurrent = true;
+
+            const q = questions[currentQIndex];
+            const allBtns = document.getElementById('mcOptions').querySelectorAll('button');
+            allBtns.forEach(b => b.disabled = true);
+
+            if (selectedIdx === q.correct) {
+                btnElement.className = "p-4 rounded-2xl border-4 border-emerald-500 bg-emerald-100 text-emerald-900 font-display font-bold text-left text-base sm:text-lg flex items-center gap-3 scale-[1.02] transition";
+                handleCorrect(q.explanation);
+            } else {
+                btnElement.className = "p-4 rounded-2xl border-4 border-rose-500 bg-rose-100 text-rose-900 font-display font-bold text-left text-base sm:text-lg flex items-center gap-3 animate-shake";
+                allBtns[q.correct].className = "p-4 rounded-2xl border-4 border-emerald-500 bg-emerald-100 text-emerald-900 font-display font-bold text-left text-base sm:text-lg flex items-center gap-3";
+                handleWrong(q.explanation);
+            }
+        }
+
+        // Sentence Builder Logic
+        function setupBuilder(words) {
+            selectedBuilderWords = [];
+            const shuffled = [...words].sort(() => Math.random() - 0.5);
+            const bankZone = document.getElementById('wordBankZone');
+            bankZone.innerHTML = '';
+
+            shuffled.forEach((word, index) => {
+                const tile = document.createElement('button');
+                tile.textContent = word;
+                tile.dataset.word = word;
+                tile.dataset.id = index;
+                tile.className = "btn-3d px-4 py-2.5 rounded-xl bg-white border-2 border-indigo-300 hover:border-indigo-500 font-display font-bold text-slate-800 text-base sm:text-lg";
+                tile.onclick = () => selectBuilderWord(tile);
+                bankZone.appendChild(tile);
+            });
+
+            renderSelectedZone();
+            document.getElementById('checkBuilderBtn').disabled = false;
+        }
+
+        function selectBuilderWord(tile) {
+            if (answeredCurrent) return;
+            playSound('click');
+            tile.classList.add('opacity-30', 'pointer-events-none');
+            selectedBuilderWords.push({ id: tile.dataset.id, word: tile.dataset.word });
+            renderSelectedZone();
+        }
+
+        function removeBuilderWord(indexInSelected) {
+            if (answeredCurrent) return;
+            playSound('click');
+            const removed = selectedBuilderWords.splice(indexInSelected, 1)[0];
+            const bankTiles = document.getElementById('wordBankZone').querySelectorAll('button');
+            bankTiles.forEach(t => {
+                if (t.dataset.id === removed.id) {
+                    t.classList.remove('opacity-30', 'pointer-events-none');
+                }
+            });
+            renderSelectedZone();
+        }
+
+        function clearBuilder() {
+            if (answeredCurrent) return;
+            playSound('click');
+            selectedBuilderWords = [];
+            const bankTiles = document.getElementById('wordBankZone').querySelectorAll('button');
+            bankTiles.forEach(t => t.classList.remove('opacity-30', 'pointer-events-none'));
+            renderSelectedZone();
+        }
+
+        function renderSelectedZone() {
+            const zone = document.getElementById('selectedWordsZone');
+            if (selectedBuilderWords.length === 0) {
+                zone.innerHTML = `<span class="text-slate-400 text-sm font-medium italic">Tap words below to build the sentence...</span>`;
+                return;
+            }
+            zone.innerHTML = '';
+            selectedBuilderWords.forEach((item, idx) => {
+                const chip = document.createElement('button');
+                chip.textContent = item.word;
+                chip.className = "px-3.5 py-2 rounded-xl bg-indigo-600 text-white font-display font-bold text-base sm:text-lg shadow hover:bg-rose-500 transition";
+                chip.title = "Click to remove";
+                chip.onclick = () => removeBuilderWord(idx);
+                zone.appendChild(chip);
+            });
+        }
+
+        function checkBuilderAnswer() {
+            if (answeredCurrent || selectedBuilderWords.length === 0) return;
+            answeredCurrent = true;
+            document.getElementById('checkBuilderBtn').disabled = true;
+
+            const q = questions[currentQIndex];
+            const userSentence = selectedBuilderWords.map(w => w.word).join(' ');
+
+            if (userSentence === q.correctSentence) {
+                handleCorrect(q.explanation);
+            } else {
+                document.getElementById('questionCard').classList.add('animate-shake');
+                setTimeout(() => document.getElementById('questionCard').classList.remove('animate-shake'), 500);
+                handleWrong(`Correct order: "${q.correctSentence}" — ${q.explanation}`);
+            }
+        }
+
+        function handleCorrect(explanation) {
+            playSound('correct');
+            streak++;
+            correctCount++;
+            const bonus = streak >= 2 ? 20 : 0;
+            score += (100 + bonus);
+            updateHUD();
+
+            const fb = document.getElementById('feedbackBox');
+            fb.className = "mt-6 p-4 rounded-2xl border-2 border-emerald-400 bg-emerald-50 text-emerald-900 flex flex-col sm:flex-row items-center justify-between gap-4 animate-bounce-in";
+            document.getElementById('feedbackIcon').innerHTML = `<i class="fa-solid fa-circle-check text-emerald-500"></i>`;
+            document.getElementById('feedbackTitle').textContent = streak >= 2 ? `Awesome! +${100 + bonus} pts (Streak Bonus!)` : "Spot On! +100 pts";
+            document.getElementById('feedbackText').textContent = explanation;
+        }
+
+        function handleWrong(explanation) {
+            playSound('wrong');
+            streak = 0;
+            lives--;
+            updateHUD();
+
+            const fb = document.getElementById('feedbackBox');
+            fb.className = "mt-6 p-4 rounded-2xl border-2 border-rose-400 bg-rose-50 text-rose-900 flex flex-col sm:flex-row items-center justify-between gap-4 animate-bounce-in";
+            document.getElementById('feedbackIcon').innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-500"></i>`;
+            document.getElementById('feedbackTitle').textContent = "Not quite! Check the rule:";
+            document.getElementById('feedbackText').textContent = explanation;
+        }
+
+        function nextQuestion() {
+            playSound('click');
+            if (lives <= 0 || currentQIndex + 1 >= questions.length) {
+                endGame();
+            } else {
+                currentQIndex++;
+                updateHUD();
+                loadQuestion();
+            }
+        }
+
+        function endGame() {
+            document.getElementById('gamePlay').classList.add('hidden');
+            document.getElementById('gameResult').classList.remove('hidden');
+
+            const accuracy = Math.round((correctCount / questions.length) * 100);
+            document.getElementById('finalScore').textContent = score;
+            document.getElementById('finalAccuracy').textContent = `${accuracy}%`;
+
+            if (lives > 0 && accuracy >= 70) {
+                playSound('win');
+                document.getElementById('resultBadge').textContent = "🏆";
+                document.getElementById('resultTitle').textContent = "Conditional Master!";
+                document.getElementById('resultSubtitle').textContent = "You can clearly tell Zero Conditional and First Conditional apart!";
+            } else if (lives > 0) {
+                playSound('win');
+                document.getElementById('resultBadge').textContent = "🌟";
+                document.getElementById('resultTitle').textContent = "Great Effort!";
+                document.getElementById('resultSubtitle').textContent = "You finished the challenge! Try again to get an even higher score.";
+            } else {
+                document.getElementById('resultBadge').textContent = "💪";
+                document.getElementById('resultTitle').textContent = "Out of Hearts!";
+                document.getElementById('resultSubtitle').textContent = "Remember: Always true = V.1 + V.1 (Zero) | Specific future = V.1 + will + V.1 (First)!";
+            }
+        }
+    </script>
+</body>
+</html>

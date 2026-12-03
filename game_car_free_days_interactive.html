@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 9: Car-Free Days - Interactive Learning & Practice</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Fredoka for vibrant headings -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tone.js for sound effects -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #e0f7fa 0%, #f1f8e9 50%, #fffde7 100%);
+            min-height: 100vh;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+        /* Custom Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes pulse-border {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+            50% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+        }
+        .tab-active {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+        }
+        .flip-card {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+    </style>
+</head>
+<body class="text-slate-800 pb-16">
+
+    <!-- Top Eco-City Banner & Presenter Credit -->
+    <header class="bg-gradient-to-r from-emerald-600 via-teal-500 to-sky-500 text-white shadow-lg relative overflow-hidden">
+        <!-- Decorative SVG City & Trees -->
+        <div class="max-w-6xl mx-auto px-4 pt-4 pb-8 relative z-10">
+            <!-- Presenter Credit Pill -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <span class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md border border-white/30 px-4 py-1.5 rounded-full text-sm font-semibold tracking-wide shadow-sm">
+                    <i class="fa-solid fa-leaf text-lime-300"></i>
+                    English Reading & Writing • Grade 10 (M.4)
+                </span>
+                <div class="inline-flex items-center gap-2 bg-amber-400 text-slate-900 px-4 py-1.5 rounded-full text-sm font-bold shadow-md">
+                    <i class="fa-solid fa-chalkboard-user text-emerald-800"></i>
+                    Presented by Miss Sasirus Rukchart (T. Nana)
+                </div>
+            </div>
+
+            <!-- Main Title Area -->
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 mt-2">
+                <div class="text-center md:text-left">
+                    <div class="inline-block bg-lime-300 text-emerald-950 font-display font-bold px-3 py-1 rounded-xl text-sm mb-2 shadow-sm">
+                        UNIT 9 • GREEN NEWS
+                    </div>
+                    <h1 class="text-4xl md:text-5xl font-bold tracking-tight drop-shadow-md flex items-center justify-center md:justify-start gap-3">
+                        <span>Car-Free Days</span>
+                        <span class="text-3xl md:text-4xl animate-float">🚲🌳</span>
+                    </h1>
+                    <p class="mt-2 text-emerald-50 text-base md:text-lg max-w-2xl font-medium">
+                        Explore how European cities leave their cars behind for cleaner air, quieter streets, and healthier communities!
+                    </p>
+                </div>
+
+                <!-- Scoreboard & Sound Toggle -->
+                <div class="flex items-center gap-3 bg-white/15 backdrop-blur-md p-3.5 rounded-2xl border border-white/25 shadow-inner">
+                    <div class="text-center px-3">
+                        <div class="text-xs uppercase tracking-wider text-emerald-100 font-semibold">Progress Score</div>
+                        <div class="text-2xl font-display font-bold text-amber-300">
+                            <span id="total-score">0</span> <span class="text-base text-white/80">/ 22</span>
+                        </div>
+                    </div>
+                    <button id="sound-toggle" onclick="toggleSound()" class="p-3 bg-white/20 hover:bg-white/30 rounded-xl transition text-white" title="Toggle Sound Effects">
+                        <i id="sound-icon" class="fa-solid fa-volume-high text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Wave SVG -->
+        <svg class="w-full h-6 text-[#e0f7fa] fill-current block" viewBox="0 0 1440 48" preserveAspectRatio="none">
+            <path d="M0,48 L1440,48 L1440,0 C1100,45 340,45 0,0 Z"></path>
+        </svg>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="max-w-5xl mx-auto px-4 -mt-3 relative z-20">
+        <div class="bg-white/90 backdrop-blur-md p-2 rounded-2xl shadow-md border border-emerald-100 flex flex-wrap justify-center gap-2">
+            <button onclick="switchTab('vocab')" id="tab-vocab" class="tab-btn tab-active flex-1 min-w-[140px] py-3 px-4 rounded-xl font-display font-semibold text-sm md:text-base transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-spell-check"></i> 1. Vocabulary
+            </button>
+            <button onclick="switchTab('reading')" id="tab-reading" class="tab-btn bg-slate-100 hover:bg-emerald-50 text-slate-700 flex-1 min-w-[140px] py-3 px-4 rounded-xl font-display font-semibold text-sm md:text-base transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-book-open-reader"></i> 2. Reading
+            </button>
+            <button onclick="switchTab('vocab-game')" id="tab-vocab-game" class="tab-btn bg-slate-100 hover:bg-emerald-50 text-slate-700 flex-1 min-w-[140px] py-3 px-4 rounded-xl font-display font-semibold text-sm md:text-base transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-gamepad"></i> 3. Vocab Practice
+            </button>
+            <button onclick="switchTab('comp-game')" id="tab-comp-game" class="tab-btn bg-slate-100 hover:bg-emerald-50 text-slate-700 flex-1 min-w-[140px] py-3 px-4 rounded-xl font-display font-semibold text-sm md:text-base transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-list-check"></i> 4. Reading Quiz
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="max-w-5xl mx-auto px-4 mt-8">
+
+        <!-- SECTION 1: INTERACTIVE VOCABULARY FLASHCARDS -->
+        <section id="section-vocab" class="tab-section space-y-6">
+            <div class="bg-white rounded-3xl p-6 md:p-8 shadow-md border border-emerald-100">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h2 class="text-2xl md:text-3xl font-bold text-emerald-700 flex items-center gap-2">
+                            <i class="fa-solid fa-lightbulb text-amber-400"></i> Key Vocabulary
+                        </h2>
+                        <p class="text-slate-600 mt-1">Click any card to flip and discover its English definition and example sentence!</p>
+                    </div>
+                    <span class="bg-sky-100 text-sky-800 text-xs font-bold px-3 py-1.5 rounded-full self-start">
+                        <i class="fa-solid fa-hand-pointer mr-1"></i> Tap cards to flip
+                    </span>
+                </div>
+
+                <!-- Flashcards Grid -->
+                <div id="flashcards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Populated via JS -->
+                </div>
+
+                <div class="mt-8 text-center">
+                    <button onclick="switchTab('reading')" class="bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-display font-semibold px-6 py-3 rounded-2xl shadow-md transition transform hover:scale-105 inline-flex items-center gap-2">
+                        Next: Read the Passage <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: READING PASSAGE -->
+        <section id="section-reading" class="tab-section hidden space-y-6">
+            <div class="bg-white rounded-3xl p-6 md:p-8 shadow-md border border-emerald-100">
+                <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-teal-600 bg-teal-50 px-3 py-1 rounded-full">Reading Passage</span>
+                        <h2 class="text-2xl md:text-3xl font-bold text-slate-800 mt-2">9. Car-Free Days</h2>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="toggleHighlightVocab()" id="btn-highlight" class="bg-amber-100 hover:bg-amber-200 text-amber-900 font-semibold text-sm px-4 py-2 rounded-xl transition flex items-center gap-2">
+                            <i class="fa-solid fa-highlighter"></i> Highlight Key Words
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Interactive Paragraph Cards -->
+                <div class="space-y-4 text-base md:text-lg leading-relaxed text-slate-700" id="reading-paragraphs">
+                    <!-- Paragraph 1 -->
+                    <div class="p-5 rounded-2xl bg-gradient-to-r from-emerald-50/80 to-teal-50/50 border border-emerald-100 hover:shadow-sm transition">
+                        <div class="flex items-start gap-3">
+                            <span class="bg-emerald-600 text-white font-display font-bold w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5 shadow-sm">1</span>
+                            <p>
+                                Brussels in Belgium is a city of around 1.5 million people. Like all cities, it is usually full of cars. But for one day in September each year, Brussels is quiet. There are no cars on the roads. This is Car-Free Day. Nobody is allowed to drive into the city <span class="vocab-word font-semibold text-emerald-700 underline decoration-dotted cursor-help" title="middle">centre</span>. People have to walk or <span class="vocab-word font-semibold text-emerald-700 underline decoration-dotted cursor-help" title="sit on something while it moves">ride</span> <span class="vocab-word font-semibold text-emerald-700 underline decoration-dotted cursor-help" title="two-wheeled pedal vehicle">bicycles</span>, or catch a bus or train.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Paragraph 2 -->
+                    <div class="p-5 rounded-2xl bg-gradient-to-r from-sky-50/80 to-indigo-50/50 border border-sky-100 hover:shadow-sm transition">
+                        <div class="flex items-start gap-3">
+                            <span class="bg-sky-600 text-white font-display font-bold w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5 shadow-sm">2</span>
+                            <p>
+                                On Car-Free Day in 2010 a big <span class="vocab-word font-semibold text-sky-700 underline decoration-dotted cursor-help" title="a lot of people together in the same place">crowd</span> of people walked through the streets of Brussels. ‘I think it’s a great <span class="vocab-word font-semibold text-sky-700 underline decoration-dotted cursor-help" title="a thought or suggestion">idea</span>,’ said one man. ‘Usually I drive everywhere. But today I have time to look around at my beautiful city.’
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Paragraph 3 -->
+                    <div class="p-5 rounded-2xl bg-gradient-to-r from-amber-50/80 to-orange-50/50 border border-amber-100 hover:shadow-sm transition">
+                        <div class="flex items-start gap-3">
+                            <span class="bg-amber-500 text-white font-display font-bold w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5 shadow-sm">3</span>
+                            <p>
+                                The first car-free day was in France in 1998. The French <span class="vocab-word font-semibold text-amber-700 underline decoration-dotted cursor-help" title="the group of people who control a country">government</span> wanted to show people what it would be like without so many cars. It was a very popular <span class="vocab-word font-semibold text-amber-700 underline decoration-dotted cursor-help" title="a thought or suggestion">idea</span>, and the next year other countries had car-free days too. In 2010, cities in thirty-nine European countries had car-free days. Cars were not allowed in Rome, Athens, Paris and many other cities.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Paragraph 4 -->
+                    <div class="p-5 rounded-2xl bg-gradient-to-r from-rose-50/80 to-pink-50/50 border border-rose-100 hover:shadow-sm transition">
+                        <div class="flex items-start gap-3">
+                            <span class="bg-rose-500 text-white font-display font-bold w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5 shadow-sm">4</span>
+                            <p>
+                                ‘Cars <span class="vocab-word font-semibold text-rose-700 underline decoration-dotted cursor-help" title="make something happen">cause</span> <span class="vocab-word font-semibold text-rose-700 underline decoration-dotted cursor-help" title="bad or dangerous">serious</span> problems,’ says Margot Lerner, who works for the Belgian <span class="vocab-word font-semibold text-rose-700 underline decoration-dotted cursor-help" title="the group of people who control a country">government</span>. ‘They <span class="vocab-word font-semibold text-rose-700 underline decoration-dotted cursor-help" title="make something happen">cause</span> a lot of <span class="vocab-word font-semibold text-rose-700 underline decoration-dotted cursor-help" title="harmful to health">unhealthy</span> <span class="vocab-word font-semibold text-rose-700 underline decoration-dotted cursor-help" title="dirt and smoke in the air">air pollution</span>. And they are dangerous. Each year many people are killed by cars. So we need to use them less. And we need people to use trains and buses more. Car-free days make people think about these things.’
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Paragraph 5 -->
+                    <div class="p-5 rounded-2xl bg-gradient-to-r from-purple-50/80 to-fuchsia-50/50 border border-purple-100 hover:shadow-sm transition">
+                        <div class="flex items-start gap-3">
+                            <span class="bg-purple-600 text-white font-display font-bold w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5 shadow-sm">5</span>
+                            <p>
+                                But some people aren’t so happy. ‘One day without cars is not enough,’ says Sophie Doyen, a student. ‘I’d like to see a car-free year!’
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 text-center">
+                    <button onclick="switchTab('vocab-game')" class="bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-display font-semibold px-6 py-3 rounded-2xl shadow-md transition transform hover:scale-105 inline-flex items-center gap-2">
+                        Start Vocabulary Practice <i class="fa-solid fa-gamepad"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: VOCABULARY PRACTICE (ITEM-BY-ITEM CHECKING) -->
+        <section id="section-vocab-game" class="tab-section hidden space-y-8">
+            <!-- Part A: Complete each sentence -->
+            <div class="bg-white rounded-3xl p-6 md:p-8 shadow-md border border-emerald-100">
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="bg-pink-500 text-white font-display font-bold px-3 py-1 rounded-xl text-sm">Part A</span>
+                    <h2 class="text-xl md:text-2xl font-bold text-slate-800">Complete Each Sentence with the Correct Word</h2>
+                </div>
+                <p class="text-slate-600 text-sm md:text-base mb-4">Select the best word from the word bank for each sentence, then click <strong>Check</strong> to verify your answer immediately!</p>
+
+                <!-- Word Bank Pill Box -->
+                <div class="bg-pink-50 border border-pink-200 rounded-2xl p-4 mb-6 flex flex-wrap items-center justify-center gap-3">
+                    <span class="text-xs font-bold uppercase tracking-wider text-pink-700 mr-2"><i class="fa-solid fa-box-open mr-1"></i> Word Bank:</span>
+                    <span class="bg-white text-pink-800 font-semibold px-3 py-1 rounded-xl shadow-sm border border-pink-100">bicycle</span>
+                    <span class="bg-white text-pink-800 font-semibold px-3 py-1 rounded-xl shadow-sm border border-pink-100">government</span>
+                    <span class="bg-white text-pink-800 font-semibold px-3 py-1 rounded-xl shadow-sm border border-pink-100">idea</span>
+                    <span class="bg-white text-pink-800 font-semibold px-3 py-1 rounded-xl shadow-sm border border-pink-100">serious</span>
+                    <span class="bg-white text-pink-800 font-semibold px-3 py-1 rounded-xl shadow-sm border border-pink-100">unhealthy</span>
+                </div>
+
+                <div id="part-a-container" class="space-y-4">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+
+            <!-- Part B: Choose the correct phrase with the same meaning -->
+            <div class="bg-white rounded-3xl p-6 md:p-8 shadow-md border border-sky-100">
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="bg-sky-500 text-white font-display font-bold px-3 py-1 rounded-xl text-sm">Part B</span>
+                    <h2 class="text-xl md:text-2xl font-bold text-slate-800">Match the Meaning of the Highlighted Words</h2>
+                </div>
+                <p class="text-slate-600 text-sm md:text-base mb-4">Choose the correct phrase with the same meaning as the <span class="text-sky-600 font-bold">blue word</span> in each sentence, then click <strong>Check</strong>.</p>
+
+                <!-- Meaning Bank -->
+                <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 mb-6 flex flex-wrap items-center justify-center gap-2.5 text-sm">
+                    <span class="bg-white text-sky-900 font-medium px-3 py-1 rounded-xl shadow-sm border border-sky-100">sit on something while it moves</span>
+                    <span class="bg-white text-sky-900 font-medium px-3 py-1 rounded-xl shadow-sm border border-sky-100">made something happen</span>
+                    <span class="bg-white text-sky-900 font-medium px-3 py-1 rounded-xl shadow-sm border border-sky-100">a lot of people together in the same place</span>
+                    <span class="bg-white text-sky-900 font-medium px-3 py-1 rounded-xl shadow-sm border border-sky-100">dirt and smoke in the air</span>
+                    <span class="bg-white text-sky-900 font-medium px-3 py-1 rounded-xl shadow-sm border border-sky-100">middle</span>
+                </div>
+
+                <div id="part-b-container" class="space-y-4">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+
+            <div class="text-center">
+                <button onclick="switchTab('comp-game')" class="bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-display font-semibold px-6 py-3 rounded-2xl shadow-md transition transform hover:scale-105 inline-flex items-center gap-2">
+                    Next: Reading Comprehension Quiz <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- SECTION 4: READING COMPREHENSION QUIZ (ITEM-BY-ITEM CHECKING) -->
+        <section id="section-comp-game" class="tab-section hidden space-y-8">
+            
+            <!-- In Other Words: A & B -->
+            <div class="bg-white rounded-3xl p-6 md:p-8 shadow-md border border-teal-100">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="bg-teal-600 text-white font-display font-bold px-3 py-1 rounded-xl text-sm">In Other Words</span>
+                    <h2 class="text-xl md:text-2xl font-bold text-slate-800">Main Purpose & Paragraph Headings</h2>
+                </div>
+
+                <!-- Part C1: Main Purpose -->
+                <div class="p-5 rounded-2xl bg-teal-50/60 border border-teal-100 mb-6" id="main-purpose-card">
+                    <h3 class="font-bold text-lg text-slate-800 mb-3">A. What is the main purpose of the passage?</h3>
+                    <div class="space-y-2.5" id="main-purpose-options">
+                        <!-- Rendered by JS -->
+                    </div>
+                    <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+                        <button onclick="checkMainPurpose()" class="bg-teal-600 hover:bg-teal-700 text-white font-semibold px-5 py-2 rounded-xl shadow-sm transition flex items-center gap-2">
+                            <i class="fa-solid fa-check"></i> Check Answer
+                        </button>
+                        <div id="main-purpose-feedback" class="text-sm font-semibold"></div>
+                    </div>
+                </div>
+
+                <!-- Part C2: Match Headings -->
+                <div>
+                    <h3 class="font-bold text-lg text-slate-800 mb-3">B. Match each heading to the correct paragraph in the passage (Paragraph 1–5).</h3>
+                    <div id="headings-container" class="space-y-3">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- General Understanding: True or False -->
+            <div class="bg-white rounded-3xl p-6 md:p-8 shadow-md border border-indigo-100">
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="bg-indigo-600 text-white font-display font-bold px-3 py-1 rounded-xl text-sm">General Understanding</span>
+                    <h2 class="text-xl md:text-2xl font-bold text-slate-800">True or False?</h2>
+                </div>
+                <p class="text-slate-600 text-sm md:text-base mb-5">Select <strong>T</strong> (True) or <strong>F</strong> (False) for each statement, then click <strong>Check</strong>.</p>
+
+                <div id="tf-container" class="space-y-4">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+
+            <!-- In Detail: Comprehension Questions -->
+            <div class="bg-white rounded-3xl p-6 md:p-8 shadow-md border border-amber-100">
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="bg-amber-500 text-white font-display font-bold px-3 py-1 rounded-xl text-sm">In Detail</span>
+                    <h2 class="text-xl md:text-2xl font-bold text-slate-800">Reading Comprehension Check</h2>
+                </div>
+                <p class="text-slate-600 text-sm md:text-base mb-5">Choose the accurate answer based on the passage and click <strong>Check</strong> on each question.</p>
+
+                <div id="detail-container" class="space-y-4">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+
+            <!-- Final Summary Banner -->
+            <div class="bg-gradient-to-r from-emerald-600 to-teal-600 rounded-3xl p-6 md:p-8 text-white text-center shadow-lg">
+                <h3 class="text-2xl md:text-3xl font-bold mb-2">Great Job Practicing! 🎉</h3>
+                <p class="text-emerald-100 mb-4">You can review any section anytime or reset all exercises to play again.</p>
+                <button onclick="resetAllExercises()" class="bg-white text-emerald-800 hover:bg-amber-300 hover:text-slate-900 font-display font-bold px-6 py-3 rounded-2xl shadow-md transition inline-flex items-center gap-2">
+                    <i class="fa-solid fa-rotate-right"></i> Reset All Exercises
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Custom Modal Message Box (No alert/confirm used) -->
+    <div id="custom-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-emerald-100 text-center transform transition-all">
+            <div id="modal-icon" class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-3xl mb-4">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3 id="modal-title" class="text-2xl font-bold text-slate-800 mb-2">Title</h3>
+            <p id="modal-message" class="text-slate-600 mb-6">Message</p>
+            <button onclick="closeModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-display font-semibold px-6 py-2.5 rounded-xl shadow-md transition w-full">
+                Got it!
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // --- SOUND EFFECTS (Tone.js) ---
+        let soundEnabled = true;
+        let synth = null;
+
+        function initAudio() {
+            if (!synth && typeof Tone !== 'undefined') {
+                synth = new Tone.PolySynth(Tone.Synth).toDestination();
+            }
+        }
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                if (Tone.context.state !== 'running') {
+                    Tone.start();
+                }
+                if (type === 'correct') {
+                    synth.triggerAttackRelease(["C5", "E5", "G5"], "8n");
+                } else if (type === 'wrong') {
+                    synth.triggerAttackRelease(["G3", "F#3"], "8n");
+                } else if (type === 'flip') {
+                    synth.triggerAttackRelease(["A4"], "32n");
+                }
+            } catch (e) {
+                console.warn("Audio playback skipped:", e);
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('sound-icon');
+            if (soundEnabled) {
+                icon.className = "fa-solid fa-volume-high text-lg";
+            } else {
+                icon.className = "fa-solid fa-volume-xmark text-lg text-rose-200";
+            }
+        }
+
+        // --- DATA DEFINITIONS ---
+        const vocabFlashcards = [
+            {
+                word: "unhealthy",
+                pos: "adjective",
+                icon: "fa-heart-pulse",
+                color: "from-rose-500 to-pink-600",
+                meaning: "Harmful to your health; not having good health.",
+                example: "Cars cause a lot of unhealthy air pollution."
+            },
+            {
+                word: "government",
+                pos: "noun",
+                icon: "fa-landmark",
+                color: "from-indigo-500 to-blue-600",
+                meaning: "The group of people who officially control and make laws for a country.",
+                example: "The French government started the first car-free day."
+            },
+            {
+                word: "crowd",
+                pos: "noun",
+                icon: "fa-users",
+                color: "from-amber-500 to-orange-600",
+                meaning: "A large number of people gathered together in the same place.",
+                example: "A big crowd of people walked through the streets of Brussels."
+            },
+            {
+                word: "idea",
+                pos: "noun",
+                icon: "fa-lightbulb",
+                color: "from-yellow-400 to-amber-500",
+                meaning: "A thought, plan, or suggestion about what to do.",
+                example: "Car-Free Day was a very popular idea in Europe."
+            },
+            {
+                word: "air pollution",
+                pos: "noun phrase",
+                icon: "fa-smog",
+                color: "from-slate-600 to-slate-800",
+                meaning: "Dirt, smoke, and harmful chemicals in the air.",
+                example: "Too many cars create dangerous air pollution in big cities."
+            },
+            {
+                word: "cause",
+                pos: "verb",
+                icon: "fa-bolt",
+                color: "from-teal-500 to-emerald-600",
+                meaning: "To make something happen, especially something bad.",
+                example: "Cars cause serious traffic and environmental problems."
+            },
+            {
+                word: "serious",
+                pos: "adjective",
+                icon: "fa-triangle-exclamation",
+                color: "from-red-600 to-rose-700",
+                meaning: "Bad, dangerous, or needing careful thought and attention.",
+                example: "Air pollution is a serious problem in modern cities."
+            },
+            {
+                word: "ride",
+                pos: "verb",
+                icon: "fa-bicycle",
+                color: "from-emerald-500 to-green-600",
+                meaning: "To sit on something (such as a bicycle or horse) and control it while it moves.",
+                example: "People have to walk or ride bicycles on Car-Free Day."
+            },
+            {
+                word: "centre",
+                pos: "noun",
+                icon: "fa-bullseye",
+                color: "from-purple-500 to-violet-600",
+                meaning: "The middle point or main area of a city or space.",
+                example: "Nobody is allowed to drive into the city centre."
+            }
+        ];
+
+        // Part A Data
+        const partAQuestions = [
+            {
+                id: "a1",
+                prefix: "1. Tom has a ",
+                suffix: " illness. He’ll be in hospital for a long time.",
+                answer: "serious",
+                options: ["bicycle", "government", "idea", "serious", "unhealthy"]
+            },
+            {
+                id: "a2",
+                prefix: "2. I think the ",
+                suffix: " should build more schools and hospitals.",
+                answer: "government",
+                options: ["bicycle", "government", "idea", "serious", "unhealthy"]
+            },
+            {
+                id: "a3",
+                prefix: "3. Mary wants to have a party for her birthday. It’s a great ",
+                suffix: ".",
+                answer: "idea",
+                options: ["bicycle", "government", "idea", "serious", "unhealthy"]
+            },
+            {
+                id: "a4",
+                prefix: "4. Smoking and eating lots of hamburgers is an ",
+                suffix: " way to live.",
+                answer: "unhealthy",
+                options: ["bicycle", "government", "idea", "serious", "unhealthy"]
+            },
+            {
+                id: "a5",
+                prefix: "5. Sam’s parents gave him a ",
+                suffix: ", so now he doesn’t have to walk to school.",
+                answer: "bicycle",
+                options: ["bicycle", "government", "idea", "serious", "unhealthy"]
+            }
+        ];
+
+        // Part B Data
+        const partBOptions = [
+            "sit on something while it moves",
+            "made something happen",
+            "a lot of people together in the same place",
+            "dirt and smoke in the air",
+            "middle"
+        ];
+
+        const partBQuestions = [
+            {
+                id: "b1",
+                sentence: '1. There’s a big <span class="text-sky-600 font-bold underline">crowd</span> of people at the theatre, all wanting tickets to the concert.',
+                answer: "a lot of people together in the same place"
+            },
+            {
+                id: "b2",
+                sentence: '2. You can’t see the mountains from the city because of all the <span class="text-sky-600 font-bold underline">air pollution</span>.',
+                answer: "dirt and smoke in the air"
+            },
+            {
+                id: "b3",
+                sentence: '3. Tom likes to <span class="text-sky-600 font-bold underline">ride</span> his horse every morning. He makes it go really fast.',
+                answer: "sit on something while it moves"
+            },
+            {
+                id: "b4",
+                sentence: '4. There was a very strong wind last night. It <span class="text-sky-600 font-bold underline">caused</span> a lot of damage to our house.',
+                answer: "made something happen"
+            },
+            {
+                id: "b5",
+                sentence: '5. There is a statue in the <span class="text-sky-600 font-bold underline">centre</span> of the park.',
+                answer: "middle"
+            }
+        ];
+
+        // In Other Words - A
+        const mainPurposeChoices = [
+            { val: "1", text: "1. To explain the problems caused by cars." },
+            { val: "2", text: "2. To describe Brussels." },
+            { val: "3", text: "3. To describe how some European cities have a day without cars." }
+        ];
+
+        // In Other Words - B (Headings)
+        const headingQuestions = [
+            { id: "h1", heading: "1. Fewer cars all year, please!", answer: "5" },
+            { id: "h2", heading: "2. The problems with cars.", answer: "4" },
+            { id: "h3", heading: "3. How car-free days began.", answer: "3" }
+        ];
+
+        // General Understanding (True/False)
+        const tfQuestions = [
+            {
+                id: "tf1",
+                statement: "1. Cars, buses, bicycles and trains are not allowed in Brussels on Car-Free Day.",
+                answer: "F",
+                explanation: "False — Only cars are not allowed; people can walk, ride bicycles, or catch a bus or train."
+            },
+            {
+                id: "tf2",
+                statement: "2. Cars are not allowed in Brussels on any day of the year.",
+                answer: "F",
+                explanation: "False — Brussels is usually full of cars, except for one day in September each year."
+            },
+            {
+                id: "tf3",
+                statement: "3. Car-free days started in Brussels.",
+                answer: "F",
+                explanation: "False — The first car-free day started in France in 1998."
+            },
+            {
+                id: "tf4",
+                statement: "4. Car-free days have become popular in Europe.",
+                answer: "T",
+                explanation: "True — By 2010, cities in thirty-nine European countries had car-free days."
+            }
+        ];
+
+        // In Detail (Multiple Choice based on the short-answer questions)
+        const detailQuestions = [
+            {
+                id: "d1",
+                question: "1. How many people live in Brussels?",
+                answer: "Around 1.5 million people.",
+                options: [
+                    "Around 1.5 million people.",
+                    "Around 39 million people.",
+                    "Around 199,800 people."
+                ]
+            },
+            {
+                id: "d2",
+                question: "2. In what month is Car-Free Day in Belgium?",
+                answer: "September.",
+                options: [
+                    "August.",
+                    "September.",
+                    "October."
+                ]
+            },
+            {
+                id: "d3",
+                question: "3. Why did the French government introduce car-free days?",
+                answer: "To show people what it would be like without so many cars.",
+                options: [
+                    "To sell more bicycles in Paris.",
+                    "To show people what it would be like without so many cars.",
+                    "To close all train and bus stations."
+                ]
+            },
+            {
+                id: "d4",
+                question: "4. How many European countries had a car-free day in 2010?",
+                answer: "Thirty-nine countries.",
+                options: [
+                    "Nineteen countries.",
+                    "Twenty-nine countries.",
+                    "Thirty-nine countries."
+                ]
+            },
+            {
+                id: "d5",
+                question: "5. Who does Margot Lerner work for?",
+                answer: "The Belgian government.",
+                options: [
+                    "The French government.",
+                    "The Belgian government.",
+                    "A bicycle company."
+                ]
+            },
+            {
+                id: "d6",
+                question: "6. What does Sophie Doyen want?",
+                answer: "She wants to see a car-free year.",
+                options: [
+                    "She wants to drive her car every day.",
+                    "She wants to see a car-free year.",
+                    "She wants more highways in Brussels."
+                ]
+            }
+        ];
+
+        // Track scored items so each item awards 1 point max (Total = 5 + 5 + 1 + 3 + 4 + 4? Wait: 5+5+1+3+4+6 = 24! Let's update max score dynamically)
+        const solvedItems = new Set();
+        const TOTAL_ITEMS = partAQuestions.length + partBQuestions.length + 1 + headingQuestions.length + tfQuestions.length + detailQuestions.length;
+
+        function updateScoreDisplay() {
+            const scoreEl = document.getElementById('total-score');
+            scoreEl.textContent = solvedItems.size;
+            scoreEl.parentElement.innerHTML = `<span id="total-score">${solvedItems.size}</span> <span class="text-base text-white/80">/ ${TOTAL_ITEMS}</span>`;
+        }
+
+        // --- RENDER FUNCTIONS ---
+
+        function renderFlashcards() {
+            const grid = document.getElementById('flashcards-grid');
+            grid.innerHTML = vocabFlashcards.map((item, idx) => `
+                <div class="flip-card h-56 cursor-pointer group" onclick="this.classList.toggle('flipped'); playSound('flip');">
+                    <div class="flip-card-inner relative w-full h-full">
+                        <!-- Front -->
+                        <div class="flip-card-front absolute inset-0 rounded-2xl bg-gradient-to-br ${item.color} text-white p-6 flex flex-col items-center justify-center shadow-md group-hover:shadow-lg transition">
+                            <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center text-2xl mb-3">
+                                <i class="fa-solid ${item.icon}"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold tracking-wide text-center">${item.word}</h3>
+                            <span class="mt-1 text-xs uppercase tracking-widest bg-black/20 px-3 py-0.5 rounded-full">${item.pos}</span>
+                            <span class="mt-4 text-xs text-white/80 flex items-center gap-1"><i class="fa-solid fa-rotate"></i> Click to flip</span>
+                        </div>
+                        <!-- Back -->
+                        <div class="flip-card-back absolute inset-0 rounded-2xl bg-white border-2 border-emerald-400 p-5 flex flex-col justify-between shadow-md">
+                            <div>
+                                <div class="flex items-center justify-between border-b border-slate-100 pb-2 mb-2">
+                                    <span class="font-display font-bold text-lg text-emerald-700">${item.word}</span>
+                                    <span class="text-xs font-semibold text-slate-400">${item.pos}</span>
+                                </div>
+                                <p class="text-sm text-slate-700 font-medium leading-snug">${item.meaning}</p>
+                            </div>
+                            <div class="bg-emerald-50 p-2.5 rounded-xl text-xs text-emerald-900 italic">
+                                "${item.example}"
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderPartA() {
+            const container = document.getElementById('part-a-container');
+            container.innerHTML = partAQuestions.map(q => `
+                <div id="card-${q.id}" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 transition-all">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div class="text-base md:text-lg text-slate-800 leading-relaxed">
+                            ${q.prefix}
+                            <select id="input-${q.id}" class="mx-1 px-3 py-1.5 rounded-xl border-2 border-pink-300 bg-white font-semibold text-pink-700 focus:outline-none focus:border-pink-500">
+                                <option value="">-- choose word --</option>
+                                ${q.options.map(opt => `<option value="${opt}">${opt}</option>`).join('')}
+                            </select>
+                            ${q.suffix}
+                        </div>
+                        <button onclick="checkSelectItem('${q.id}', '${q.answer}')" class="shrink-0 bg-pink-600 hover:bg-pink-700 text-white font-semibold px-4 py-2 rounded-xl shadow-sm transition flex items-center justify-center gap-1.5 self-start md:self-center">
+                            <i class="fa-solid fa-check"></i> Check
+                        </button>
+                    </div>
+                    <div id="feedback-${q.id}" class="mt-2 text-sm font-semibold hidden"></div>
+                </div>
+            `).join('');
+        }
+
+        function renderPartB() {
+            const container = document.getElementById('part-b-container');
+            container.innerHTML = partBQuestions.map(q => `
+                <div id="card-${q.id}" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 transition-all">
+                    <p class="text-base md:text-lg text-slate-800 mb-3">${q.sentence}</p>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <select id="input-${q.id}" class="flex-1 px-3 py-2 rounded-xl border-2 border-sky-300 bg-white font-medium text-slate-700 focus:outline-none focus:border-sky-500">
+                            <option value="">-- select matching meaning --</option>
+                            ${partBOptions.map(opt => `<option value="${opt}">${opt}</option>`).join('')}
+                        </select>
+                        <button onclick="checkSelectItem('${q.id}', '${q.answer}')" class="shrink-0 bg-sky-600 hover:bg-sky-700 text-white font-semibold px-4 py-2 rounded-xl shadow-sm transition flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-check"></i> Check
+                        </button>
+                    </div>
+                    <div id="feedback-${q.id}" class="mt-2 text-sm font-semibold hidden"></div>
+                </div>
+            `).join('');
+        }
+
+        function renderMainPurpose() {
+            const container = document.getElementById('main-purpose-options');
+            container.innerHTML = mainPurposeChoices.map(c => `
+                <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-teal-200 hover:bg-teal-50 cursor-pointer transition">
+                    <input type="radio" name="main-purpose" value="${c.val}" class="w-4 h-4 text-teal-600 focus:ring-teal-500">
+                    <span class="text-slate-800 font-medium">${c.text}</span>
+                </label>
+            `).join('');
+        }
+
+        function renderHeadings() {
+            const container = document.getElementById('headings-container');
+            container.innerHTML = headingQuestions.map(q => `
+                <div id="card-${q.id}" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 transition-all">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex flex-wrap items-center gap-2 text-base md:text-lg font-medium text-slate-800">
+                            <span>${q.heading}</span>
+                            <span class="text-slate-400">→</span>
+                            <select id="input-${q.id}" class="px-3 py-1.5 rounded-xl border-2 border-teal-300 bg-white font-semibold text-teal-800 focus:outline-none focus:border-teal-500">
+                                <option value="">Paragraph ?</option>
+                                <option value="1">Paragraph 1</option>
+                                <option value="2">Paragraph 2</option>
+                                <option value="3">Paragraph 3</option>
+                                <option value="4">Paragraph 4</option>
+                                <option value="5">Paragraph 5</option>
+                            </select>
+                        </div>
+                        <button onclick="checkSelectItem('${q.id}', '${q.answer}')" class="shrink-0 bg-teal-600 hover:bg-teal-700 text-white font-semibold px-4 py-2 rounded-xl shadow-sm transition flex items-center justify-center gap-1.5 self-start sm:self-center">
+                            <i class="fa-solid fa-check"></i> Check
+                        </button>
+                    </div>
+                    <div id="feedback-${q.id}" class="mt-2 text-sm font-semibold hidden"></div>
+                </div>
+            `).join('');
+        }
+
+        function renderTrueFalse() {
+            const container = document.getElementById('tf-container');
+            container.innerHTML = tfQuestions.map(q => `
+                <div id="card-${q.id}" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 transition-all">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <p class="text-base md:text-lg text-slate-800 font-medium">${q.statement}</p>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="tf-${q.id}" value="T" class="peer sr-only">
+                                <span class="px-4 py-2 rounded-xl border-2 border-slate-300 bg-white font-bold text-slate-700 peer-checked:bg-indigo-600 peer-checked:text-white peer-checked:border-indigo-600 transition inline-block">T</span>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="tf-${q.id}" value="F" class="peer sr-only">
+                                <span class="px-4 py-2 rounded-xl border-2 border-slate-300 bg-white font-bold text-slate-700 peer-checked:bg-indigo-600 peer-checked:text-white peer-checked:border-indigo-600 transition inline-block">F</span>
+                            </label>
+                            <button onclick="checkTFItem('${q.id}')" class="ml-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-4 py-2 rounded-xl shadow-sm transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-check"></i> Check
+                            </button>
+                        </div>
+                    </div>
+                    <div id="feedback-${q.id}" class="mt-2 text-sm font-semibold hidden"></div>
+                </div>
+            `).join('');
+        }
+
+        function renderDetailQuestions() {
+            const container = document.getElementById('detail-container');
+            container.innerHTML = detailQuestions.map(q => `
+                <div id="card-${q.id}" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 transition-all">
+                    <p class="text-base md:text-lg font-bold text-slate-800 mb-3">${q.question}</p>
+                    <div class="space-y-2 mb-3">
+                        ${q.options.map(opt => `
+                            <label class="flex items-center gap-3 p-2.5 rounded-xl bg-white border border-slate-200 hover:bg-amber-50 cursor-pointer transition">
+                                <input type="radio" name="detail-${q.id}" value="${opt}" class="w-4 h-4 text-amber-600 focus:ring-amber-500">
+                                <span class="text-slate-700 font-medium">${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <button onclick="checkDetailItem('${q.id}')" class="bg-amber-500 hover:bg-amber-600 text-white font-semibold px-4 py-2 rounded-xl shadow-sm transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-check"></i> Check
+                        </button>
+                        <div id="feedback-${q.id}" class="text-sm font-semibold hidden"></div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // --- ITEM-BY-ITEM VALIDATION HANDLERS ---
+
+        function applyFeedbackState(cardId, feedbackId, isCorrect, message) {
+            const card = document.getElementById(cardId);
+            const fb = document.getElementById(feedbackId);
+            fb.classList.remove('hidden');
+
+            if (isCorrect) {
+                playSound('correct');
+                card.classList.remove('bg-slate-50', 'border-slate-200', 'bg-rose-50', 'border-rose-300', 'bg-teal-50/60', 'border-teal-100');
+                card.classList.add('bg-emerald-50', 'border-emerald-400');
+                fb.className = "mt-2 text-sm font-bold text-emerald-700 flex items-center gap-1.5";
+                fb.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600"></i> ${message}`;
+                solvedItems.add(cardId);
+                updateScoreDisplay();
+            } else {
+                playSound('wrong');
+                card.classList.remove('bg-slate-50', 'border-slate-200', 'bg-emerald-50', 'border-emerald-400', 'bg-teal-50/60', 'border-teal-100');
+                card.classList.add('bg-rose-50', 'border-rose-300');
+                fb.className = "mt-2 text-sm font-bold text-rose-600 flex items-center gap-1.5";
+                fb.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600"></i> ${message}`;
+            }
+        }
+
+        function checkSelectItem(id, correctAnswer) {
+            const selectEl = document.getElementById(`input-${id}`);
+            const userVal = selectEl.value;
+            if (!userVal) {
+                showModal("Select an Answer", "Please choose an option from the dropdown list before checking!", "warning");
+                return;
+            }
+            if (userVal === correctAnswer) {
+                applyFeedbackState(`card-${id}`, `feedback-${id}`, true, "Correct! Well done.");
+            } else {
+                applyFeedbackState(`card-${id}`, `feedback-${id}`, false, "Not quite right. Try again!");
+            }
+        }
+
+        function checkMainPurpose() {
+            const selected = document.querySelector('input[name="main-purpose"]:checked');
+            if (!selected) {
+                showModal("Select an Option", "Please choose 1, 2, or 3 before clicking Check Answer.", "warning");
+                return;
+            }
+            if (selected.value === "3") {
+                applyFeedbackState('main-purpose-card', 'main-purpose-feedback', true, "Correct! The passage describes how European cities hold car-free days.");
+            } else {
+                applyFeedbackState('main-purpose-card', 'main-purpose-feedback', false, "Incorrect. Look at the whole passage—what is the main topic?");
+            }
+        }
+
+        function checkTFItem(id) {
+            const qObj = tfQuestions.find(q => q.id === id);
+            const selected = document.querySelector(`input[name="tf-${id}"]:checked`);
+            if (!selected) {
+                showModal("Choose T or F", "Please select T (True) or F (False) before checking!", "warning");
+                return;
+            }
+            if (selected.value === qObj.answer) {
+                applyFeedbackState(`card-${id}`, `feedback-${id}`, true, `Correct! ${qObj.explanation}`);
+            } else {
+                applyFeedbackState(`card-${id}`, `feedback-${id}`, false, "Incorrect. Re-read the passage carefully and try again!");
+            }
+        }
+
+        function checkDetailItem(id) {
+            const qObj = detailQuestions.find(q => q.id === id);
+            const selected = document.querySelector(`input[name="detail-${id}"]:checked`);
+            if (!selected) {
+                showModal("Select an Answer", "Please choose one of the answers before checking!", "warning");
+                return;
+            }
+            if (selected.value === qObj.answer) {
+                applyFeedbackState(`card-${id}`, `feedback-${id}`, true, "Correct! Great reading comprehension.");
+            } else {
+                applyFeedbackState(`card-${id}`, `feedback-${id}`, false, "Not quite! Check the reading passage for details and try again.");
+            }
+        }
+
+        // --- NAVIGATION & UTILITIES ---
+
+        function switchTab(tabName) {
+            // Hide all sections
+            document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+            // Reset all tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('tab-active');
+                btn.classList.add('bg-slate-100', 'text-slate-700');
+            });
+
+            // Show target section
+            document.getElementById(`section-${tabName}`).classList.remove('hidden');
+            // Highlight target tab
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            activeBtn.classList.remove('bg-slate-100', 'text-slate-700');
+            activeBtn.classList.add('tab-active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        let vocabHighlighted = true;
+        function toggleHighlightVocab() {
+            vocabHighlighted = !vocabHighlighted;
+            const words = document.querySelectorAll('.vocab-word');
+            const btn = document.getElementById('btn-highlight');
+            words.forEach(w => {
+                if (vocabHighlighted) {
+                    w.classList.add('font-semibold', 'underline', 'decoration-dotted');
+                } else {
+                    w.classList.remove('font-semibold', 'underline', 'decoration-dotted');
+                }
+            });
+            btn.innerHTML = vocabHighlighted
+                ? '<i class="fa-solid fa-highlighter"></i> Highlight Key Words'
+                : '<i class="fa-regular fa-eye"></i> Show Highlights';
+        }
+
+        function resetAllExercises() {
+            solvedItems.clear();
+            updateScoreDisplay();
+            renderPartA();
+            renderPartB();
+            renderMainPurpose();
+            renderHeadings();
+            renderTrueFalse();
+            renderDetailQuestions();
+
+            const mpCard = document.getElementById('main-purpose-card');
+            mpCard.className = "p-5 rounded-2xl bg-teal-50/60 border border-teal-100 mb-6";
+            document.getElementById('main-purpose-feedback').innerHTML = "";
+
+            showModal("All Reset!", "All exercises have been cleared. Ready for a fresh start!", "success");
+        }
+
+        function showModal(title, message, type) {
+            const modal = document.getElementById('custom-modal');
+            const iconBox = document.getElementById('modal-icon');
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-message').textContent = message;
+
+            if (type === 'warning') {
+                iconBox.className = "w-16 h-16 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mx-auto text-3xl mb-4";
+                iconBox.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i>';
+            } else {
+                iconBox.className = "w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-3xl mb-4";
+                iconBox.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('custom-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Initialize on Window Load
+        window.onload = function () {
+            renderFlashcards();
+            renderPartA();
+            renderPartB();
+            renderMainPurpose();
+            renderHeadings();
+            renderTrueFalse();
+            renderDetailQuestions();
+            updateScoreDisplay();
+        };
+    </script>
+</body>
+</html>

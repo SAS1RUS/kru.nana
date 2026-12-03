@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spot the Error Game: Print Your Own Home (M.3 English)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#fdf4f5',
+                            100: '#fbe8eb',
+                            500: '#e11d48',
+                            600: '#be123c',
+                            700: '#9f1239',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+            min-height: 100vh;
+        }
+        .animate-bounce-slow {
+            animation: bounce 3s infinite;
+        }
+        .card-shadow {
+            box-shadow: 0 10px 25px -5px rgba(225, 29, 72, 0.1), 0 8px 10px -6px rgba(225, 29, 72, 0.1);
+        }
+    </style>
+</head>
+<body class="text-slate-800 flex flex-col min-h-screen">
+
+    <!-- Header / Navbar -->
+    <header class="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-50 px-4 py-3 border-b border-rose-100">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="bg-rose-500 text-white p-2.5 rounded-2xl shadow-md flex items-center justify-center">
+                    <i class="fa-solid fa-house-chimney text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg sm:text-xl text-rose-700 leading-tight">Print Your Own Home</h1>
+                    <p class="text-xs text-slate-500">Spot the Error Game • Presented by T. Nana</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-2">
+                <button onclick="toggleReferenceModal()" class="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold rounded-xl transition flex items-center space-x-1 border border-rose-200">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span class="hidden sm:inline">Original Text Reference</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-3xl w-full mx-auto px-4 py-6 flex flex-col justify-center">
+
+        <!-- Welcome Screen -->
+        <div id="welcome-screen" class="bg-white rounded-3xl p-6 sm:p-10 card-shadow border border-rose-100 text-center">
+            <div class="w-20 h-20 bg-rose-100 text-rose-600 rounded-full flex items-center justify-center mx-auto mb-6 text-3xl shadow-inner">
+                <i class="fa-solid fa-magnifying-glass-chart"></i>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-800 mb-3">Test Your Reading Comprehension!</h2>
+            <p class="text-slate-600 text-sm sm:text-base max-w-lg mx-auto mb-8">
+                Based on the reading passage <span class="text-rose-600 font-semibold">"Print your own home"</span>, some sentences contain factual errors compared to the original text. Click on the incorrect word or part!
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 text-left bg-rose-50/60 p-4 rounded-2xl border border-rose-100">
+                <div class="flex items-start space-x-3">
+                    <div class="bg-rose-500 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">1</div>
+                    <p class="text-xs text-slate-600">Total of <span class="font-bold text-slate-800">20 questions</span> from 4 paragraphs</p>
+                </div>
+                <div class="flex items-start space-x-3">
+                    <div class="bg-rose-500 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">2</div>
+                    <p class="text-xs text-slate-600">Click on the <span class="font-bold text-rose-600">incorrect word</span> in the sentence</p>
+                </div>
+                <div class="flex items-start space-x-3">
+                    <div class="bg-rose-500 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">3</div>
+                    <p class="text-xs text-slate-600">Earn points and view explanations</p>
+                </div>
+            </div>
+            <button onclick="startGame()" class="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-rose-500 to-rose-600 hover:from-rose-600 hover:to-rose-700 text-white font-bold rounded-2xl shadow-lg shadow-rose-500/30 transition transform hover:-translate-y-0.5 text-base flex items-center justify-center space-x-2 mx-auto">
+                <span>Start Game</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <!-- Game Play Screen -->
+        <div id="game-screen" class="hidden flex flex-col space-y-6">
+            <!-- Progress & Score Bar -->
+            <div class="bg-white rounded-2xl p-4 card-shadow border border-rose-100 flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <span class="px-3 py-1 bg-rose-100 text-rose-700 font-bold rounded-xl text-xs sm:text-sm" id="question-counter">Question 1 / 5</span>
+                    <span class="text-xs sm:text-sm text-slate-500 font-medium" id="paragraph-tag">Paragraph 1</span>
+                </div>
+                <div class="flex items-center space-x-2 text-rose-600 font-bold text-sm sm:text-base">
+                    <i class="fa-solid fa-star text-amber-400"></i>
+                    <span id="score-display">Score: 0</span>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 card-shadow border border-rose-100 relative">
+                <div class="absolute -top-3 left-8 bg-rose-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow">
+                    Spot the Error!
+                </div>
+                
+                <div class="mt-2 mb-6">
+                    <p class="text-xs text-rose-500 font-semibold uppercase tracking-wider mb-2">Instruction: Click on the word in the sentence below that is incorrect according to the passage.</p>
+                    <div id="sentence-container" class="flex flex-wrap gap-2 text-base sm:text-xl font-medium text-slate-700 bg-slate-50 p-6 rounded-2xl border border-slate-200 leading-relaxed items-center">
+                        <!-- Dynamic word tokens rendered here -->
+                    </div>
+                </div>
+
+                <!-- Feedback Area (Hidden initially) -->
+                <div id="feedback-area" class="hidden mt-6 p-4 rounded-2xl transition animate-fade-in border">
+                    <div class="flex items-start space-x-3">
+                        <div id="feedback-icon" class="text-2xl mt-0.5 shrink-0"></div>
+                        <div class="flex-grow">
+                            <h4 id="feedback-title" class="font-bold text-base mb-1"></h4>
+                            <p id="feedback-desc" class="text-xs sm:text-sm text-slate-600 mb-4"></p>
+                            <button onclick="nextQuestion()" class="px-5 py-2.5 bg-rose-500 hover:bg-rose-600 text-white text-xs sm:text-sm font-semibold rounded-xl shadow transition flex items-center space-x-2">
+                                <span id="next-btn-text">Next Question</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="hidden bg-white rounded-3xl p-6 sm:p-10 card-shadow border border-rose-100 text-center">
+            <div class="w-20 h-20 bg-amber-100 text-amber-500 rounded-full flex items-center justify-center mx-auto mb-6 text-3xl shadow-inner animate-bounce-slow">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-800 mb-2">Fantastic Job! Game Completed</h2>
+            <p class="text-slate-600 text-sm sm:text-base mb-6">Here is your final score for the 3D Printing challenge:</p>
+            
+            <div class="bg-rose-50 border border-rose-100 rounded-2xl p-6 max-w-xs mx-auto mb-8">
+                <div class="text-xs text-rose-500 font-semibold uppercase tracking-wider mb-1">Your Total Score</div>
+                <div class="text-4xl sm:text-5xl font-extrabold text-rose-600" id="final-score">0 / 5</div>
+                <p class="text-xs text-slate-500 mt-2" id="result-comment">Great work!</p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row justify-center gap-3">
+                <button onclick="restartGame()" class="px-6 py-3 bg-rose-500 hover:bg-rose-600 text-white font-bold rounded-2xl shadow transition flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-rotate-right"></i>
+                    <span>Play Again</span>
+                </button>
+                <button onclick="toggleReferenceModal()" class="px-6 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-2xl transition flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>Review Passage</span>
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Reference Article Modal -->
+    <div id="reference-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-rose-100 overflow-hidden">
+            <div class="bg-rose-600 text-white px-6 py-4 flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-newspaper text-xl"></i>
+                    <h3 class="font-bold text-lg">Original Passage: Print Your Own Home</h3>
+                </div>
+                <button onclick="toggleReferenceModal()" class="text-white/80 hover:text-white text-xl p-1">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-6 overflow-y-auto space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                    <h4 class="font-bold text-rose-600 mb-1">Paragraph 1</h4>
+                    <p>American engineer Chuck Hull introduced 3D printing in <strong>1986</strong>. Now we can build many different things using 3D technology, including bridges and buildings.</p>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                    <h4 class="font-bold text-rose-600 mb-1">Paragraph 2</h4>
+                    <p>It's quick: in Russia they built one house in just <strong>24 hours</strong>. This means it's a very good way to build houses to help people in an emergency situation. It's more environmentally friendly: you can make 3D houses from <strong>recycled</strong> materials. It's cheap: Chinese company Winsun says 3D houses use <strong>60%</strong> fewer materials and <strong>70%</strong> less time than traditional buildings. It's strong: 3D houses are better in a strong wind than many normal houses.</p>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                    <h4 class="font-bold text-rose-600 mb-1">Paragraph 3</h4>
+                    <p>In the Netherlands, the <strong>architects</strong> at Van Wijnen are working on what they say are the first 3D printed houses that people will actually be able to live in. The houses will have unusual <strong>shapes</strong>. The first house will be on one <strong>floor</strong>; it won't have any stairs. The other houses will be bigger, with more floors and several bedrooms. If everything goes to plan, people will move into the houses next year.</p>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                    <h4 class="font-bold text-rose-600 mb-1">Paragraph 4</h4>
+                    <p>In the future, people will be able to design their own personalized homes much more cheaply. And some organizations, like charity New Story, think 3D printing might help with housing problems in <strong>the developing world</strong>. But 3D technology could also be important in space. The European Space Agency is working on a 3D-printed <strong>space station</strong> and NASA is planning to use 3D technology to build on Mars.</p>
+                </div>
+            </div>
+            <div class="bg-slate-50 px-6 py-4 border-t border-slate-200 text-right">
+                <button onclick="toggleReferenceModal()" class="px-5 py-2 bg-rose-500 hover:bg-rose-600 text-white font-semibold rounded-xl text-xs sm:text-sm transition">
+                    Got it, Close Modal
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center py-4 text-xs text-slate-400">
+        M.3 Basic English Learning Material • Designed by Miss Sasirus Rukchart
+    </footer>
+
+    <!-- Game Logic Script -->
+    <script>
+        // Game Questions Data based on "Print Your Own Home" reading (20 Diverse Questions covering all paragraphs)
+        const questions = [
+            // Paragraph 1 questions (Introduction & Chuck Hull)
+            {
+                id: 1,
+                paragraph: "Paragraph 1",
+                words: ["American", "engineer", "Chuck", "Hull", "introduced", "3D", "printing", "in", "2005."],
+                errorIndex: 8,
+                correctWord: "1986",
+                explanation: "According to the passage, Chuck Hull introduced 3D printing in 1986, not 2005."
+            },
+            {
+                id: 2,
+                paragraph: "Paragraph 1",
+                words: ["British", "engineer", "Chuck", "Hull", "introduced", "3D", "printing", "in", "1986."],
+                errorIndex: 0,
+                correctWord: "American",
+                explanation: "According to the passage, Chuck Hull is an American engineer."
+            },
+            {
+                id: 3,
+                paragraph: "Paragraph 1",
+                words: ["Now", "we", "can", "build", "many", "different", "things", "using", "3D", "technology,", "including", "planes", "and", "buildings."],
+                errorIndex: 11,
+                correctWord: "bridges",
+                explanation: "According to the passage, we can build bridges and buildings using 3D technology."
+            },
+
+            // Paragraph 2 questions (Quick, Russia, Emergency, Recycled, Winsun, Strong wind)
+            {
+                id: 4,
+                paragraph: "Paragraph 2",
+                words: ["It's", "quick:", "in", "Japan", "they", "built", "one", "house", "in", "just", "24", "hours."],
+                errorIndex: 3,
+                correctWord: "Russia",
+                explanation: "According to the passage, they built one house in just 24 hours in Russia."
+            },
+            {
+                id: 5,
+                paragraph: "Paragraph 2",
+                words: ["This", "means", "it's", "a", "very", "good", "way", "to", "build", "houses", "to", "help", "people", "in", "a", "holiday", "situation."],
+                errorIndex: 15,
+                correctWord: "emergency",
+                explanation: "According to the passage, 3D houses help people in an emergency situation."
+            },
+            {
+                id: 6,
+                paragraph: "Paragraph 2",
+                words: ["It's", "more", "environmentally", "friendly:", "you", "can", "make", "3D", "houses", "from", "plastic", "materials."],
+                errorIndex: 10,
+                correctWord: "recycled",
+                explanation: "According to the passage, you can make 3D houses from recycled materials."
+            },
+            {
+                id: 7,
+                paragraph: "Paragraph 2",
+                words: ["It's", "cheap:", "Japanese", "company", "Winsun", "says", "3D", "houses", "use", "fewer", "materials."],
+                errorIndex: 2,
+                correctWord: "Chinese",
+                explanation: "According to the passage, Winsun is a Chinese company."
+            },
+            {
+                id: 8,
+                paragraph: "Paragraph 2",
+                words: ["Chinese", "company", "Winsun", "says", "3D", "houses", "use", "40%", "fewer", "materials."],
+                errorIndex: 7,
+                correctWord: "60%",
+                explanation: "According to the passage, 3D houses use 60% fewer materials."
+            },
+            {
+                id: 9,
+                paragraph: "Paragraph 2",
+                words: ["Winsun", "says", "3D", "houses", "use", "60%", "fewer", "materials", "and", "50%", "less", "time", "than", "traditional", "buildings."],
+                errorIndex: 9,
+                correctWord: "70%",
+                explanation: "According to the passage, 3D houses use 70% less time than traditional buildings."
+            },
+            {
+                id: 10,
+                paragraph: "Paragraph 2",
+                words: ["It's", "strong:", "3D", "houses", "are", "better", "in", "an", "earthquake", "than", "many", "normal", "houses."],
+                errorIndex: 8,
+                correctWord: "strong wind",
+                explanation: "According to the passage, 3D houses are better in a strong wind than many normal houses."
+            },
+
+            // Paragraph 3 questions (Netherlands, Van Wijnen, architects, shapes, one floor, stairs, next year)
+            {
+                id: 11,
+                paragraph: "Paragraph 3",
+                words: ["In", "Germany,", "the", "architects", "at", "Van", "Wijnen", "are", "working", "on", "3D", "printed", "houses."],
+                errorIndex: 1,
+                correctWord: "Netherlands",
+                explanation: "According to the passage, this is happening in the Netherlands."
+            },
+            {
+                id: 12,
+                paragraph: "Paragraph 3",
+                words: ["In", "the", "Netherlands,", "the", "builders", "at", "Van", "Wijnen", "are", "working", "on", "3D", "printed", "houses."],
+                errorIndex: 4,
+                correctWord: "architects",
+                explanation: "According to the passage, the architects at Van Wijnen are working on the houses."
+            },
+            {
+                id: 13,
+                paragraph: "Paragraph 3",
+                words: ["The", "houses", "will", "have", "unusual", "colors.", "The", "first", "house", "will", "be", "on", "one", "floor."],
+                errorIndex: 4,
+                correctWord: "shapes",
+                explanation: "According to the passage, the houses will have unusual shapes."
+            },
+            {
+                id: 14,
+                paragraph: "Paragraph 3",
+                words: ["The", "first", "house", "will", "be", "on", "two", "floors;", "it", "won't", "have", "any", "stairs."],
+                errorIndex: 6,
+                correctWord: "one",
+                explanation: "According to the passage, the first house will be on one floor."
+            },
+            {
+                id: 15,
+                paragraph: "Paragraph 3",
+                words: ["The", "first", "house", "will", "be", "on", "one", "floor;", "it", "will", "have", "many", "stairs."],
+                errorIndex: 11,
+                correctWord: "won't have any",
+                explanation: "According to the passage, it won't have any stairs."
+            },
+            {
+                id: 16,
+                paragraph: "Paragraph 3",
+                words: ["The", "other", "houses", "will", "be", "smaller,", "with", "more", "floors", "and", "several", "bedrooms."],
+                errorIndex: 5,
+                correctWord: "bigger",
+                explanation: "According to the passage, the other houses will be bigger."
+            },
+            {
+                id: 17,
+                paragraph: "Paragraph 3",
+                words: ["If", "everything", "goes", "to", "plan,", "people", "will", "move", "into", "the", "houses", "next", "month."],
+                errorIndex: 11,
+                correctWord: "next year",
+                explanation: "According to the passage, people will move into the houses next year."
+            },
+
+            // Paragraph 4 questions (Personalized homes, New Story charity, developing world, ESA space station, Mars)
+            {
+                id: 18,
+                paragraph: "Paragraph 4",
+                words: ["And", "some", "organizations,", "like", "business", "New", "Story,", "think", "3D", "printing", "might", "help", "housing", "problems."],
+                errorIndex: 4,
+                correctWord: "charity",
+                explanation: "According to the passage, New Story is a charity organization."
+            },
+            {
+                id: 19,
+                paragraph: "Paragraph 4",
+                words: ["The", "European", "Space", "Agency", "is", "working", "on", "a", "3D-printed", "space", "station", "and", "NASA", "is", "planning", "to", "build", "on", "the", "Moon."],
+                errorIndex: 18,
+                correctWord: "Mars",
+                explanation: "According to the passage, NASA is planning to use 3D technology to build on Mars."
+            },
+            {
+                id: 20,
+                paragraph: "Paragraph 4",
+                words: ["The", "US", "Space", "Agency", "is", "working", "on", "a", "3D-printed", "space", "station", "for", "future", "astronauts."],
+                errorIndex: 1,
+                correctWord: "European",
+                explanation: "According to the passage, it is the European Space Agency working on the space station."
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let answered = false;
+
+        function startGame() {
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('game-screen').classList.remove('hidden');
+            currentQuestionIndex = 0;
+            score = 0;
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            answered = false;
+            const q = questions[currentQuestionIndex];
+            document.getElementById('question-counter').innerText = `Question ${currentQuestionIndex + 1} / ${questions.length}`;
+            document.getElementById('paragraph-tag').innerText = q.paragraph;
+            document.getElementById('feedback-area').classList.add('hidden');
+
+            const container = document.getElementById('sentence-container');
+            container.innerHTML = '';
+
+            q.words.forEach((word, idx) => {
+                const span = document.createElement('span');
+                span.innerText = word;
+                span.className = "px-3 py-1.5 bg-white border border-slate-300 rounded-xl cursor-pointer hover:bg-rose-50 hover:border-rose-300 transition shadow-sm select-none";
+                span.onclick = () => selectWord(idx);
+                container.appendChild(span);
+            });
+        }
+
+        function selectWord(selectedIndex) {
+            if (answered) return;
+            answered = true;
+
+            const q = questions[currentQuestionIndex];
+            const container = document.getElementById('sentence-container');
+            const spans = container.children;
+
+            const feedbackArea = document.getElementById('feedback-area');
+            const feedbackIcon = document.getElementById('feedback-icon');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackDesc = document.getElementById('feedback-desc');
+            const nextBtnText = document.getElementById('next-btn-text');
+
+            if (selectedIndex === q.errorIndex) {
+                score++;
+                spans[selectedIndex].className = "px-3 py-1.5 bg-emerald-100 border-2 border-emerald-500 text-emerald-800 font-bold rounded-xl shadow-sm";
+                
+                feedbackArea.className = "mt-6 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 transition animate-fade-in";
+                feedbackIcon.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-500"></i>';
+                feedbackTitle.innerText = "Correct! 🎉";
+                feedbackTitle.className = "font-bold text-base mb-1 text-emerald-800";
+                feedbackDesc.innerHTML = `<span class="font-semibold text-emerald-700">Awesome!</span> You found the error in this sentence.<br><span class="text-slate-600 mt-1 block">${q.explanation}</span>`;
+            } else {
+                spans[selectedIndex].className = "px-3 py-1.5 bg-rose-100 border-2 border-rose-500 text-rose-800 font-bold rounded-xl shadow-sm";
+                spans[q.errorIndex].className = "px-3 py-1.5 bg-amber-100 border-2 border-amber-500 text-amber-800 font-bold rounded-xl shadow-sm animate-pulse";
+
+                feedbackArea.className = "mt-6 p-4 rounded-2xl bg-rose-50 border border-rose-200 transition animate-fade-in";
+                feedbackIcon.innerHTML = '<i class="fa-solid fa-circle-xmark text-rose-500"></i>';
+                feedbackTitle.innerText = "Incorrect 💡";
+                feedbackTitle.className = "font-bold text-base mb-1 text-rose-800";
+                feedbackDesc.innerHTML = `<span class="font-semibold text-rose-700">The actual error word is: "${q.words[q.errorIndex]}"</span><br><span class="text-slate-600 mt-1 block">${q.explanation}</span>`;
+            }
+
+            if (currentQuestionIndex === questions.length - 1) {
+                nextBtnText.innerText = "View Final Score";
+            } else {
+                nextBtnText.innerText = "Next Question";
+            }
+
+            feedbackArea.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < questions.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            document.getElementById('game-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            document.getElementById('final-score').innerText = `${score} / ${questions.length}`;
+
+            const commentEl = document.getElementById('result-comment');
+            if (score === 20) {
+                commentEl.innerText = "Outstanding! Perfect score on all 20 questions! 🌟";
+            } else if (score >= 15) {
+                commentEl.innerText = "Fantastic job! You have an amazing grasp of the text. 👍";
+            } else if (score >= 10) {
+                commentEl.innerText = "Good effort! Keep practicing to improve further. 💪";
+            } else {
+                commentEl.innerText = "Review the passage and try again to boost your score! 📚";
+            }
+        }
+
+        function restartGame() {
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('welcome-screen').classList.remove('hidden');
+        }
+
+        function toggleReferenceModal() {
+            const modal = document.getElementById('reference-modal');
+            modal.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>

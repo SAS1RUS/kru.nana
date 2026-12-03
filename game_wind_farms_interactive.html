@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 11: Wind Farms | Grade 10 Reading & Writing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #dcfce7 50%, #fef9c3 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+        /* Windmill Animation */
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .windmill-blades {
+            transform-origin: 50px 45px;
+            animation: spinSlow 6s linear infinite;
+        }
+        .windmill-blades-fast {
+            transform-origin: 50px 45px;
+            animation: spinSlow 2.5s linear infinite;
+        }
+        /* Floating Clouds */
+        @keyframes floatCloud {
+            0%, 100% { transform: translateX(0px); }
+            50% { transform: translateX(20px); }
+        }
+        .cloud-float {
+            animation: floatCloud 7s ease-in-out infinite;
+        }
+        /* Card Flip & Hover Effects */
+        .vocab-card {
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .vocab-card:hover {
+            transform: translateY(-6px) scale(1.02);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.4);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0ea5e9;
+            border-radius: 9999px;
+        }
+        /* Tab Active Indicator */
+        .tab-btn.active {
+            background: linear-gradient(135deg, #0284c7, #10b981);
+            color: white;
+            box-shadow: 0 10px 20px -5px rgba(16, 185, 129, 0.4);
+            transform: translateY(-2px);
+        }
+        /* Shake animation for wrong answer */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+        .animate-shake {
+            animation: shake 0.35s ease-in-out;
+        }
+        /* Pop animation for correct answer */
+        @keyframes pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+            100% { transform: scale(1); }
+        }
+        .animate-pop {
+            animation: pop 0.35s ease-out;
+        }
+        /* Clue Hunt Interactive Target Styling */
+        .clue-target {
+            cursor: pointer;
+            border-radius: 0.45rem;
+            padding: 0.05rem 0.3rem;
+            transition: all 0.2s ease;
+            border-bottom: 2px dashed #38bdf8;
+            background-color: rgba(224, 242, 254, 0.55);
+        }
+        .clue-target:hover {
+            background-color: #bae6fd;
+            transform: translateY(-1px);
+        }
+        .clue-target.found {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #ffffff;
+            font-weight: 700;
+            border-bottom: none;
+            box-shadow: 0 3px 10px rgba(16, 185, 129, 0.35);
+            padding: 0.1rem 0.45rem;
+        }
+        @keyframes radarPulse {
+            0% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.5); }
+            70% { box-shadow: 0 0 0 10px rgba(14, 165, 233, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0); }
+        }
+        .radar-pulse {
+            animation: radarPulse 2s infinite;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-emerald-200 selection:text-emerald-900">
+
+    <!-- Top Credit Banner & Header -->
+    <header class="relative bg-white/80 backdrop-blur-md border-b border-sky-200/80 shadow-sm sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <!-- Course & Unit Info -->
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-sky-500 to-emerald-400 flex items-center justify-center text-white shadow-md">
+                    <i class="fa-solid fa-fan fa-spin text-xl" style="--fa-animation-duration: 5s;"></i>
+                </div>
+                <div>
+                    <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold tracking-wider uppercase bg-sky-100 text-sky-700">
+                        Grade 10 (M.4) • English Reading & Writing
+                    </span>
+                    <h1 class="text-xl sm:text-2xl font-bold text-slate-800 leading-tight">
+                        Unit 11: <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-600 to-emerald-600">Wind Farms</span>
+                    </h1>
+                </div>
+            </div>
+
+            <!-- Teacher Credit Badge -->
+            <div class="flex items-center gap-2.5 bg-gradient-to-r from-amber-100 via-yellow-100 to-emerald-100 border border-amber-300/80 px-4 py-2 rounded-2xl shadow-sm">
+                <div class="w-8 h-8 rounded-full bg-amber-400 text-white flex items-center justify-center shadow-inner shrink-0">
+                    <i class="fa-solid fa-chalkboard-user text-sm"></i>
+                </div>
+                <div class="text-left">
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-amber-700 leading-none">Presented by</p>
+                    <p class="text-sm sm:text-base font-display font-bold text-slate-800 leading-tight">
+                        Miss Sasirus Rukchart <span class="text-emerald-700">(T. Nana)</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Decorative Hero Banner with Animated Windmills -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-sky-400 via-sky-300 to-emerald-200 pt-6 pb-10 px-4 border-b-4 border-emerald-400/50">
+        <!-- Clouds -->
+        <div class="cloud-float absolute top-4 left-10 text-white/70 text-5xl pointer-events-none"><i class="fa-solid fa-cloud"></i></div>
+        <div class="cloud-float absolute top-8 right-16 text-white/60 text-6xl pointer-events-none" style="animation-delay: 2s;"><i class="fa-solid fa-cloud"></i></div>
+        <div class="cloud-float absolute top-2 left-1/2 text-white/50 text-4xl pointer-events-none" style="animation-delay: 4s;"><i class="fa-solid fa-cloud"></i></div>
+
+        <div class="max-w-5xl mx-auto relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="text-center md:text-left text-slate-900 max-w-xl">
+                <div class="inline-flex items-center gap-2 bg-white/90 backdrop-blur px-3.5 py-1.5 rounded-full text-sm font-bold text-emerald-700 shadow-sm mb-3">
+                    <i class="fa-solid fa-leaf text-emerald-500"></i> Green Energy & Environment
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 drop-shadow-sm mb-2">
+                    Clean Power from the Wind!
+                </h2>
+                <p class="text-slate-800 font-medium text-base sm:text-lg leading-relaxed bg-white/60 backdrop-blur-sm p-3.5 rounded-2xl border border-white/80">
+                    Explore key vocabulary, hunt for clues inside the reading passage, and test your comprehension with randomized item-by-item practice!
+                </p>
+            </div>
+
+            <!-- Interactive SVG Windmill Scene -->
+            <div class="relative w-64 h-44 shrink-0 flex items-end justify-center">
+                <svg viewBox="0 0 220 150" class="w-full h-full drop-shadow-md">
+                    <!-- Sun -->
+                    <circle cx="185" cy="30" r="18" fill="#FBBF24" />
+                    <circle cx="185" cy="30" r="23" fill="#FDE68A" opacity="0.5" />
+                    <!-- Hills -->
+                    <path d="M0,150 Q60,95 130,150 Z" fill="#34D399" />
+                    <path d="M80,150 Q155,85 220,150 Z" fill="#10B981" />
+                    
+                    <!-- Windmill 1 (Left) -->
+                    <g transform="translate(25, 10)">
+                        <polygon points="47,45 53,45 56,125 44,125" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+                        <g class="windmill-blades">
+                            <path d="M50,45 L47,8 L53,8 Z" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+                            <path d="M50,45 L82,63 L79,68 Z" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+                            <path d="M50,45 L18,63 L21,68 Z" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+                        </g>
+                        <circle cx="50" cy="45" r="4" fill="#0284C7"/>
+                    </g>
+
+                    <!-- Windmill 2 (Right, Taller) -->
+                    <g transform="translate(100, -5)">
+                        <polygon points="46,45 54,45 58,135 42,135" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+                        <g class="windmill-blades-fast">
+                            <path d="M50,45 L46,3 L54,3 Z" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+                            <path d="M50,45 L86,66 L82,72 Z" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+                            <path d="M50,45 L14,66 L18,72 Z" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+                        </g>
+                        <circle cx="50" cy="45" r="4.5" fill="#10B981"/>
+                    </g>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Container -->
+    <main class="max-w-5xl mx-auto px-4 -mt-6 relative z-20 pb-16">
+        
+        <!-- Navigation Tabs & Score Tracker -->
+        <div class="bg-white/95 backdrop-blur-md rounded-3xl p-2.5 shadow-lg border border-sky-100 mb-6 flex flex-col lg:flex-row items-center justify-between gap-3">
+            <div class="flex flex-wrap justify-center gap-1.5 w-full lg:w-auto" role="tablist">
+                <button onclick="switchTab('vocab')" id="tab-vocab" class="tab-btn active px-4 py-2.5 rounded-2xl font-display font-semibold text-sm sm:text-base transition-all flex items-center gap-2 text-slate-600 hover:bg-sky-50">
+                    <i class="fa-solid fa-spell-check"></i> 1. Vocabulary
+                </button>
+                <button onclick="switchTab('reading')" id="tab-reading" class="tab-btn px-4 py-2.5 rounded-2xl font-display font-semibold text-sm sm:text-base transition-all flex items-center gap-2 text-slate-600 hover:bg-sky-50">
+                    <i class="fa-solid fa-book-open-reader"></i> 2. Reading Passage
+                </button>
+                <button onclick="switchTab('ex-vocab')" id="tab-ex-vocab" class="tab-btn px-4 py-2.5 rounded-2xl font-display font-semibold text-sm sm:text-base transition-all flex items-center gap-2 text-slate-600 hover:bg-sky-50">
+                    <i class="fa-solid fa-puzzle-piece"></i> 3. Vocab Game
+                </button>
+                <button onclick="switchTab('ex-reading')" id="tab-ex-reading" class="tab-btn px-4 py-2.5 rounded-2xl font-display font-semibold text-sm sm:text-base transition-all flex items-center gap-2 text-slate-600 hover:bg-sky-50">
+                    <i class="fa-solid fa-gamepad"></i> 4. Reading Quiz
+                </button>
+            </div>
+
+            <!-- Live Score Badge -->
+            <div class="flex items-center gap-3 bg-gradient-to-r from-sky-50 to-emerald-50 px-4 py-2 rounded-2xl border border-emerald-200 shrink-0">
+                <div class="flex items-center gap-1.5 text-amber-500 font-bold">
+                    <i class="fa-solid fa-star text-lg"></i>
+                    <span class="text-slate-700 text-sm">Total Score:</span>
+                </div>
+                <span id="total-score-display" class="font-display font-bold text-lg text-emerald-600">0 / 30</span>
+            </div>
+        </div>
+
+        <!-- ==================== TAB 1: VOCABULARY FLASHCARDS ==================== -->
+        <section id="section-vocab" class="space-y-6">
+            <div class="bg-white/90 backdrop-blur rounded-3xl p-6 shadow-md border border-sky-100">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                    <div>
+                        <h3 class="text-2xl font-bold text-sky-800 flex items-center gap-2">
+                            <span class="w-8 h-8 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center text-base"><i class="fa-solid fa-lightbulb"></i></span>
+                            Key Vocabulary
+                        </h3>
+                        <p class="text-slate-600 text-sm mt-1">Click the speaker button to listen to the pronunciation and study the English definitions & examples.</p>
+                    </div>
+                </div>
+
+                <div id="vocab-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Cards populated by JS -->
+                </div>
+
+                <div class="mt-8 flex justify-end">
+                    <button onclick="switchTab('reading')" class="bg-gradient-to-r from-sky-500 to-emerald-500 hover:from-sky-600 hover:to-emerald-600 text-white font-display font-semibold px-6 py-3 rounded-2xl shadow-md transition-all flex items-center gap-2">
+                        Next: Read & Hunt Clues <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: READING PASSAGE & WIND RADAR ==================== -->
+        <section id="section-reading" class="hidden space-y-6">
+            <div class="bg-white/95 backdrop-blur rounded-3xl p-6 sm:p-8 shadow-md border border-emerald-100">
+                <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full">Green News • Interactive Reading</span>
+                        <h3 class="text-2xl sm:text-3xl font-bold text-slate-800 mt-2">11 Wind Farms</h3>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="toggleRadarMode()" id="btn-radar-mode" class="px-4 py-2 rounded-xl text-sm font-bold bg-gradient-to-r from-sky-500 to-teal-500 text-white shadow-sm hover:opacity-95 transition-all flex items-center gap-2 radar-pulse">
+                            <i class="fa-solid fa-satellite-dish"></i> Wind Radar Hunt: <span id="radar-status">ON</span>
+                        </button>
+                        <button onclick="toggleHighlightVocab()" id="btn-highlight" class="px-4 py-2 rounded-xl text-sm font-semibold bg-amber-100 text-amber-800 hover:bg-amber-200 transition-colors flex items-center gap-2">
+                            <i class="fa-solid fa-highlighter"></i> Key Words: <span id="highlight-status">ON</span>
+                        </button>
+                        <button onclick="readPassageAloud()" id="btn-read-aloud" class="px-4 py-2 rounded-xl text-sm font-semibold bg-sky-100 text-sky-800 hover:bg-sky-200 transition-colors flex items-center gap-2">
+                            <i class="fa-solid fa-volume-high"></i> Listen
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Wind Radar / Clue Hunt Mission Console -->
+                <div id="radar-console" class="mb-6 bg-gradient-to-r from-sky-900 via-slate-900 to-emerald-950 text-white rounded-3xl p-5 shadow-lg border-2 border-sky-400/50">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 mb-3 border-b border-white/15">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-2xl bg-sky-500/20 border border-sky-400 flex items-center justify-center text-sky-300 shrink-0">
+                                <i class="fa-solid fa-radar fa-spin" style="--fa-animation-duration: 4s;"></i>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs font-bold uppercase tracking-widest text-sky-300">Wind Radar • Clue Hunt Game</span>
+                                    <span id="radar-progress-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/30 text-emerald-200 border border-emerald-400/40">0 / 6 Clues Found</span>
+                                </div>
+                                <h4 class="text-base sm:text-lg font-display font-bold text-white">Scan the text & click the exact phrase that answers the active clue!</h4>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1.5 self-start md:self-center" id="radar-dots">
+                            <!-- Clue step buttons populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Active Clue Display -->
+                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="space-y-1">
+                            <span id="radar-clue-tag" class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-lg bg-amber-400 text-slate-900">
+                                Clue #1
+                            </span>
+                            <p id="radar-clue-prompt" class="text-base sm:text-lg font-semibold text-white">
+                                Loading clue...
+                            </p>
+                            <p id="radar-clue-hint" class="text-xs text-sky-200">
+                                Scan across all 5 paragraphs to find the matching fact!
+                            </p>
+                        </div>
+                        <div id="radar-feedback" class="shrink-0"></div>
+                    </div>
+                </div>
+
+                <!-- 5 Numbered Paragraphs -->
+                <div id="passage-container" class="space-y-4 text-base sm:text-lg leading-relaxed text-slate-700">
+                    <!-- Populated by JS -->
+                </div>
+
+                <div class="mt-8 pt-4 border-t border-slate-100 flex flex-wrap justify-between items-center gap-4">
+                    <button onclick="switchTab('vocab')" class="px-5 py-2.5 rounded-2xl font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-colors flex items-center gap-2">
+                        <i class="fa-solid fa-arrow-left"></i> Back to Vocabulary
+                    </button>
+                    <button onclick="switchTab('ex-vocab')" class="bg-gradient-to-r from-sky-500 to-emerald-500 hover:from-sky-600 hover:to-emerald-600 text-white font-display font-semibold px-6 py-3 rounded-2xl shadow-md transition-all flex items-center gap-2">
+                        Start Practice Games <i class="fa-solid fa-gamepad"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: VOCABULARY PRACTICE GAME ==================== -->
+        <section id="section-ex-vocab" class="hidden space-y-8">
+            
+            <!-- Part A: Complete each sentence -->
+            <div class="bg-white/95 backdrop-blur rounded-3xl p-6 sm:p-8 shadow-md border border-sky-100">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <div>
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-700 uppercase">Vocabulary Practice • Part A</span>
+                        <h3 class="text-xl sm:text-2xl font-bold text-slate-800 mt-1">Complete each sentence with the correct word.</h3>
+                    </div>
+                    <span class="text-sm font-bold text-sky-600 bg-sky-50 px-3 py-1.5 rounded-xl border border-sky-200 self-start">
+                        Check each item individually!
+                    </span>
+                </div>
+
+                <!-- Word Bank Pill Box -->
+                <div class="bg-gradient-to-r from-pink-50 via-purple-50 to-indigo-50 border border-pink-200 rounded-2xl p-4 mb-6 flex flex-wrap items-center justify-center gap-3">
+                    <span class="text-xs font-bold uppercase tracking-wider text-pink-600 mr-1"><i class="fa-solid fa-box-open"></i> Word Bank:</span>
+                    <span class="px-3.5 py-1 bg-white rounded-xl font-bold text-slate-700 shadow-sm border border-pink-100">future</span>
+                    <span class="px-3.5 py-1 bg-white rounded-xl font-bold text-slate-700 shadow-sm border border-pink-100">electricity</span>
+                    <span class="px-3.5 py-1 bg-white rounded-xl font-bold text-slate-700 shadow-sm border border-pink-100">spoil</span>
+                    <span class="px-3.5 py-1 bg-white rounded-xl font-bold text-slate-700 shadow-sm border border-pink-100">farmer</span>
+                    <span class="px-3.5 py-1 bg-white rounded-xl font-bold text-slate-700 shadow-sm border border-pink-100">company</span>
+                </div>
+
+                <div id="vocab-part-a-list" class="space-y-4">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+
+            <!-- Part B: Synonym Match -->
+            <div class="bg-white/95 backdrop-blur rounded-3xl p-6 sm:p-8 shadow-md border border-emerald-100">
+                <div class="mb-4">
+                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 uppercase">Vocabulary Practice • Part B</span>
+                    <h3 class="text-xl sm:text-2xl font-bold text-slate-800 mt-1">Choose the correct word or phrase with the same meaning as the <span class="text-sky-600 underline decoration-wavy">blue words</span>.</h3>
+                </div>
+
+                <!-- Meaning Bank -->
+                <div class="bg-gradient-to-r from-amber-50 to-emerald-50 border border-amber-200 rounded-2xl p-4 mb-6 flex flex-wrap items-center justify-center gap-2.5">
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-700 mr-1"><i class="fa-solid fa-tags"></i> Meanings:</span>
+                    <span class="px-3 py-1 bg-white rounded-xl font-semibold text-slate-700 shadow-sm border border-amber-100">small mountain</span>
+                    <span class="px-3 py-1 bg-white rounded-xl font-semibold text-slate-700 shadow-sm border border-amber-100">moving air</span>
+                    <span class="px-3 py-1 bg-white rounded-xl font-semibold text-slate-700 shadow-sm border border-amber-100">make</span>
+                    <span class="px-3 py-1 bg-white rounded-xl font-semibold text-slate-700 shadow-sm border border-amber-100">very big</span>
+                    <span class="px-3 py-1 bg-white rounded-xl font-semibold text-slate-700 shadow-sm border border-amber-100">not attractive</span>
+                </div>
+
+                <div id="vocab-part-b-list" class="space-y-4">
+                    <!-- Rendered by JS -->
+                </div>
+
+                <div class="mt-8 flex justify-end">
+                    <button onclick="switchTab('ex-reading')" class="bg-gradient-to-r from-sky-500 to-emerald-500 hover:from-sky-600 hover:to-emerald-600 text-white font-display font-semibold px-6 py-3 rounded-2xl shadow-md transition-all flex items-center gap-2">
+                        Next: Reading Comprehension Quiz <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 4: READING COMPREHENSION QUIZ ==================== -->
+        <section id="section-ex-reading" class="hidden space-y-8">
+            
+            <!-- Quick Reference Toggle for Passage -->
+            <div class="bg-sky-900 text-white rounded-3xl p-4 shadow-md">
+                <button onclick="toggleMiniPassage()" class="w-full flex items-center justify-between font-display font-semibold text-left px-2">
+                    <span class="flex items-center gap-2"><i class="fa-solid fa-book-open text-amber-300"></i> Need a hint? Click to show/hide the Reading Passage</span>
+                    <i id="mini-passage-icon" class="fa-solid fa-chevron-down transition-transform"></i>
+                </button>
+                <div id="mini-passage-content" class="hidden mt-4 pt-4 border-t border-sky-700 text-sky-100 text-sm space-y-2 leading-relaxed">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Section 1: In Other Words (A & B) -->
+            <div class="bg-white/95 backdrop-blur rounded-3xl p-6 sm:p-8 shadow-md border border-purple-100">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-purple-100 text-purple-700 uppercase">Section 1 • In Other Words</span>
+                
+                <!-- 1A: Main Purpose -->
+                <div class="mt-3 mb-8 pb-6 border-b border-slate-100">
+                    <h3 class="text-lg sm:text-xl font-bold text-slate-800 mb-3">A. What is the main purpose of the passage? Choose 1, 2, or 3.</h3>
+                    <div id="reading-purpose-container" class="space-y-2.5">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+
+                <!-- 1B: Match Headings -->
+                <div>
+                    <h3 class="text-lg sm:text-xl font-bold text-slate-800 mb-3">B. Match each heading to the correct paragraph in the passage.</h3>
+                    <div id="reading-headings-container" class="space-y-3.5">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: General Understanding (True / False) -->
+            <div class="bg-white/95 backdrop-blur rounded-3xl p-6 sm:p-8 shadow-md border border-amber-100">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 uppercase">Section 2 • General Understanding</span>
+                <h3 class="text-lg sm:text-xl font-bold text-slate-800 mt-2 mb-4">Select <span class="text-emerald-600">True (T)</span> or <span class="text-rose-600">False (F)</span> for each statement.</h3>
+                
+                <div id="reading-tf-container" class="space-y-3.5">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+
+            <!-- Section 3: In Detail (Short Answers) -->
+            <div class="bg-white/95 backdrop-blur rounded-3xl p-6 sm:p-8 shadow-md border border-emerald-100">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 uppercase">Section 3 • In Detail</span>
+                <h3 class="text-lg sm:text-xl font-bold text-slate-800 mt-2 mb-1">Answer the following questions based on the passage.</h3>
+                <p class="text-sm text-slate-500 mb-5">Type a short answer in English and click <strong>Check</strong> on each question.</p>
+
+                <div id="reading-detail-container" class="space-y-4">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+
+            <!-- Final Summary Banner -->
+            <div class="bg-gradient-to-r from-sky-500 via-teal-500 to-emerald-500 rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                    <h3 class="text-2xl font-bold">Great Job Practicing!</h3>
+                    <p class="text-sky-50 text-sm sm:text-base mt-1">Keep checking every question until you reach 30/30 stars!</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button onclick="resetAllProgress()" class="px-5 py-3 rounded-2xl bg-white/20 hover:bg-white/30 backdrop-blur font-semibold text-white transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-rotate-right"></i> Shuffle & Reset All
+                    </button>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <script>
+        // ==================== DATA DEFINITIONS ====================
+        const vocabularyList = [
+            {
+                word: "electricity",
+                pos: "noun",
+                icon: "fa-bolt",
+                color: "from-amber-400 to-orange-500",
+                bgLight: "bg-amber-50 border-amber-200",
+                definition: "A form of energy used to power lights, machines, and household appliances.",
+                example: "The thirty-four windmills produce enough electricity for 14,000 homes."
+            },
+            {
+                word: "huge",
+                pos: "adjective",
+                icon: "fa-maximize",
+                color: "from-sky-400 to-blue-600",
+                bgLight: "bg-sky-50 border-sky-200",
+                definition: "Extremely large in size or amount; very big.",
+                example: "There are thirty-four huge windmills standing together on a hill."
+            },
+            {
+                word: "spoil",
+                pos: "verb",
+                icon: "fa-heart-crack",
+                color: "from-rose-400 to-pink-600",
+                bgLight: "bg-rose-50 border-rose-200",
+                definition: "To damage, ruin, or make something less beautiful or enjoyable.",
+                example: "Some people believe the huge windmills spoil the quiet countryside."
+            },
+            {
+                word: "attractive",
+                pos: "adjective",
+                icon: "fa-sparkles",
+                color: "from-purple-400 to-indigo-500",
+                bgLight: "bg-purple-50 border-purple-200",
+                definition: "Pleasant to look at; appealing or charming.",
+                example: "The green hills near Amlwych are an attractive part of the countryside."
+            },
+            {
+                word: "hill",
+                pos: "noun",
+                icon: "fa-mountain",
+                color: "from-emerald-400 to-green-600",
+                bgLight: "bg-emerald-50 border-emerald-200",
+                definition: "A naturally raised area of land, smaller than a mountain.",
+                example: "Windmills are often built on top of a hill to catch strong winds."
+            },
+            {
+                word: "produce",
+                pos: "verb",
+                icon: "fa-industry",
+                color: "from-teal-400 to-cyan-600",
+                bgLight: "bg-teal-50 border-teal-200",
+                definition: "To make, create, or generate something.",
+                example: "Wind farms are clean because they do not produce air pollution."
+            },
+            {
+                word: "ugly",
+                pos: "adjective",
+                icon: "fa-eye-slash",
+                color: "from-slate-500 to-zinc-700",
+                bgLight: "bg-slate-100 border-slate-300",
+                definition: "Unpleasant or unattractive to look at.",
+                example: "Ann Cox thinks the huge windmills look ugly in the countryside."
+            }
+        ];
+
+        const passageParagraphs = [
+            "In the quiet countryside near the town of Amlwych in the UK, there are thirty-four huge windmills standing together on a hill. All day the wind turns them round and round. Each windmill is over 30 metres high. This is a wind farm. The thirty-four windmills produce enough electricity for 14,000 homes.",
+            "Wind farms are different from other ways of producing electricity. They are clean because they don't produce air pollution. And they are cheap. The windmills are quite expensive to build, but the wind is free.",
+            "'We should build more wind farms,' says Ray McBride. Ray is a farmer, and some of the windmills were built on his land by an electricity company. 'We get a lot of wind here in the UK. But wind farms produce only 2.5 per cent of our electricity. In Denmark 25 per cent of their electricity comes from wind farms.'",
+            "But some people don't like wind farms. Ann Cox, who lives near the wind farm says, 'I came to live here because it's a beautiful part of the country. Then they built those huge ugly windmills. They spoil the countryside. I don't think they're good for the environment at all.'",
+            "People may not agree about wind farms, but the British government thinks they are important for the country's future. More than ten farms have even been built out at sea! And more are planned. Wind power in the UK is here to stay."
+        ];
+
+        // Exercise 3A: Fill in the blank (5 items)
+        const vocabPartAData = [
+            { id: "va1", before: "Steve is a", after: ". He has cows and sheep on his land.", answer: "farmer", options: ["future", "electricity", "spoil", "farmer", "company"] },
+            { id: "va2", before: "Debbie works for a computer", after: ". They make and sell computers.", answer: "company", options: ["future", "electricity", "spoil", "farmer", "company"] },
+            { id: "va3", before: "Refrigerators, TVs and washing machines all need", after: "to make them work.", answer: "electricity", options: ["future", "electricity", "spoil", "farmer", "company"] },
+            { id: "va4", before: "Think about your", after: ", Mike. What do you want to do next year?", answer: "future", options: ["future", "electricity", "spoil", "farmer", "company"] },
+            { id: "va5", before: "Be careful you don’t spill coffee on your new skirt. You’ll", after: "it.", answer: "spoil", options: ["future", "electricity", "spoil", "farmer", "company"] }
+        ];
+
+        // Exercise 3B: Synonym Match (5 items)
+        const vocabPartBData = [
+            { id: "vb1", sentence: "It’s hard to ride a bicycle up a <span class='text-sky-600 font-bold underline decoration-sky-300'>hill</span>, but it’s fun when you are riding down.", answer: "small mountain", options: ["small mountain", "moving air", "make", "very big", "not attractive"] },
+            { id: "vb2", sentence: "Steve’s cows <span class='text-sky-600 font-bold underline decoration-sky-300'>produce</span> a lot of milk. He sells it at the market.", answer: "make", options: ["small mountain", "moving air", "make", "very big", "not attractive"] },
+            { id: "vb3", sentence: "I don’t like the look of that new building. I think it’s <span class='text-sky-600 font-bold underline decoration-sky-300'>ugly</span>.", answer: "not attractive", options: ["small mountain", "moving air", "make", "very big", "not attractive"] },
+            { id: "vb4", sentence: "The <span class='text-sky-600 font-bold underline decoration-sky-300'>wind</span> was very strong today. It blew my hat away!", answer: "moving air", options: ["small mountain", "moving air", "make", "very big", "not attractive"] },
+            { id: "vb5", sentence: "Ben’s house is <span class='text-sky-600 font-bold underline decoration-sky-300'>huge</span>. It has ten bedrooms!", answer: "very big", options: ["small mountain", "moving air", "make", "very big", "not attractive"] }
+        ];
+
+        // Exercise 4 - Section 1A: Main Purpose (1 item)
+        const purposeOptions = [
+            { value: "1", text: "To explain how a wind farm works." },
+            { value: "2", text: "To persuade the people of Amlwych to build a wind farm." },
+            { value: "3", text: "To describe a wind farm and what some people in the UK think of wind farms." }
+        ];
+
+        // Exercise 4 - Section 1B: Match Headings (3 items)
+        const headingsData = [
+            { id: "rh1", label: "The future of wind farms.", answer: "5" },
+            { id: "rh2", label: "The problem with wind farms.", answer: "4" },
+            { id: "rh3", label: "The benefits of wind farms.", answer: "2" }
+        ];
+
+        // Exercise 4 - Section 2: True / False (4 items)
+        const tfData = [
+            { id: "tf1", statement: "There is a wind farm in the centre of Amlwych.", answer: "F", explanation: "False — It is in the quiet countryside near the town of Amlwych." },
+            { id: "tf2", statement: "Wind farms don’t pollute the air.", answer: "T", explanation: "True — They are clean because they don't produce air pollution." },
+            { id: "tf3", statement: "The UK doesn’t get much wind.", answer: "F", explanation: "False — Ray McBride says, 'We get a lot of wind here in the UK.'" },
+            { id: "tf4", statement: "Ray McBride thinks wind farms are a good idea.", answer: "T", explanation: "True — He says, 'We should build more wind farms.'" }
+        ];
+
+        // Exercise 4 - Section 3: In Detail Short Answer (6 items)
+        const detailData = [
+            {
+                id: "rd1",
+                question: "How high are the windmills?",
+                placeholder: "e.g., Over 30 metres high",
+                sampleAnswer: "Over 30 metres high.",
+                keywords: ["30", "thirty"]
+            },
+            {
+                id: "rd2",
+                question: "How many windmills are there in the wind farm?",
+                placeholder: "e.g., Thirty-four",
+                sampleAnswer: "Thirty-four (34) windmills.",
+                keywords: ["34", "thirty-four", "thirty four"]
+            },
+            {
+                id: "rd3",
+                question: "How many homes get their electricity from the wind farm?",
+                placeholder: "e.g., 14,000 homes",
+                sampleAnswer: "14,000 homes.",
+                keywords: ["14,000", "14000", "fourteen thousand"]
+            },
+            {
+                id: "rd4",
+                question: "What is Ray McBride’s job?",
+                placeholder: "e.g., Farmer",
+                sampleAnswer: "He is a farmer.",
+                keywords: ["farmer"]
+            },
+            {
+                id: "rd5",
+                question: "Where does Ann Cox live?",
+                placeholder: "e.g., Near the wind farm",
+                sampleAnswer: "Near the wind farm.",
+                keywords: ["near", "wind farm", "countryside", "amlwych"]
+            },
+            {
+                id: "rd6",
+                question: "Some wind farms are built on farm land. Where are others built?",
+                placeholder: "e.g., Out at sea",
+                sampleAnswer: "They are built out at sea.",
+                keywords: ["sea", "ocean", "water"]
+            }
+        ];
+
+        // Wind Radar / Clue Hunt Data (6 interactive scanning clues across the passage)
+        const radarClues = [
+            {
+                id: "clue1",
+                targetPhrase: "thirty-four",
+                paragraphIndex: 0,
+                prompt: "Find the exact number of windmills standing on the hill near Amlwych.",
+                hint: "Scan the passage for a hyphenated number word.",
+                discoveryNote: "Radar Locked! There are 34 huge windmills on the hill."
+            },
+            {
+                id: "clue2",
+                targetPhrase: "14,000 homes",
+                paragraphIndex: 0,
+                prompt: "Scan for how many houses can get electricity from this wind farm.",
+                hint: "Look for a large number followed by a building noun.",
+                discoveryNote: "Great scan! Enough clean power for 14,000 homes."
+            },
+            {
+                id: "clue3",
+                targetPhrase: "don't produce air pollution",
+                paragraphIndex: 1,
+                prompt: "Find the reason why wind farms are described as 'clean'.",
+                hint: "Look right after the word 'because' in the passage.",
+                discoveryNote: "Spot on! Wind power creates zero air pollution."
+            },
+            {
+                id: "clue4",
+                targetPhrase: "25 per cent",
+                paragraphIndex: 2,
+                prompt: "Scan for the percentage of electricity that comes from wind farms in Denmark.",
+                hint: "Find where Denmark is mentioned in the passage.",
+                discoveryNote: "Found it! Denmark gets 25% of its power from wind."
+            },
+            {
+                id: "clue5",
+                targetPhrase: "spoil the countryside",
+                paragraphIndex: 3,
+                prompt: "Find Ann Cox's main complaint about what the huge windmills do to the area.",
+                hint: "Scan Ann Cox's quote for her negative opinion.",
+                discoveryNote: "Locked on! Ann thinks they ruin the view of the countryside."
+            },
+            {
+                id: "clue6",
+                targetPhrase: "out at sea",
+                paragraphIndex: 4,
+                prompt: "Scan for the special location where more than ten wind farms have been built.",
+                hint: "Look for an offshore location where farms are built.",
+                discoveryNote: "Mission Complete! Offshore wind farms are built out at sea."
+            }
+        ];
+
+        // Fisher-Yates shuffle helper to randomize question & clue order
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Active shuffled instances so items don't follow passage order
+        let activeRadarClues = [];
+        let activeVocabPartA = [];
+        let activeVocabPartB = [];
+        let activePurposeOptions = [];
+        let activeHeadings = [];
+        let activeTF = [];
+        let activeDetail = [];
+
+        function randomizeAllExercises() {
+            // Only shuffle the Wind Radar Clue Hunt clues; keep book exercises in original order
+            activeRadarClues = shuffleArray(radarClues);
+            activeVocabPartA = [...vocabPartAData];
+            activeVocabPartB = [...vocabPartBData];
+            activePurposeOptions = [...purposeOptions];
+            activeHeadings = [...headingsData];
+            activeTF = [...tfData];
+            activeDetail = [...detailData];
+        }
+
+        // Total possible points = 5 + 5 + 1 + 3 + 4 + 6 + 6 (radar clues) = 30
+        const solvedItems = new Set();
+        let highlightEnabled = true;
+        let radarModeEnabled = true;
+        let currentClueIndex = 0;
+
+        // ==================== INITIALIZATION ====================
+        window.onload = function() {
+            randomizeAllExercises();
+            renderVocabCards();
+            renderRadarConsole();
+            renderPassage();
+            renderVocabPartA();
+            renderVocabPartB();
+            renderReadingPurpose();
+            renderReadingHeadings();
+            renderReadingTF();
+            renderReadingDetail();
+            updateScoreUI();
+        };
+
+        // ==================== NAVIGATION & SPEECH ====================
+        function switchTab(tabName) {
+            const sections = ['vocab', 'reading', 'ex-vocab', 'ex-reading'];
+            sections.forEach(s => {
+                document.getElementById(`section-${s}`).classList.add('hidden');
+                document.getElementById(`tab-${s}`).classList.remove('active');
+            });
+            document.getElementById(`section-${tabName}`).classList.remove('hidden');
+            document.getElementById(`tab-${tabName}`).classList.add('active');
+            window.scrollTo({ top: 180, behavior: 'smooth' });
+        }
+
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-GB';
+                utterance.rate = 0.95;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        function readPassageAloud() {
+            const fullText = passageParagraphs.join(" ");
+            speakText(fullText);
+        }
+
+        function updateScoreUI() {
+            document.getElementById('total-score-display').textContent = `${solvedItems.size} / 30`;
+        }
+
+        // ==================== RENDER TAB 1: VOCABULARY ====================
+        function renderVocabCards() {
+            const grid = document.getElementById('vocab-cards-grid');
+            grid.innerHTML = vocabularyList.map(item => `
+                <div class="vocab-card rounded-3xl p-5 border-2 ${item.bgLight} shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br ${item.color} text-white flex items-center justify-center shadow-md">
+                                <i class="fa-solid ${item.icon} text-lg"></i>
+                            </div>
+                            <button onclick="speakText('${item.word}')" title="Listen to pronunciation" class="w-10 h-10 rounded-full bg-white hover:bg-sky-100 text-sky-600 shadow-sm border border-slate-200 flex items-center justify-center transition-colors">
+                                <i class="fa-solid fa-volume-high"></i>
+                            </button>
+                        </div>
+                        <div class="flex items-baseline gap-2 mb-1.5">
+                            <h4 class="text-2xl font-display font-bold text-slate-800">${item.word}</h4>
+                            <span class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-white/80 text-slate-500 border border-slate-200">${item.pos}</span>
+                        </div>
+                        <p class="text-slate-700 text-sm font-medium leading-relaxed mb-3">
+                            ${item.definition}
+                        </p>
+                    </div>
+                    <div class="bg-white/80 rounded-2xl p-3 border border-white text-xs text-slate-600 italic">
+                        <span class="font-bold not-italic text-emerald-700">Example:</span> "${item.example}"
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ==================== RENDER TAB 2: READING PASSAGE & WIND RADAR ====================
+        function renderRadarConsole() {
+            const dotsContainer = document.getElementById('radar-dots');
+            const foundCount = activeRadarClues.filter(c => solvedItems.has(c.id)).length;
+            document.getElementById('radar-progress-badge').textContent = `${foundCount} / ${activeRadarClues.length} Clues Found`;
+
+            dotsContainer.innerHTML = activeRadarClues.map((clue, idx) => {
+                const isFound = solvedItems.has(clue.id);
+                const isCurrent = idx === currentClueIndex;
+                let btnStyle = "bg-white/15 text-sky-200 border-white/20 hover:bg-white/25";
+                if (isFound) {
+                    btnStyle = "bg-emerald-500 text-white border-emerald-300 shadow-sm";
+                } else if (isCurrent) {
+                    btnStyle = "bg-amber-400 text-slate-900 border-amber-200 font-extrabold scale-110";
+                }
+                return `
+                    <button onclick="selectRadarClue(${idx})" title="Clue ${idx + 1}" class="w-8 h-8 rounded-xl border text-xs font-display font-bold transition-all flex items-center justify-center ${btnStyle}">
+                        ${isFound ? '<i class="fa-solid fa-check"></i>' : idx + 1}
+                    </button>
+                `;
+            }).join('');
+
+            const activeClue = activeRadarClues[currentClueIndex];
+            const tagEl = document.getElementById('radar-clue-tag');
+            const promptEl = document.getElementById('radar-clue-prompt');
+            const hintEl = document.getElementById('radar-clue-hint');
+            const fbEl = document.getElementById('radar-feedback');
+
+            if (foundCount === activeRadarClues.length) {
+                tagEl.className = "inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-lg bg-emerald-400 text-slate-950";
+                tagEl.textContent = "All Clues Discovered!";
+                promptEl.textContent = "Awesome scanning! You uncovered all 6 key facts in the article.";
+                hintEl.textContent = "Click any numbered badge above to review a clue, or move on to the Vocab Game!";
+                fbEl.innerHTML = `<span class="inline-flex items-center gap-1.5 bg-emerald-500/30 border border-emerald-400 text-emerald-200 px-3.5 py-2 rounded-xl text-sm font-bold"><i class="fa-solid fa-trophy text-amber-300"></i> +6 Stars Earned</span>`;
+            } else {
+                const isSolved = solvedItems.has(activeClue.id);
+                tagEl.className = `inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-lg ${isSolved ? 'bg-emerald-400 text-slate-950' : 'bg-amber-400 text-slate-900'}`;
+                tagEl.textContent = isSolved ? `Clue #${currentClueIndex + 1} • Solved` : `Clue #${currentClueIndex + 1} of ${activeRadarClues.length}`;
+                promptEl.textContent = activeClue.prompt;
+                hintEl.innerHTML = `<i class="fa-regular fa-compass text-amber-300 mr-1"></i> ${activeClue.hint}`;
+                if (isSolved) {
+                    fbEl.innerHTML = `<span class="inline-flex items-center gap-1.5 bg-emerald-500/30 border border-emerald-400 text-emerald-200 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold"><i class="fa-solid fa-circle-check"></i> ${activeClue.discoveryNote}</span>`;
+                } else {
+                    fbEl.innerHTML = `<span class="text-xs text-sky-300 italic">Click a highlighted phrase in the text below...</span>`;
+                }
+            }
+        }
+
+        function selectRadarClue(idx) {
+            currentClueIndex = idx;
+            renderRadarConsole();
+        }
+
+        function handleRadarClick(clueId) {
+            if (!radarModeEnabled) return;
+            const clickedIdx = activeRadarClues.findIndex(c => c.id === clueId);
+            if (clickedIdx === -1) return;
+
+            const activeClue = activeRadarClues[currentClueIndex];
+
+            // Allow finding either the currently active clue OR any unsolved clue directly
+            if (clueId === activeClue.id || !solvedItems.has(clueId)) {
+                currentClueIndex = clickedIdx;
+                const targetClue = activeRadarClues[clickedIdx];
+                solvedItems.add(targetClue.id);
+                updateScoreUI();
+                renderPassage();
+                renderRadarConsole();
+
+                // Auto-advance to the next unsolved clue after a short pause
+                const nextUnsolved = activeRadarClues.findIndex(c => !solvedItems.has(c.id));
+                if (nextUnsolved !== -1) {
+                    setTimeout(() => {
+                        currentClueIndex = nextUnsolved;
+                        renderRadarConsole();
+                    }, 1400);
+                }
+            } else {
+                // Already found clue clicked again
+                currentClueIndex = clickedIdx;
+                renderRadarConsole();
+            }
+        }
+
+        function formatPassageText(text, paragraphIndex) {
+            let formatted = text;
+
+            // Step 1: Inject clickable Radar Clue spans when Radar Mode is ON
+            if (radarModeEnabled) {
+                activeRadarClues
+                    .filter(c => c.paragraphIndex === paragraphIndex)
+                    .forEach(clue => {
+                        const isFound = solvedItems.has(clue.id);
+                        const escaped = clue.targetPhrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                        const regex = new RegExp(`(${escaped})`, 'i');
+                        formatted = formatted.replace(
+                            regex,
+                            `<button type="button" onclick="handleRadarClick('${clue.id}')" class="clue-target ${isFound ? 'found' : ''}" title="${isFound ? 'Clue found!' : 'Click if this matches the radar clue!'}">$1${isFound ? ' <i class="fa-solid fa-check text-xs"></i>' : ''}</button>`
+                        );
+                    });
+            }
+
+            // Step 2: Highlight vocabulary words outside HTML tags if enabled
+            if (highlightEnabled) {
+                const words = ["electricity", "huge", "spoil", "attractive", "hill", "produce", "producing", "ugly"];
+                const regex = new RegExp(`(?![^<]*>)\\b(${words.join('|')})\\b`, 'gi');
+                formatted = formatted.replace(
+                    regex,
+                    '<span class="bg-amber-200/80 text-amber-950 font-semibold px-1.5 py-0.5 rounded-md border-b-2 border-amber-400">$1</span>'
+                );
+            }
+
+            return formatted;
+        }
+
+        function renderPassage() {
+            const container = document.getElementById('passage-container');
+            container.innerHTML = passageParagraphs.map((p, idx) => `
+                <div class="flex gap-3.5 p-4 rounded-2xl bg-slate-50/80 hover:bg-sky-50/60 transition-colors border border-slate-100">
+                    <span class="w-8 h-8 rounded-full bg-gradient-to-br from-sky-500 to-emerald-500 text-white font-display font-bold text-sm flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                        ${idx + 1}
+                    </span>
+                    <p class="leading-relaxed">${formatPassageText(p, idx)}</p>
+                </div>
+            `).join('');
+
+            // Also populate mini reference passage in Tab 4
+            const mini = document.getElementById('mini-passage-content');
+            mini.innerHTML = passageParagraphs.map((p, idx) => `
+                <p><strong class="text-amber-300">[Paragraph ${idx + 1}]</strong> ${p}</p>
+            `).join('');
+        }
+
+        function toggleHighlightVocab() {
+            highlightEnabled = !highlightEnabled;
+            document.getElementById('highlight-status').textContent = highlightEnabled ? "ON" : "OFF";
+            renderPassage();
+        }
+
+        function toggleRadarMode() {
+            radarModeEnabled = !radarModeEnabled;
+            document.getElementById('radar-status').textContent = radarModeEnabled ? "ON" : "OFF";
+            const consoleEl = document.getElementById('radar-console');
+            if (radarModeEnabled) {
+                consoleEl.classList.remove('hidden');
+            } else {
+                consoleEl.classList.add('hidden');
+            }
+            renderPassage();
+        }
+
+        function toggleMiniPassage() {
+            const content = document.getElementById('mini-passage-content');
+            const icon = document.getElementById('mini-passage-icon');
+            content.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+        // ==================== FEEDBACK HELPERS ====================
+        function markCorrect(itemId, feedbackEl, customMsg = "Correct!") {
+            solvedItems.add(itemId);
+            updateScoreUI();
+            feedbackEl.innerHTML = `
+                <span class="inline-flex items-center gap-1.5 text-emerald-700 bg-emerald-100 border border-emerald-300 px-3 py-1 rounded-xl text-sm font-bold animate-pop">
+                    <i class="fa-solid fa-circle-check text-emerald-600"></i> ${customMsg}
+                </span>
+            `;
+        }
+
+        function markWrong(feedbackEl, customMsg = "Try again!") {
+            feedbackEl.innerHTML = `
+                <span class="inline-flex items-center gap-1.5 text-rose-700 bg-rose-100 border border-rose-300 px-3 py-1 rounded-xl text-sm font-bold animate-shake">
+                    <i class="fa-solid fa-circle-xmark text-rose-600"></i> ${customMsg}
+                </span>
+            `;
+        }
+
+        // ==================== RENDER TAB 3: VOCABULARY PRACTICE ====================
+        function renderVocabPartA() {
+            const container = document.getElementById('vocab-part-a-list');
+            container.innerHTML = activeVocabPartA.map((item, idx) => `
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <div class="text-base sm:text-lg text-slate-800 leading-relaxed">
+                        <span class="font-bold text-sky-700 mr-1">${idx + 1}.</span> ${item.before}
+                        <select id="select-${item.id}" class="mx-1.5 px-3 py-1.5 rounded-xl border-2 border-sky-300 bg-white font-bold text-sky-700 focus:outline-none focus:border-emerald-500">
+                            <option value="">-- choose --</option>
+                            ${item.options.map(opt => `<option value="${opt}">${opt}</option>`).join('')}
+                        </select>
+                        ${item.after}
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <div id="fb-${item.id}"></div>
+                        <button onclick="checkVocabPartA('${item.id}', '${item.answer}')" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-display font-semibold text-sm shadow-sm transition-all">
+                            Check
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function checkVocabPartA(id, correctAns) {
+            const selectEl = document.getElementById(`select-${id}`);
+            const fbEl = document.getElementById(`fb-${id}`);
+            if (!selectEl.value) {
+                markWrong(fbEl, "Please select a word first.");
+                return;
+            }
+            if (selectEl.value === correctAns) {
+                selectEl.classList.remove('border-sky-300', 'border-rose-400');
+                selectEl.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-800');
+                markCorrect(id, fbEl, "Correct!");
+            } else {
+                selectEl.classList.remove('border-sky-300', 'border-emerald-500');
+                selectEl.classList.add('border-rose-400');
+                markWrong(fbEl, "Not quite. Try again!");
+            }
+        }
+
+        function renderVocabPartB() {
+            const container = document.getElementById('vocab-part-b-list');
+            container.innerHTML = activeVocabPartB.map((item, idx) => `
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                    <p class="text-base sm:text-lg text-slate-800"><span class="font-bold text-emerald-700 mr-1">${idx + 1}.</span> ${item.sentence}</p>
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <select id="select-${item.id}" class="px-3 py-1.5 rounded-xl border-2 border-emerald-300 bg-white font-bold text-emerald-800 focus:outline-none focus:border-sky-500">
+                            <option value="">-- meaning --</option>
+                            ${item.options.map(opt => `<option value="${opt}">${opt}</option>`).join('')}
+                        </select>
+                        <div id="fb-${item.id}"></div>
+                        <button onclick="checkVocabPartB('${item.id}', '${item.answer}')" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-display font-semibold text-sm shadow-sm transition-all">
+                            Check
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function checkVocabPartB(id, correctAns) {
+            const selectEl = document.getElementById(`select-${id}`);
+            const fbEl = document.getElementById(`fb-${id}`);
+            if (!selectEl.value) {
+                markWrong(fbEl, "Choose a meaning!");
+                return;
+            }
+            if (selectEl.value === correctAns) {
+                selectEl.classList.remove('border-emerald-300', 'border-rose-400');
+                selectEl.classList.add('border-emerald-500', 'bg-emerald-50');
+                markCorrect(id, fbEl, "Great match!");
+            } else {
+                selectEl.classList.add('border-rose-400');
+                markWrong(fbEl, "Try again!");
+            }
+        }
+
+        // ==================== RENDER TAB 4: READING COMPREHENSION ====================
+        function renderReadingPurpose() {
+            const container = document.getElementById('reading-purpose-container');
+            container.innerHTML = `
+                <div class="space-y-2.5">
+                    ${activePurposeOptions.map((opt, idx) => `
+                        <label class="flex items-start gap-3 p-3.5 rounded-2xl border-2 border-slate-200 hover:border-purple-300 bg-slate-50/70 cursor-pointer transition-all">
+                            <input type="radio" name="purpose-radio" value="${opt.value}" class="mt-1 w-4 h-4 text-purple-600 focus:ring-purple-500">
+                            <span class="text-slate-800 font-medium"><strong class="text-purple-700 mr-1">${idx + 1}.</strong> ${opt.text}</span>
+                        </label>
+                    `).join('')}
+                </div>
+                <div class="mt-3 flex items-center gap-3">
+                    <button onclick="checkPurpose()" class="px-5 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-display font-semibold text-sm shadow-sm transition-all">
+                        Check Answer
+                    </button>
+                    <div id="fb-purpose"></div>
+                </div>
+            `;
+        }
+
+        function checkPurpose() {
+            const selected = document.querySelector('input[name="purpose-radio"]:checked');
+            const fbEl = document.getElementById('fb-purpose');
+            if (!selected) {
+                markWrong(fbEl, "Please select an option (1, 2, or 3).");
+                return;
+            }
+            if (selected.value === "3") {
+                markCorrect("purpose-q", fbEl, "Spot on! That is the main purpose.");
+            } else {
+                markWrong(fbEl, "Incorrect. Read paragraphs 1–4 again!");
+            }
+        }
+
+        function renderReadingHeadings() {
+            const container = document.getElementById('reading-headings-container');
+            container.innerHTML = activeHeadings.map((item, idx) => `
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <span class="font-semibold text-slate-800 text-base"><span class="font-bold text-purple-700 mr-1">${idx + 1}.</span> ${item.label}</span>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-sm text-slate-500 font-medium">Paragraph</span>
+                        <select id="select-${item.id}" class="px-3 py-1.5 rounded-xl border-2 border-purple-300 bg-white font-bold text-purple-800">
+                            <option value="">?</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                        </select>
+                        <div id="fb-${item.id}"></div>
+                        <button onclick="checkHeading('${item.id}', '${item.answer}')" class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-display font-semibold text-sm shadow-sm transition-all">
+                            Check
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function checkHeading(id, correctPara) {
+            const selectEl = document.getElementById(`select-${id}`);
+            const fbEl = document.getElementById(`fb-${id}`);
+            if (!selectEl.value) {
+                markWrong(fbEl, "Pick a number (1–5).");
+                return;
+            }
+            if (selectEl.value === correctPara) {
+                selectEl.classList.add('border-emerald-500', 'bg-emerald-50');
+                markCorrect(id, fbEl, `Correct! (Paragraph ${correctPara})`);
+            } else {
+                markWrong(fbEl, "Not that paragraph. Check again!");
+            }
+        }
+
+        function renderReadingTF() {
+            const container = document.getElementById('reading-tf-container');
+            container.innerHTML = activeTF.map((item, idx) => `
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <p class="text-base font-medium text-slate-800"><span class="font-bold text-amber-700 mr-1">${idx + 1}.</span> ${item.statement}</p>
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <div class="inline-flex rounded-xl bg-white p-1 border border-slate-200 shadow-sm">
+                            <button type="button" onclick="selectTF('${item.id}', 'T')" id="btn-${item.id}-T" class="tf-choice-${item.id} px-3.5 py-1 rounded-lg font-bold text-sm text-slate-600 hover:bg-emerald-50 transition-colors">
+                                True (T)
+                            </button>
+                            <button type="button" onclick="selectTF('${item.id}', 'F')" id="btn-${item.id}-F" class="tf-choice-${item.id} px-3.5 py-1 rounded-lg font-bold text-sm text-slate-600 hover:bg-rose-50 transition-colors">
+                                False (F)
+                            </button>
+                        </div>
+                        <input type="hidden" id="val-${item.id}" value="">
+                        <button onclick="checkTF('${item.id}')" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-display font-semibold text-sm shadow-sm transition-all">
+                            Check
+                        </button>
+                        <div id="fb-${item.id}" class="w-full md:w-auto"></div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function selectTF(id, choice) {
+            document.getElementById(`val-${id}`).value = choice;
+            const btnT = document.getElementById(`btn-${id}-T`);
+            const btnF = document.getElementById(`btn-${id}-F`);
+            
+            btnT.className = "px-3.5 py-1 rounded-lg font-bold text-sm text-slate-600 hover:bg-emerald-50 transition-colors";
+            btnF.className = "px-3.5 py-1 rounded-lg font-bold text-sm text-slate-600 hover:bg-rose-50 transition-colors";
+
+            if (choice === 'T') {
+                btnT.className = "px-3.5 py-1 rounded-lg font-bold text-sm bg-emerald-500 text-white shadow-sm";
+            } else {
+                btnF.className = "px-3.5 py-1 rounded-lg font-bold text-sm bg-rose-500 text-white shadow-sm";
+            }
+        }
+
+        function checkTF(id) {
+            const item = tfData.find(t => t.id === id);
+            const val = document.getElementById(`val-${id}`).value;
+            const fbEl = document.getElementById(`fb-${id}`);
+            if (!val) {
+                markWrong(fbEl, "Select True or False first.");
+                return;
+            }
+            if (val === item.answer) {
+                markCorrect(id, fbEl, item.explanation);
+            } else {
+                markWrong(fbEl, "Incorrect! Check the passage details.");
+            }
+        }
+
+        function renderReadingDetail() {
+            const container = document.getElementById('reading-detail-container');
+            container.innerHTML = activeDetail.map((item, idx) => `
+                <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+                    <label for="input-${item.id}" class="block font-bold text-slate-800 text-base"><span class="text-emerald-700 mr-1">${idx + 1}.</span> ${item.question}</label>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input type="text" id="input-${item.id}" placeholder="${item.placeholder}" 
+                            onkeydown="if(event.key==='Enter') checkDetail('${item.id}')"
+                            class="flex-1 px-4 py-2.5 rounded-xl border-2 border-slate-300 focus:border-emerald-500 focus:outline-none bg-white text-slate-800 font-medium">
+                        <button onclick="checkDetail('${item.id}')" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-semibold text-sm shadow-sm transition-all shrink-0">
+                            Check Answer
+                        </button>
+                    </div>
+                    <div id="fb-${item.id}"></div>
+                </div>
+            `).join('');
+        }
+
+        function checkDetail(id) {
+            const item = detailData.find(d => d.id === id);
+            const inputEl = document.getElementById(`input-${id}`);
+            const fbEl = document.getElementById(`fb-${id}`);
+            const userVal = inputEl.value.trim().toLowerCase();
+
+            if (!userVal) {
+                markWrong(fbEl, "Please type your short answer first.");
+                return;
+            }
+
+            const isMatch = item.keywords.some(kw => userVal.includes(kw.toLowerCase()));
+            if (isMatch) {
+                inputEl.classList.remove('border-slate-300', 'border-rose-400');
+                inputEl.classList.add('border-emerald-500', 'bg-emerald-50');
+                markCorrect(id, fbEl, `Correct! Model answer: "${item.sampleAnswer}"`);
+            } else {
+                inputEl.classList.add('border-rose-400');
+                markWrong(fbEl, "Not quite right. Scan the passage for the exact fact!");
+            }
+        }
+
+        function resetAllProgress() {
+            solvedItems.clear();
+            currentClueIndex = 0;
+            randomizeAllExercises();
+            updateScoreUI();
+            renderRadarConsole();
+            renderPassage();
+            renderVocabPartA();
+            renderVocabPartB();
+            renderReadingPurpose();
+            renderReadingHeadings();
+            renderReadingTF();
+            renderReadingDetail();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emoji Word Guessing Game (Rooms & Furniture)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .pop-animation {
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .shake {
+            animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+        }
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-2px, 0, 0); }
+            20%, 80% { transform: translate3d(4px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-6px, 0, 0); }
+            40%, 60% { transform: translate3d(6px, 0, 0); }
+        }
+    </style>
+</head>
+<body class="text-gray-800 flex flex-col items-center justify-center p-4">
+
+    <!-- Main Game Container -->
+    <div class="max-w-xl w-full bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl p-6 sm:p-8 pop-animation relative overflow-hidden border border-white/20">
+        
+        <!-- Decorative Header Elements -->
+        <div class="absolute -top-12 -right-12 w-36 h-36 bg-pink-400 rounded-full blur-2xl opacity-30 pointer-events-none"></div>
+        <div class="absolute -bottom-12 -left-12 w-36 h-36 bg-indigo-400 rounded-full blur-2xl opacity-30 pointer-events-none"></div>
+
+        <!-- Header / Stats -->
+        <div class="flex justify-between items-center mb-6 border-b border-gray-100 pb-4">
+            <div class="flex items-center gap-2">
+                <span class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold px-3 py-1.5 rounded-full text-xs sm:text-sm shadow-md">
+                    <i class="fa-solid fa-gamepad mr-1"></i> Rooms & Furniture
+                </span>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="flex items-center gap-1 bg-amber-100 text-amber-700 px-3 py-1 rounded-full font-bold text-sm shadow-inner">
+                    <i class="fa-solid fa-star text-amber-500"></i> <span id="score">0</span>
+                </div>
+                <div class="flex items-center gap-1 bg-rose-100 text-rose-700 px-3 py-1 rounded-full font-bold text-sm shadow-inner">
+                    <i class="fa-solid fa-heart text-rose-500"></i> <span id="lives">3</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="mb-6">
+            <div class="flex justify-between text-xs text-gray-500 font-semibold mb-1">
+                <span>Question <span id="current-q">1</span> of <span id="total-q">22</span></span>
+                <span id="category-badge" class="text-indigo-600 font-bold uppercase">Rooms</span>
+            </div>
+            <div class="w-full bg-gray-200 h-2.5 rounded-full overflow-hidden">
+                <div id="progress-bar" class="bg-gradient-to-r from-indigo-500 to-purple-600 h-2.5 rounded-full transition-all duration-300" style="width: 5%"></div>
+            </div>
+        </div>
+
+        <!-- Game Screen (Playing) -->
+        <div id="game-screen" class="text-center">
+            <!-- Multi-Emoji Clue Display -->
+            <div class="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-2xl p-6 mb-6 shadow-inner border border-indigo-100">
+                <p class="text-xs text-gray-400 uppercase tracking-wider mb-2 font-semibold">Guess the vocabulary from the emoji combination</p>
+                <div id="emoji-display" class="text-4xl sm:text-5xl tracking-widest py-3 drop-shadow-md select-none flex flex-wrap justify-center items-center gap-3">
+                    <!-- Dynamic multi-emojis go here -->
+                </div>
+                <p id="hint-text" class="text-xs text-indigo-500 mt-2 font-medium italic">💡 Hint: Room related vocabulary</p>
+            </div>
+
+            <!-- Direct Text Input Form -->
+            <form id="answer-form" onsubmit="submitAnswer(event)" class="mb-4">
+                <div class="flex gap-2 max-w-md mx-auto">
+                    <input 
+                        type="text" 
+                        id="user-input" 
+                        autocomplete="off" 
+                        autofocus
+                        placeholder="Type English answer..." 
+                        class="flex-1 px-4 py-3 bg-gray-50 border-2 border-indigo-200 focus:border-indigo-600 focus:outline-none rounded-2xl text-lg font-semibold uppercase text-center text-indigo-700 shadow-inner transition-all"
+                    >
+                    <button 
+                        type="submit" 
+                        class="px-6 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold rounded-2xl shadow-md transition-all transform hover:-translate-y-0.5 flex items-center justify-center"
+                    >
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Message Notification / Feedback -->
+            <div id="feedback-msg" class="h-8 mb-4 text-sm font-bold transition-all"></div>
+
+            <!-- Action Controls -->
+            <div class="flex justify-center gap-3 mt-2">
+                <button onclick="useHint()" id="hint-btn" class="px-4 py-2 bg-amber-100 hover:bg-amber-200 text-amber-700 rounded-xl font-semibold text-sm transition-all shadow-sm">
+                    <i class="fa-solid fa-lightbulb mr-1"></i> Reveal Letter (-1 Heart)
+                </button>
+            </div>
+        </div>
+
+        <!-- Game Over / Victory Screen (Hidden initially) -->
+        <div id="end-screen" class="hidden text-center py-8">
+            <div id="end-icon" class="text-6xl mb-4">🏆</div>
+            <h2 id="end-title" class="text-2xl sm:text-3xl font-bold mb-2">Awesome!</h2>
+            <p id="end-desc" class="text-gray-600 mb-6 text-sm sm:text-base">You scored</p>
+            <div class="bg-indigo-50 rounded-2xl p-4 mb-6 inline-block px-8 border border-indigo-100">
+                <span class="text-xs text-gray-500 block">Total Score</span>
+                <span id="final-score" class="text-4xl font-extrabold text-indigo-600">0</span>
+            </div>
+            <div>
+                <button onclick="restartGame()" class="w-full sm:w-auto px-8 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold rounded-2xl shadow-lg transition-all transform hover:-translate-y-0.5">
+                    <i class="fa-solid fa-rotate-right mr-2"></i> Play Again
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Custom Message Modal (Alert replacement) -->
+    <div id="custom-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-3xl p-6 max-w-sm w-full text-center pop-animation shadow-2xl border border-gray-100">
+            <div id="modal-icon" class="text-4xl mb-3">✨</div>
+            <h3 id="modal-title" class="text-lg font-bold mb-1">Notice</h3>
+            <p id="modal-message" class="text-sm text-gray-600 mb-5">Notification message</p>
+            <button onclick="closeModal()" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-md transition-all">
+                OK
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript Game Logic -->
+    <script>
+        // Complete vocabulary dataset featuring multi-emoji clues for enhanced fun
+        const allVocabulary = [
+            // Rooms (9 words)
+            { word: "bathroom", emojis: ["🚿", "🛁", "🧼"], category: "Rooms", hint: "Room for washing and personal hygiene" },
+            { word: "bedroom", emojis: ["🛏️", "🌙", "💤"], category: "Rooms", hint: "Room for sleeping and resting" },
+            { word: "garage", emojis: ["🚗", "🏠", "🔧"], category: "Rooms", hint: "Building for parking cars" },
+            { word: "hall", emojis: ["🚪", "🔑", "🚶"], category: "Rooms", hint: "Corridor or main entryway" },
+            { word: "kitchen", emojis: ["🍳", "🔪", "🍽️"], category: "Rooms", hint: "Room for cooking food" },
+            { word: "living room", emojis: ["🛋️", "📺", "☕"], category: "Rooms", hint: "Room for relaxing and watching TV (2 words)" },
+            { word: "office", emojis: ["💻", "📊", "📁"], category: "Rooms", hint: "Room for work or study" },
+            { word: "stairs", emojis: ["🏢", "⬆️", "⬇️"], category: "Rooms", hint: "Steps for going up and down levels" },
+            { word: "yard", emojis: ["🌳", "🌿", "🏡"], category: "Rooms", hint: "Grassy ground around a house" },
+            
+            // Furniture (13 words)
+            { word: "armchair", emojis: ["💺", "🛋️", "💪"], category: "Furniture", hint: "Comfortable chair with armrests" },
+            { word: "basin", emojis: ["🚰", "💧", "🧼"], category: "Furniture", hint: "Washbasin or sink for handwashing" },
+            { word: "bookshelf", emojis: ["📚", "📖", "🗄️"], category: "Furniture", hint: "Furniture shelf for holding books" },
+            { word: "carpet", emojis: ["🧶", "🎨", "👣"], category: "Furniture", hint: "Floor covering rug" },
+            { word: "closet", emojis: ["🧥", "🚪", "👔"], category: "Furniture", hint: "Wardrobe for clothes" },
+            { word: "couch", emojis: ["🛋️", "🛋️", "🛋️"], category: "Furniture", hint: "Long upholstered sofa seat" },
+            { word: "cupboard", emojis: ["🗄️", "🍽️", "🔒"], category: "Furniture", hint: "Cabinet for dishes or storage" },
+            { word: "curtains", emojis: ["🚪", "🧵"], category: "Furniture", hint: "Window hanging fabric" },
+            { word: "fridge", emojis: ["🧊", "❄️", "🥛"], category: "Furniture", hint: "Refrigerator for keeping food cold" },
+            { word: "oven", emojis: ["🔥", "🍞", "🍳"], category: "Furniture", hint: "Appliance for baking and roasting" },
+            { word: "sink", emojis: ["🍽️", "💧", "🚰"], category: "Furniture", hint: "Kitchen basin for washing dishes" },
+            { word: "trash can", emojis: ["🗑️", "🍌", "🗞️"], category: "Furniture", hint: "Bin for garbage and waste (2 words)" },
+            { word: "washing machine", emojis: ["💦", "👕", "🔄"], category: "Furniture", hint: "Appliance for washing clothes (3 words)" }
+        ];
+
+        let questions = [];
+        let currentIndex = 0;
+        let score = 0;
+        let lives = 3;
+        let currentQuestion = null;
+        let revealedLettersCount = 0;
+        let guessedCorrectly = false;
+
+        // Audio helper using Web Audio API
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playTone(freq, type, duration) {
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.value = freq;
+            gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration);
+        }
+
+        function playSuccessSound() {
+            playTone(523.25, 'sine', 0.15);
+            setTimeout(() => playTone(659.25, 'sine', 0.15), 100);
+            setTimeout(() => playTone(783.99, 'sine', 0.25), 200);
+        }
+
+        function playErrorSound() {
+            playTone(200, 'sawtooth', 0.2);
+            setTimeout(() => playTone(150, 'sawtooth', 0.3), 150);
+        }
+
+        function showCustomModal(title, message, icon = '✨') {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-message').innerText = message;
+            document.getElementById('modal-icon').innerText = icon;
+            document.getElementById('custom-modal').classList.remove('hidden');
+            document.getElementById('custom-modal').classList.add('flex');
+        }
+
+        function closeModal() {
+            document.getElementById('custom-modal').classList.add('hidden');
+            document.getElementById('custom-modal').classList.remove('flex');
+        }
+
+        // Initialize Game with all vocabulary items
+        function initGame() {
+            questions = [...allVocabulary].sort(() => 0.5 - Math.random());
+            currentIndex = 0;
+            score = 0;
+            lives = 3;
+            updateStats();
+            loadQuestion();
+        }
+
+        function updateStats() {
+            document.getElementById('score').innerText = score;
+            document.getElementById('lives').innerText = lives;
+            document.getElementById('current-q').innerText = currentIndex + 1;
+            document.getElementById('total-q').innerText = questions.length;
+            
+            const progress = ((currentIndex) / questions.length) * 100;
+            document.getElementById('progress-bar').style.width = `${Math.max(progress, 5)}%`;
+        }
+
+        function loadQuestion() {
+            if (currentIndex >= questions.length || lives <= 0) {
+                endGame();
+                return;
+            }
+
+            currentQuestion = questions[currentIndex];
+            guessedCorrectly = false;
+            revealedLettersCount = 0;
+            document.getElementById('feedback-msg').innerHTML = '';
+            document.getElementById('category-badge').innerText = currentQuestion.category;
+
+            // Display multiple emojis with bouncy animation
+            const emojiContainer = document.getElementById('emoji-display');
+            emojiContainer.innerHTML = '';
+            currentQuestion.emojis.forEach((emoji, index) => {
+                const span = document.createElement('span');
+                span.innerText = emoji;
+                span.className = "bg-white/80 p-2 sm:p-3 rounded-2xl shadow-md border border-indigo-100 transform transition hover:scale-110";
+                span.style.animationDelay = `${index * 0.1}s`;
+                emojiContainer.appendChild(span);
+            });
+
+            const letterCountInfo = `(${currentQuestion.word.length} letters${currentQuestion.word.includes(' ') ? ', has space' : ''})`;
+            document.getElementById('hint-text').innerHTML = `💡 Hint: ${currentQuestion.hint} ${letterCountInfo}`;
+
+            // Reset input box
+            const inputEl = document.getElementById('user-input');
+            inputEl.value = '';
+            inputEl.disabled = false;
+            inputEl.placeholder = "Type English answer...";
+            inputEl.focus();
+
+            updateStats();
+        }
+
+        function submitAnswer(event) {
+            event.preventDefault();
+            if (guessedCorrectly) return;
+
+            const inputEl = document.getElementById('user-input');
+            const userAns = inputEl.value.trim().toLowerCase();
+
+            if (!userAns) return;
+
+            if (userAns === currentQuestion.word.toLowerCase()) {
+                // Correct!
+                guessedCorrectly = true;
+                inputEl.disabled = true;
+                playSuccessSound();
+                score += 10;
+                document.getElementById('score').innerText = score;
+                
+                const feedback = document.getElementById('feedback-msg');
+                feedback.innerHTML = `<span class="text-emerald-600 text-base pop-animation"><i class="fa-solid fa-circle-check mr-1"></i> Correct! Great job 🎉</span>`;
+                
+                setTimeout(() => {
+                    currentIndex++;
+                    loadQuestion();
+                }, 1400);
+            } else {
+                // Incorrect
+                playErrorSound();
+                inputEl.classList.add('shake');
+                setTimeout(() => inputEl.classList.remove('shake'), 500);
+
+                const feedback = document.getElementById('feedback-msg');
+                feedback.innerHTML = `<span class="text-rose-500 text-sm inline-block"><i class="fa-solid fa-circle-xmark mr-1"></i> Incorrect. Try again!</span>`;
+            }
+        }
+
+        function useHint() {
+            if (guessedCorrectly) return;
+            if (lives <= 1) {
+                showCustomModal("Not Enough Hearts", "You don't have enough hearts left to use a hint!", "⚠️");
+                return;
+            }
+
+            lives--;
+            updateStats();
+
+            const targetWord = currentQuestion.word;
+            revealedLettersCount = Math.min(revealedLettersCount + 1, targetWord.length);
+
+            let displayHint = '';
+            for (let i = 0; i < targetWord.length; i++) {
+                if (i < revealedLettersCount) {
+                    displayHint += targetWord[i] + ' ';
+                } else if (targetWord[i] === ' ') {
+                    displayHint += '  ';
+                } else {
+                    displayHint += '_ ';
+                }
+            }
+
+            const inputEl = document.getElementById('user-input');
+            inputEl.placeholder = `Hint: ${displayHint.trim()}`;
+            
+            inputEl.value = targetWord.substring(0, revealedLettersCount);
+            inputEl.focus();
+        }
+
+        function endGame() {
+            document.getElementById('game-screen').classList.add('hidden');
+            const endScreen = document.getElementById('end-screen');
+            endScreen.classList.remove('hidden');
+
+            document.getElementById('final-score').innerText = score;
+
+            const endTitle = document.getElementById('end-title');
+            const endDesc = document.getElementById('end-desc');
+            const endIcon = document.getElementById('end-icon');
+
+            if (score >= 180) {
+                endIcon.innerText = "🏆";
+                endTitle.innerText = "Vocabulary Master!";
+                endDesc.innerText = "You have an outstanding understanding of Rooms & Furniture vocabulary!";
+            } else if (score >= 100) {
+                endIcon.innerText = "🌟";
+                endTitle.innerText = "Well Done!";
+                endDesc.innerText = "You successfully completed all rooms and furniture questions.";
+            } else {
+                endIcon.innerText = "💪";
+                endTitle.innerText = "Keep Practicing!";
+                endDesc.innerText = "Review your vocabulary words and try again to get a higher score!";
+            }
+        }
+
+        function restartGame() {
+            document.getElementById('end-screen').classList.add('hidden');
+            document.getElementById('game-screen').classList.remove('hidden');
+            initGame();
+        }
+
+        // Start game on load
+        window.onload = function() {
+            initGame();
+        };
+    </script>
+</body>
+</html>

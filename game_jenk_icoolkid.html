@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meet Jenk: The Founder of iCoolKid | M.3 English</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka (playful headers) & Plus Jakarta Sans (clean body) -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Canvas Confetti for celebrations -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #FFFBEB 0%, #FDF2F8 50%, #EFF6FF 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+        
+        /* Custom 3D Flip Card Effect for Vocabulary */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+
+        /* Vibrant Pop-Shadow Buttons */
+        .pop-btn {
+            transition: all 0.15s ease;
+            box-shadow: 0 5px 0 rgba(17, 24, 39, 0.85);
+        }
+        .pop-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 rgba(17, 24, 39, 0.85);
+        }
+        .pop-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 rgba(17, 24, 39, 0.85);
+        }
+
+        /* Highlighted Vocab inside Reading Passage */
+        .vocab-highlight {
+            background-color: #FEF08A;
+            border-bottom: 3px solid #EAB308;
+            padding: 0 4px;
+            border-radius: 4px;
+            font-weight: 700;
+            color: #854D0E;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .vocab-highlight:hover {
+            background-color: #FDE047;
+            transform: scale(1.05);
+        }
+
+        /* Floating Animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #8B5CF6;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="text-slate-800 flex flex-col justify-between selection:bg-yellow-300 selection:text-slate-900">
+
+    <!-- Top Navigation & Score Bar -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b-4 border-slate-900 px-4 py-3 shadow-sm">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand / Title -->
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-pink-500 via-purple-500 to-indigo-500 flex items-center justify-center text-white text-xl font-bold border-2 border-slate-900 shadow-md">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-purple-600 bg-purple-100 px-2 py-0.5 rounded-full">Grade 9 (M.3) • Unit 6</span>
+                    <h1 class="text-lg sm:text-xl font-bold text-slate-900 leading-tight">Meet Jenk: <span class="text-pink-600">iCoolKid</span></h1>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <nav class="flex items-center gap-1.5 sm:gap-2 bg-slate-100 p-1.5 rounded-2xl border-2 border-slate-900">
+                <button onclick="switchTab('read')" id="tab-read" class="nav-tab px-3 sm:px-4 py-1.5 rounded-xl font-display font-semibold text-sm sm:text-base transition-all bg-yellow-400 text-slate-900 border-2 border-slate-900 shadow-sm">
+                    <i class="fa-solid fa-book-open mr-1"></i> Read
+                </button>
+                <button onclick="switchTab('vocab')" id="tab-vocab" class="nav-tab px-3 sm:px-4 py-1.5 rounded-xl font-display font-semibold text-sm sm:text-base transition-all text-slate-600 hover:bg-white">
+                    <i class="fa-solid fa-layer-group mr-1"></i> Vocab (6)
+                </button>
+                <button onclick="switchTab('quiz')" id="tab-quiz" class="nav-tab px-3 sm:px-4 py-1.5 rounded-xl font-display font-semibold text-sm sm:text-base transition-all text-slate-600 hover:bg-white">
+                    <i class="fa-solid fa-gamepad mr-1"></i> Quiz Game
+                </button>
+                <button onclick="switchTab('tf')" id="tab-tf" class="nav-tab px-3 sm:px-4 py-1.5 rounded-xl font-display font-semibold text-sm sm:text-base transition-all text-slate-600 hover:bg-white">
+                    <i class="fa-solid fa-bolt-lightning mr-1"></i> True/False
+                </button>
+            </nav>
+
+            <!-- Live XP / Score Pill -->
+            <div class="flex items-center gap-2 bg-emerald-400 text-slate-950 px-3.5 py-1.5 rounded-2xl border-2 border-slate-900 font-display font-bold shadow-sm">
+                <i class="fa-solid fa-star text-yellow-200 drop-shadow"></i>
+                <span>Score: <span id="global-score">0</span> XP</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- ========================================== -->
+        <!-- SECTION 1: INTERACTIVE READING             -->
+        <!-- ========================================== -->
+        <section id="section-read" class="space-y-6">
+            <!-- Hero Banner -->
+            <div class="bg-yellow-400 rounded-3xl border-4 border-slate-900 p-6 sm:p-8 shadow-[6px_6px_0px_#0f172a] relative overflow-hidden">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-6 relative z-10">
+                    <div class="space-y-3 text-center md:text-left max-w-2xl">
+                        <div class="inline-flex items-center gap-2 bg-slate-900 text-yellow-300 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+                            <i class="fa-solid fa-newspaper"></i> Reading & Critical Thinking
+                        </div>
+                        <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 leading-tight">
+                            Meet Jenk, the founder of <span class="bg-white px-3 py-0.5 rounded-2xl border-2 border-slate-900 inline-block transform -rotate-1 text-pink-600">iCoolKid</span>
+                        </h2>
+                        <p class="text-slate-800 font-medium text-sm sm:text-base">
+                            Read the article below! Click on the <span class="bg-white px-2 py-0.5 rounded font-bold border border-slate-900">highlighted words</span> to see their definitions, or listen to the audio reader.
+                        </p>
+                        <!-- Audio Controls -->
+                        <div class="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-3">
+                            <button onclick="toggleSpeech()" id="btn-speak" class="pop-btn bg-pink-500 hover:bg-pink-400 text-white font-display font-bold px-5 py-2.5 rounded-2xl border-2 border-slate-900 flex items-center gap-2">
+                                <i class="fa-solid fa-volume-high" id="speak-icon"></i>
+                                <span id="speak-text">Listen to Article</span>
+                            </button>
+                            <button onclick="switchTab('vocab')" class="pop-btn bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-display font-bold px-5 py-2.5 rounded-2xl border-2 border-slate-900 flex items-center gap-2">
+                                <span>Study Key Words</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Decorative Illustration Card -->
+                    <div class="w-44 h-44 sm:w-52 sm:h-52 bg-gradient-to-br from-purple-600 to-indigo-700 rounded-3xl border-4 border-slate-900 p-4 flex flex-col items-center justify-center text-white text-center shadow-lg animate-float shrink-0">
+                        <div class="text-5xl mb-2">🎧🚀</div>
+                        <div class="font-display font-bold text-lg leading-tight">Teen Tech Entrepreneur</div>
+                        <span class="text-xs bg-yellow-400 text-slate-900 font-bold px-2.5 py-0.5 rounded-full mt-2">Ages 8–15 Platform</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reading Article Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                
+                <!-- Left Column: Paragraphs 1 - 3 -->
+                <div class="lg:col-span-7 bg-white rounded-3xl border-4 border-slate-900 p-6 sm:p-8 shadow-[6px_6px_0px_#0f172a] space-y-5 text-base sm:text-lg leading-relaxed">
+                    <div class="flex items-center justify-between border-b-2 border-slate-100 pb-3">
+                        <span class="font-display font-bold text-purple-600 text-sm uppercase tracking-wider"><i class="fa-solid fa-sparkles mr-1"></i> Part 1: The Story Begins</span>
+                        <span class="text-xs font-semibold text-slate-400">Tap yellow words for hints</span>
+                    </div>
+
+                    <p class="font-bold text-slate-900 text-lg sm:text-xl">
+                        Jenk Oz is a tech entrepreneur. He's met a lot of celebrities, including Adele. He's appeared in documentaries and music videos, and he's acted in a play in a London theater. The amazing thing is, he's still a teenager!
+                    </p>
+
+                    <p>
+                        Jenk's company, a digital platform called <strong class="text-pink-600">iCoolKid</strong>, is a guide to all things cool to see and do. It's designed for eight to 15-year-olds, and <span class="vocab-highlight" onclick="showWordModal('focuses on')">focuses on</span> pop culture, tech and <span class="vocab-highlight" onclick="showWordModal('events')">events</span>. It has stories on everything from baking a cake with a 3D printer to doing a bungee jump on skis. You can even sing karaoke there. Jenk describes it as a place for young people to hang out and never get bored.
+                    </p>
+
+                    <!-- Speech Bubble Quote -->
+                    <div class="my-6 bg-cyan-50 border-3 border-slate-900 rounded-2xl p-5 relative shadow-[4px_4px_0px_#0f172a]">
+                        <i class="fa-solid fa-quote-left text-3xl text-cyan-400 absolute -top-4 left-4 bg-white px-1 rounded"></i>
+                        <p class="font-display font-bold text-xl sm:text-2xl text-center text-slate-900 italic">
+                            "It's a place where young people can hang out and never get bored."
+                        </p>
+                    </div>
+
+                    <p>
+                        The idea for the site came to Jenk when he was eight. Every Monday morning, his teacher asked about their weekend. He realized that he always did different things from his classmates. They sometimes saw a soccer or rugby game, but he went to musicals or other different events. His friends started to ask, <em>'Can I come with you?'</em> Jenk's mother decided to send them an email every week with ideas about what to do. Jenk presented the email as a school project, and the website grew from there.
+                    </p>
+                </div>
+
+                <!-- Right Column: Visual Cards + Paragraphs 4 - 5 -->
+                <div class="lg:col-span-5 space-y-6">
+                    
+                    <!-- Fun Fact Highlights Box -->
+                    <div class="bg-gradient-to-br from-pink-500 to-rose-500 text-white rounded-3xl border-4 border-slate-900 p-6 shadow-[6px_6px_0px_#0f172a]">
+                        <h3 class="font-display font-bold text-2xl mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-fire text-yellow-300"></i> Jenk's Cool Facts!
+                        </h3>
+                        <ul class="space-y-2.5 text-sm sm:text-base font-medium">
+                            <li class="flex items-center gap-2.5 bg-white/15 p-2.5 rounded-xl">
+                                <span class="text-xl">💡</span> Started his idea at age <strong>8</strong>
+                            </li>
+                            <li class="flex items-center gap-2.5 bg-white/15 p-2.5 rounded-xl">
+                                <span class="text-xl">🎸</span> Plays <strong>4</strong> musical instruments
+                            </li>
+                            <li class="flex items-center gap-2.5 bg-white/15 p-2.5 rounded-xl">
+                                <span class="text-xl">🪂</span> Loves <strong>go-karting & sky-diving</strong>
+                            </li>
+                            <li class="flex items-center gap-2.5 bg-white/15 p-2.5 rounded-xl">
+                                <span class="text-xl">🌐</span> Goal: <strong>1,000,000</strong> daily hits!
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Paragraphs 4 & 5 -->
+                    <div class="bg-white rounded-3xl border-4 border-slate-900 p-6 sm:p-8 shadow-[6px_6px_0px_#0f172a] space-y-5 text-base sm:text-lg leading-relaxed">
+                        <div class="border-b-2 border-slate-100 pb-3">
+                            <span class="font-display font-bold text-pink-600 text-sm uppercase tracking-wider"><i class="fa-solid fa-rocket mr-1"></i> Part 2: Hobbies & Future Plans</span>
+                        </div>
+
+                        <p>
+                            Jenk's own hobbies are a big part of his <span class="vocab-highlight" onclick="showWordModal('research')">research</span>. In his free time, he records music and takes dance classes. He sings and plays four musical instruments well. He loves <span class="vocab-highlight" onclick="showWordModal('extreme sports')">extreme sports</span>; he's been go-karting and sky-diving. He's a big fan of fashion too.
+                        </p>
+
+                        <p>
+                            Jenk hasn't written all the stories on his site. He has a team who helps him, but he decides what's cool. And he has big plans for the future. iCoolKid has between 1,000 and 2,000 <span class="vocab-highlight" onclick="showWordModal('hits')">hits</span> a day, and he wants to increase that to a million. He also plans to <span class="vocab-highlight" onclick="showWordModal('go global')">go global</span> and write articles for people around the world.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SECTION 2: VOCABULARY FLASHCARDS           -->
+        <!-- ========================================== -->
+        <section id="section-vocab" class="hidden space-y-6">
+            <div class="bg-cyan-400 rounded-3xl border-4 border-slate-900 p-6 shadow-[6px_6px_0px_#0f172a] flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-3xl font-bold text-slate-900">Key Vocabulary Deck 🃏</h2>
+                    <p class="text-slate-800 font-medium">Click any card to flip it and learn its meaning & example from the text!</p>
+                </div>
+                <button onclick="switchTab('quiz')" class="pop-btn bg-yellow-400 text-slate-900 font-display font-bold px-5 py-3 rounded-2xl border-2 border-slate-900 shrink-0">
+                    Ready for Quiz! <i class="fa-solid fa-gamepad ml-1"></i>
+                </button>
+            </div>
+
+            <!-- Cards Grid -->
+            <div id="vocab-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SECTION 3: MULTIPLE CHOICE QUIZ GAME       -->
+        <!-- ========================================== -->
+        <section id="section-quiz" class="hidden max-w-3xl mx-auto space-y-6">
+            <div class="bg-white rounded-3xl border-4 border-slate-900 p-6 sm:p-8 shadow-[8px_8px_0px_#0f172a]">
+                <!-- Progress Header -->
+                <div class="flex items-center justify-between mb-4">
+                    <span class="bg-purple-100 text-purple-700 font-display font-bold px-3.5 py-1 rounded-full text-sm border border-purple-300">
+                        Question <span id="quiz-current-num">1</span> of <span id="quiz-total-num">10</span>
+                    </span>
+                    <span class="font-display font-bold text-slate-600 text-sm">
+                        <i class="fa-solid fa-fire text-orange-500"></i> Streak: <span id="quiz-streak">0</span>
+                    </span>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full h-4 bg-slate-100 rounded-full border-2 border-slate-900 overflow-hidden mb-6">
+                    <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-pink-500 to-yellow-400 transition-all duration-300" style="width: 10%"></div>
+                </div>
+
+                <!-- Quiz Content Container -->
+                <div id="quiz-container">
+                    <div class="mb-2">
+                        <span id="quiz-category-badge" class="text-xs font-bold uppercase tracking-wider bg-yellow-200 text-yellow-900 px-2.5 py-1 rounded-lg">Reading Comprehension</span>
+                    </div>
+                    <h3 id="quiz-question" class="text-xl sm:text-2xl font-display font-bold text-slate-900 mb-6">
+                        Loading question...
+                    </h3>
+
+                    <!-- Options List -->
+                    <div id="quiz-options" class="space-y-3">
+                        <!-- Buttons generated by JS -->
+                    </div>
+
+                    <!-- Feedback Box -->
+                    <div id="quiz-feedback" class="hidden mt-6 p-4 rounded-2xl border-2 border-slate-900 font-medium">
+                        <!-- Feedback text -->
+                    </div>
+
+                    <!-- Next Button -->
+                    <div class="mt-6 flex justify-end">
+                        <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden pop-btn bg-indigo-600 text-white font-display font-bold px-6 py-3 rounded-2xl border-2 border-slate-900">
+                            Next Question <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quiz Final Result Screen (Hidden until finished) -->
+                <div id="quiz-result" class="hidden text-center py-6 space-y-5">
+                    <div class="text-6xl animate-bounce">🏆</div>
+                    <h3 class="text-3xl sm:text-4xl font-display font-bold text-slate-900">Awesome Job!</h3>
+                    <p class="text-lg text-slate-600">You scored <span id="quiz-final-score" class="font-bold text-pink-600 text-2xl">0</span> out of <span id="quiz-final-total" class="font-bold">10</span>!</p>
+                    <div id="quiz-rank-badge" class="inline-block bg-yellow-300 border-2 border-slate-900 px-5 py-2 rounded-2xl font-display font-bold text-lg">
+                        Rank: iCoolKid Super Fan!
+                    </div>
+                    <div class="pt-4 flex flex-wrap justify-center gap-3">
+                        <button onclick="restartQuiz()" class="pop-btn bg-cyan-400 text-slate-900 font-display font-bold px-6 py-3 rounded-2xl border-2 border-slate-900">
+                            <i class="fa-solid fa-rotate-right mr-1"></i> Play Again
+                        </button>
+                        <button onclick="switchTab('tf')" class="pop-btn bg-pink-500 text-white font-display font-bold px-6 py-3 rounded-2xl border-2 border-slate-900">
+                            Try True / False Speed Challenge! <i class="fa-solid fa-bolt ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SECTION 4: TRUE / FALSE SPEED CHALLENGE    -->
+        <!-- ========================================== -->
+        <section id="section-tf" class="hidden max-w-2xl mx-auto">
+            <div class="bg-gradient-to-b from-indigo-600 to-purple-700 text-white rounded-3xl border-4 border-slate-900 p-6 sm:p-8 shadow-[8px_8px_0px_#0f172a] text-center space-y-6">
+                <div class="inline-flex items-center gap-2 bg-yellow-400 text-slate-900 px-4 py-1 rounded-full font-display font-bold text-sm border-2 border-slate-900">
+                    <i class="fa-solid fa-bolt"></i> Fact Check Challenge
+                </div>
+                <h2 class="text-3xl font-display font-bold">True or False?</h2>
+                <p class="text-indigo-100 text-sm sm:text-base">Decide if each statement about Jenk Oz is TRUE or FALSE based on the article!</p>
+
+                <!-- Card Area -->
+                <div id="tf-game-box" class="bg-white text-slate-900 rounded-2xl border-4 border-slate-900 p-6 sm:p-8 shadow-inner min-h-[200px] flex flex-col justify-center items-center">
+                    <span class="text-xs font-bold uppercase text-slate-400 mb-2">Statement <span id="tf-num">1</span> / <span id="tf-total">10</span></span>
+                    <p id="tf-statement" class="text-xl sm:text-2xl font-display font-bold leading-snug">
+                        Loading statement...
+                    </p>
+                    <p id="tf-feedback" class="mt-4 text-sm font-bold hidden px-4 py-2 rounded-xl"></p>
+                </div>
+
+                <!-- True / False Buttons -->
+                <div id="tf-controls" class="grid grid-cols-2 gap-4">
+                    <button onclick="answerTF(true)" class="pop-btn bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-display font-bold text-xl py-4 rounded-2xl border-3 border-slate-900 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-check-circle text-2xl"></i> TRUE
+                    </button>
+                    <button onclick="answerTF(false)" class="pop-btn bg-rose-500 hover:bg-rose-400 text-white font-display font-bold text-xl py-4 rounded-2xl border-3 border-slate-900 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-times-circle text-2xl"></i> FALSE
+                    </button>
+                </div>
+
+                <!-- Restart TF -->
+                <div id="tf-end" class="hidden space-y-4">
+                    <p class="text-2xl font-display font-bold text-yellow-300">Challenge Complete! Score: <span id="tf-score">0</span>/10</p>
+                    <button onclick="restartTF()" class="pop-btn bg-yellow-400 text-slate-900 font-display font-bold px-6 py-3 rounded-2xl border-2 border-slate-900">
+                        <i class="fa-solid fa-rotate-right mr-1"></i> Play Fact Check Again
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Vocabulary Quick Popup Modal (When clicking words in reading text) -->
+    <div id="word-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-4" onclick="closeWordModal(event)">
+        <div class="bg-white rounded-3xl border-4 border-slate-900 p-6 max-w-md w-full shadow-[8px_8px_0px_#0f172a] transform transition-all" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between mb-3">
+                <span class="bg-yellow-300 text-slate-900 text-xs font-bold uppercase px-2.5 py-1 rounded-lg border border-slate-900" id="modal-pos">verb / noun</span>
+                <button onclick="closeWordModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-rose-100 text-slate-700 font-bold flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <h3 id="modal-word" class="text-3xl font-display font-bold text-pink-600 mb-2">word</h3>
+            <p id="modal-def" class="text-slate-700 font-medium text-base mb-4">Definition goes here.</p>
+            <div class="bg-slate-50 p-3.5 rounded-2xl border-2 border-slate-200 text-sm text-slate-600 italic">
+                <strong class="not-italic text-slate-800 block mb-1">In the text:</strong>
+                <span id="modal-example">"Example sentence."</span>
+            </div>
+            <div class="mt-5 flex justify-between items-center">
+                <button onclick="speakCurrentModalWord()" class="text-indigo-600 font-bold text-sm hover:underline flex items-center gap-1.5">
+                    <i class="fa-solid fa-volume-high"></i> Pronounce
+                </button>
+                <button onclick="closeWordModal()" class="pop-btn bg-yellow-400 text-slate-900 font-display font-bold px-5 py-2 rounded-xl border-2 border-slate-900 text-sm">
+                    Got it!
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer with Required Credit -->
+    <footer class="bg-slate-900 text-white border-t-4 border-yellow-400 py-5 px-4 mt-12">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+            <div class="text-xs sm:text-sm text-slate-400">
+                <span class="text-yellow-400 font-bold">Get Involved! Level 2 (M.3)</span> • Unit 6: Reading & Critical Thinking
+            </div>
+            <div class="bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 px-4 py-1.5 rounded-full border border-white/20 shadow-md">
+                <p class="text-xs sm:text-sm font-display font-semibold tracking-wide text-white">
+                    ✨ Presented by <span class="text-yellow-200 font-bold">Miss Sasirus Rukchart (T. Nana)</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Application Logic -->
+    <script>
+        // ==========================================
+        // DATA: VOCABULARY, QUIZ & TRUE/FALSE
+        // ==========================================
+        const vocabData = [
+            {
+                word: "focuses on",
+                pos: "phrasal verb",
+                icon: "🎯",
+                color: "bg-pink-100 border-pink-400",
+                definition: "Gives most of your attention or effort to one particular subject or activity.",
+                example: "It's designed for eight to 15-year-olds, and focuses on pop culture, tech and events."
+            },
+            {
+                word: "events",
+                pos: "noun (plural)",
+                icon: "🎟️",
+                color: "bg-yellow-100 border-yellow-400",
+                definition: "Planned public or social occasions such as concerts, sports games, or shows.",
+                example: "He went to musicals or other different events."
+            },
+            {
+                word: "research",
+                pos: "noun",
+                icon: "🔍",
+                color: "bg-cyan-100 border-cyan-400",
+                definition: "Careful study and investigation to discover new facts or get information.",
+                example: "Jenk's own hobbies are a big part of his research."
+            },
+            {
+                word: "extreme sports",
+                pos: "noun phrase",
+                icon: "🪂",
+                color: "bg-orange-100 border-orange-400",
+                definition: "Sports that are very exciting and dangerous, like sky-diving or bungee jumping.",
+                example: "He loves extreme sports; he's been go-karting and sky-diving."
+            },
+            {
+                word: "hits",
+                pos: "noun (plural)",
+                icon: "🖱️",
+                color: "bg-emerald-100 border-emerald-400",
+                definition: "Visits or views made by users to a website on the internet.",
+                example: "iCoolKid has between 1,000 and 2,000 hits a day."
+            },
+            {
+                word: "go global",
+                pos: "verb phrase",
+                icon: "🌍",
+                color: "bg-purple-100 border-purple-400",
+                definition: "To expand a business or website so that it operates all around the world.",
+                example: "He also plans to go global and write articles for people around the world."
+            }
+        ];
+
+        const quizQuestions = [
+            {
+                category: "About Jenk",
+                question: "What is Jenk Oz's job?",
+                options: [
+                    "A soccer coach",
+                    "A tech entrepreneur",
+                    "A school teacher",
+                    "A professional chef"
+                ],
+                correct: 1,
+                explanation: "The very first sentence states: 'Jenk Oz is a tech entrepreneur.'"
+            },
+            {
+                category: "Target Audience",
+                question: "Who is the iCoolKid website designed for?",
+                options: [
+                    "Children under 5 years old",
+                    "Eight to 15-year-olds",
+                    "University students only",
+                    "Parents and teachers"
+                ],
+                correct: 1,
+                explanation: "The text says: 'It's designed for eight to 15-year-olds.'"
+            },
+            {
+                category: "Website Topics",
+                question: "What three main topics does iCoolKid focus on?",
+                options: [
+                    "Math, science, and history",
+                    "Pop culture, tech, and events",
+                    "Cooking, gardening, and pets",
+                    "Cars, politics, and business"
+                ],
+                correct: 1,
+                explanation: "iCoolKid focuses on pop culture, tech, and events."
+            },
+            {
+                category: "Origin Story",
+                question: "How old was Jenk when he first got the idea for the site?",
+                options: [
+                    "Eight years old",
+                    "Ten years old",
+                    "Twelve years old",
+                    "Fifteen years old"
+                ],
+                correct: 0,
+                explanation: "'The idea for the site came to Jenk when he was eight.'"
+            },
+            {
+                category: "School Life",
+                question: "What did Jenk's classmates usually do on weekends?",
+                options: [
+                    "They went to London theaters",
+                    "They saw a soccer or rugby game",
+                    "They baked 3D-printed cakes",
+                    "They went sky-diving"
+                ],
+                correct: 1,
+                explanation: "His classmates sometimes saw a soccer or rugby game, while Jenk went to musicals or other events."
+            },
+            {
+                category: "How It Started",
+                question: "How did Jenk's mother help start the project?",
+                options: [
+                    "She bought him a television show",
+                    "She sent his friends a weekly email with ideas of what to do",
+                    "She built the website for him",
+                    "She drove his friends to school every day"
+                ],
+                correct: 1,
+                explanation: "Jenk's mother decided to send them an email every week with ideas about what to do."
+            },
+            {
+                category: "Vocabulary",
+                question: "What does the word 'hits' mean in the article?",
+                options: [
+                    "Popular songs on the radio",
+                    "Visits to a website",
+                    "Punches in a boxing match",
+                    "Accidents in extreme sports"
+                ],
+                correct: 1,
+                explanation: "'Hits' refers to visits made to a website (1,000 to 2,000 hits a day)."
+            },
+            {
+                category: "Teamwork",
+                question: "How are the stories on iCoolKid created?",
+                options: [
+                    "Jenk writes every story completely alone",
+                    "A team helps write them, and Jenk decides what's cool",
+                    "His school teachers write all the articles",
+                    "Readers send in all the stories"
+                ],
+                correct: 1,
+                explanation: "'He has a team who helps him, but he decides what's cool.'"
+            },
+            {
+                category: "Future Goals",
+                question: "How many hits per day does Jenk want iCoolKid to reach in the future?",
+                options: [
+                    "5,000 hits a day",
+                    "50,000 hits a day",
+                    "100,000 hits a day",
+                    "A million hits a day"
+                ],
+                correct: 3,
+                explanation: "iCoolKid has 1,000–2,000 hits a day now, and he wants to increase that to a million."
+            },
+            {
+                category: "Vocabulary",
+                question: "What does Jenk mean when he says he plans to 'go global'?",
+                options: [
+                    "He wants to travel to space",
+                    "He wants to write articles for people around the world",
+                    "He wants to study geography at university",
+                    "He wants to close his London office"
+                ],
+                correct: 1,
+                explanation: "'He also plans to go global and write articles for people around the world.'"
+            }
+        ];
+
+        const tfStatements = [
+            { statement: "Jenk Oz is still a teenager.", answer: true, reason: "True! The text states: 'The amazing thing is, he's still a teenager!'" },
+            { statement: "Jenk has met the famous singer Adele.", answer: true, reason: "True! He's met a lot of celebrities, including Adele." },
+            { statement: "Jenk has never acted in a theater play.", answer: false, reason: "False! He has acted in a play in a London theater." },
+            { statement: "You can read about baking a cake with a 3D printer on iCoolKid.", answer: true, reason: "True! That is one of the fun tech stories on his site." },
+            { statement: "Jenk describes iCoolKid as a place where young people get bored easily.", answer: false, reason: "False! He describes it as a place to 'hang out and never get bored.'" },
+            { statement: "Jenk first presented his weekly email ideas as a school project.", answer: true, reason: "True! He presented the email as a school project, and the website grew from there." },
+            { statement: "In his free time, Jenk takes dance classes and records music.", answer: true, reason: "True! Recording music and taking dance classes are part of his hobbies." },
+            { statement: "Jenk can play four musical instruments well.", answer: true, reason: "True! He sings and plays four musical instruments well." },
+            { statement: "Jenk is afraid of extreme sports like go-karting and sky-diving.", answer: false, reason: "False! He loves extreme sports and has been go-karting and sky-diving." },
+            { statement: "Jenk has no interest in fashion.", answer: false, reason: "False! The text clearly states: 'He's a big fan of fashion too.'" }
+        ];
+
+        // ==========================================
+        // STATE VARIABLES
+        // ==========================================
+        let globalScore = 0;
+        let currentQuizIdx = 0;
+        let quizScore = 0;
+        let quizStreak = 0;
+        let quizAnswered = false;
+
+        let currentTFIdx = 0;
+        let tfScore = 0;
+        let tfLocked = false;
+
+        let isSpeaking = false;
+        let currentModalWord = "";
+
+        // ==========================================
+        // INITIALIZATION & NAVIGATION
+        // ==========================================
+        window.onload = function() {
+            renderVocabCards();
+            loadQuizQuestion();
+            loadTFStatement();
+        };
+
+        function addScore(points) {
+            globalScore += points;
+            const scoreEl = document.getElementById('global-score');
+            scoreEl.textContent = globalScore;
+            scoreEl.parentElement.classList.add('scale-110');
+            setTimeout(() => scoreEl.parentElement.classList.remove('scale-110'), 200);
+        }
+
+        function switchTab(tabName) {
+            // Stop speech if leaving read tab
+            if (tabName !== 'read' && isSpeaking) {
+                window.speechSynthesis.cancel();
+                resetSpeechUI();
+            }
+
+            // Hide all sections
+            ['read', 'vocab', 'quiz', 'tf'].forEach(sec => {
+                document.getElementById(`section-${sec}`).classList.add('hidden');
+                const btn = document.getElementById(`tab-${sec}`);
+                btn.classList.remove('bg-yellow-400', 'text-slate-900', 'border-2', 'border-slate-900', 'shadow-sm');
+                btn.classList.add('text-slate-600');
+            });
+
+            // Show active section
+            document.getElementById(`section-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            activeBtn.classList.remove('text-slate-600');
+            activeBtn.classList.add('bg-yellow-400', 'text-slate-900', 'border-2', 'border-slate-900', 'shadow-sm');
+        }
+
+        // ==========================================
+        // TEXT-TO-SPEECH (READ ALOUD)
+        // ==========================================
+        function toggleSpeech() {
+            if (!('speechSynthesis' in window)) {
+                showWordModal('focuses on'); // Fallback interaction
+                return;
+            }
+
+            if (isSpeaking) {
+                window.speechSynthesis.cancel();
+                resetSpeechUI();
+            } else {
+                const fullText = `Meet Jenk, the founder of iCoolKid. 
+                Jenk Oz is a tech entrepreneur. He's met a lot of celebrities, including Adele. He's appeared in documentaries and music videos, and he's acted in a play in a London theater. The amazing thing is, he's still a teenager!
+                Jenk's company, a digital platform called iCoolKid, is a guide to all things cool to see and do. It's designed for eight to 15-year-olds, and focuses on pop culture, tech and events. It has stories on everything from baking a cake with a 3D printer to doing a bungee jump on skis. You can even sing karaoke there. Jenk describes it as a place for young people to hang out and never get bored.
+                The idea for the site came to Jenk when he was eight. Every Monday morning, his teacher asked about their weekend. He realized that he always did different things from his classmates. They sometimes saw a soccer or rugby game, but he went to musicals or other different events. His friends started to ask, Can I come with you? Jenk's mother decided to send them an email every week with ideas about what to do. Jenk presented the email as a school project, and the website grew from there.
+                Jenk's own hobbies are a big part of his research. In his free time, he records music and takes dance classes. He sings and plays four musical instruments well. He loves extreme sports; he's been go-karting and sky-diving. He's a big fan of fashion too.
+                Jenk hasn't written all the stories on his site. He has a team who helps him, but he decides what's cool. And he has big plans for the future. iCoolKid has between 1,000 and 2,000 hits a day, and he wants to increase that to a million. He also plans to go global and write articles for people around the world.`;
+
+                const utterance = new SpeechSynthesisUtterance(fullText);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.95;
+
+                utterance.onend = resetSpeechUI;
+                utterance.onerror = resetSpeechUI;
+
+                isSpeaking = true;
+                document.getElementById('speak-icon').className = 'fa-solid fa-stop';
+                document.getElementById('speak-text').textContent = 'Stop Reading';
+                document.getElementById('btn-speak').classList.replace('bg-pink-500', 'bg-rose-600');
+
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        function resetSpeechUI() {
+            isSpeaking = false;
+            document.getElementById('speak-icon').className = 'fa-solid fa-volume-high';
+            document.getElementById('speak-text').textContent = 'Listen to Article';
+            document.getElementById('btn-speak').classList.replace('bg-rose-600', 'bg-pink-500');
+        }
+
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance(text);
+                u.lang = 'en-US';
+                window.speechSynthesis.speak(u);
+            }
+        }
+
+        // ==========================================
+        // VOCABULARY CARDS & MODAL
+        // ==========================================
+        function renderVocabCards() {
+            const grid = document.getElementById('vocab-grid');
+            grid.innerHTML = vocabData.map((item, idx) => `
+                <div class="perspective-1000 h-72 cursor-pointer group" onclick="this.querySelector('.card-inner').classList.toggle('rotate-y-180'); addScore(5);">
+                    <div class="card-inner relative w-full h-full transform-style-3d">
+                        <!-- Front -->
+                        <div class="absolute inset-0 backface-hidden ${item.color} rounded-3xl border-4 border-slate-900 p-6 shadow-[6px_6px_0px_#0f172a] flex flex-col items-center justify-center text-center">
+                            <span class="text-5xl mb-3 group-hover:scale-110 transition-transform">${item.icon}</span>
+                            <span class="text-xs font-bold uppercase tracking-wider bg-white px-2.5 py-0.5 rounded-full border border-slate-900 mb-2">${item.pos}</span>
+                            <h3 class="text-2xl sm:text-3xl font-display font-bold text-slate-900">${item.word}</h3>
+                            <div class="mt-4 flex items-center gap-3">
+                                <button onclick="event.stopPropagation(); speakText('${item.word}')" class="w-9 h-9 rounded-full bg-white border-2 border-slate-900 flex items-center justify-center hover:bg-yellow-300 transition" title="Listen">
+                                    <i class="fa-solid fa-volume-high text-sm"></i>
+                                </button>
+                                <span class="text-xs font-bold text-slate-700"><i class="fa-solid fa-rotate mr-1"></i> Tap to flip</span>
+                            </div>
+                        </div>
+                        <!-- Back -->
+                        <div class="absolute inset-0 backface-hidden rotate-y-180 bg-slate-900 text-white rounded-3xl border-4 border-slate-900 p-6 shadow-[6px_6px_0px_#ec4899] flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between border-b border-slate-700 pb-2 mb-3">
+                                    <span class="font-display font-bold text-yellow-400 text-lg">${item.word}</span>
+                                    <span class="text-xs bg-slate-800 px-2 py-0.5 rounded text-slate-300">${item.pos}</span>
+                                </div>
+                                <p class="text-sm sm:text-base text-slate-100 leading-snug mb-3">${item.definition}</p>
+                            </div>
+                            <div class="bg-slate-800/90 p-3 rounded-xl border border-slate-700 text-xs text-cyan-300 italic">
+                                "${item.example}"
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function showWordModal(wordKey) {
+            const item = vocabData.find(v => v.word.toLowerCase() === wordKey.toLowerCase());
+            if (!item) return;
+
+            currentModalWord = item.word;
+            document.getElementById('modal-pos').textContent = item.pos;
+            document.getElementById('modal-word').textContent = item.word;
+            document.getElementById('modal-def').textContent = item.definition;
+            document.getElementById('modal-example').textContent = `"${item.example}"`;
+
+            const modal = document.getElementById('word-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            speakText(item.word);
+        }
+
+        function closeWordModal(e) {
+            const modal = document.getElementById('word-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function speakCurrentModalWord() {
+            if (currentModalWord) speakText(currentModalWord);
+        }
+
+        // ==========================================
+        // MULTIPLE CHOICE QUIZ LOGIC
+        // ==========================================
+        function loadQuizQuestion() {
+            quizAnswered = false;
+            const q = quizQuestions[currentQuizIdx];
+            
+            document.getElementById('quiz-current-num').textContent = currentQuizIdx + 1;
+            document.getElementById('quiz-total-num').textContent = quizQuestions.length;
+            document.getElementById('quiz-category-badge').textContent = q.category;
+            document.getElementById('quiz-question').textContent = q.question;
+            
+            const progressPct = ((currentQuizIdx) / quizQuestions.length) * 100;
+            document.getElementById('quiz-progress-bar').style.width = `${progressPct}%`;
+
+            const feedback = document.getElementById('quiz-feedback');
+            feedback.classList.add('hidden');
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+
+            const letters = ['A', 'B', 'C', 'D'];
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = q.options.map((opt, idx) => `
+                <button onclick="selectQuizOption(${idx})" id="opt-btn-${idx}" class="w-full text-left p-4 rounded-2xl border-3 border-slate-900 bg-slate-50 hover:bg-yellow-100 font-semibold text-base sm:text-lg transition-all flex items-center gap-3 shadow-[3px_3px_0px_#0f172a]">
+                    <span class="w-8 h-8 rounded-xl bg-white border-2 border-slate-900 flex items-center justify-center font-display font-bold shrink-0">${letters[idx]}</span>
+                    <span>${opt}</span>
+                </button>
+            `).join('');
+        }
+
+        function selectQuizOption(selectedIdx) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+
+            const q = quizQuestions[currentQuizIdx];
+            const isCorrect = selectedIdx === q.correct;
+            const feedback = document.getElementById('quiz-feedback');
+
+            // Style buttons
+            q.options.forEach((_, idx) => {
+                const btn = document.getElementById(`opt-btn-${idx}`);
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-yellow-100');
+                if (idx === q.correct) {
+                    btn.classList.replace('bg-slate-50', 'bg-emerald-400');
+                    btn.classList.add('text-slate-950');
+                } else if (idx === selectedIdx && !isCorrect) {
+                    btn.classList.replace('bg-slate-50', 'bg-rose-500');
+                    btn.classList.add('text-white');
+                } else {
+                    btn.classList.add('opacity-50');
+                }
+            });
+
+            if (isCorrect) {
+                quizScore++;
+                quizStreak++;
+                addScore(20);
+                feedback.className = "mt-6 p-4 rounded-2xl border-2 border-slate-900 font-medium bg-emerald-100 text-emerald-950";
+                feedback.innerHTML = `<div class="font-display font-bold text-lg mb-1"><i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> Spot on! +20 XP</div><p class="text-sm">${q.explanation}</p>`;
+            } else {
+                quizStreak = 0;
+                feedback.className = "mt-6 p-4 rounded-2xl border-2 border-slate-900 font-medium bg-rose-100 text-rose-950";
+                feedback.innerHTML = `<div class="font-display font-bold text-lg mb-1"><i class="fa-solid fa-circle-xmark text-rose-600 mr-1"></i> Not quite!</div><p class="text-sm">${q.explanation}</p>`;
+            }
+
+            document.getElementById('quiz-streak').textContent = quizStreak;
+            feedback.classList.remove('hidden');
+            document.getElementById('quiz-next-btn').classList.remove('hidden');
+        }
+
+        function nextQuizQuestion() {
+            currentQuizIdx++;
+            if (currentQuizIdx < quizQuestions.length) {
+                loadQuizQuestion();
+            } else {
+                showQuizResults();
+            }
+        }
+
+        function showQuizResults() {
+            document.getElementById('quiz-progress-bar').style.width = '100%';
+            document.getElementById('quiz-container').classList.add('hidden');
+            const res = document.getElementById('quiz-result');
+            res.classList.remove('hidden');
+
+            document.getElementById('quiz-final-score').textContent = quizScore;
+            document.getElementById('quiz-final-total').textContent = quizQuestions.length;
+
+            const badge = document.getElementById('quiz-rank-badge');
+            if (quizScore === quizQuestions.length) {
+                badge.textContent = "Rank: Tech Entrepreneur Genius! 🚀";
+                triggerConfetti();
+            } else if (quizScore >= 7) {
+                badge.textContent = "Rank: iCoolKid Trendsetter! 😎";
+                triggerConfetti();
+            } else {
+                badge.textContent = "Rank: Rising Explorer! Keep Reading 📖";
+            }
+        }
+
+        function restartQuiz() {
+            currentQuizIdx = 0;
+            quizScore = 0;
+            quizStreak = 0;
+            document.getElementById('quiz-streak').textContent = 0;
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-container').classList.remove('hidden');
+            loadQuizQuestion();
+        }
+
+        // ==========================================
+        // TRUE / FALSE CHALLENGE LOGIC
+        // ==========================================
+        function loadTFStatement() {
+            tfLocked = false;
+            const item = tfStatements[currentTFIdx];
+            document.getElementById('tf-num').textContent = currentTFIdx + 1;
+            document.getElementById('tf-total').textContent = tfStatements.length;
+            document.getElementById('tf-statement').textContent = item.statement;
+            
+            const fb = document.getElementById('tf-feedback');
+            fb.classList.add('hidden');
+        }
+
+        function answerTF(userChoice) {
+            if (tfLocked) return;
+            tfLocked = true;
+
+            const item = tfStatements[currentTFIdx];
+            const isRight = userChoice === item.answer;
+            const fb = document.getElementById('tf-feedback');
+
+            if (isRight) {
+                tfScore++;
+                addScore(15);
+                fb.className = "mt-4 text-sm font-bold px-4 py-2.5 rounded-xl bg-emerald-100 text-emerald-900 border border-emerald-400";
+                fb.innerHTML = `<i class="fa-solid fa-check mr-1"></i> Correct (+15 XP)! ${item.reason}`;
+            } else {
+                fb.className = "mt-4 text-sm font-bold px-4 py-2.5 rounded-xl bg-rose-100 text-rose-900 border border-rose-400";
+                fb.innerHTML = `<i class="fa-solid fa-xmark mr-1"></i> Oops! ${item.reason}`;
+            }
+            fb.classList.remove('hidden');
+
+            setTimeout(() => {
+                currentTFIdx++;
+                if (currentTFIdx < tfStatements.length) {
+                    loadTFStatement();
+                } else {
+                    document.getElementById('tf-controls').classList.add('hidden');
+                    document.getElementById('tf-game-box').classList.add('hidden');
+                    document.getElementById('tf-end').classList.remove('hidden');
+                    document.getElementById('tf-score').textContent = tfScore;
+                    if (tfScore >= 7) triggerConfetti();
+                }
+            }, 2200);
+        }
+
+        function restartTF() {
+            currentTFIdx = 0;
+            tfScore = 0;
+            document.getElementById('tf-end').classList.add('hidden');
+            document.getElementById('tf-controls').classList.remove('hidden');
+            document.getElementById('tf-game-box').classList.remove('hidden');
+            loadTFStatement();
+        }
+
+        // ==========================================
+        // CELEBRATION CONFETTI
+        // ==========================================
+        function triggerConfetti() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 90,
+                    spread: 70,
+                    origin: { y: 0.6 }
+                });
+            }
+        }
+    </script>
+</body>
+</html>

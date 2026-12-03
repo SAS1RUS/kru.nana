@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error Detective: Roof Gardens</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 50%, #eff6ff 100%);
+        }
+        .word-token {
+            display: inline-block;
+            cursor: pointer;
+            padding: 2px 6px;
+            margin: 2px 2px;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+        .word-token:hover {
+            background-color: #d1fae5;
+            color: #047857;
+            transform: translateY(-1px);
+        }
+        .word-token.selected {
+            background-color: #059669;
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(5, 150, 105, 0.3);
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col justify-between selection:bg-emerald-200 selection:text-emerald-900">
+
+    <!-- Header -->
+    <header class="bg-white/80 backdrop-blur-md border-b border-emerald-100 py-4 px-6 shadow-sm sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center space-x-3">
+                <span class="text-3xl bg-emerald-100 p-2 rounded-2xl shadow-inner">🌿🔍</span>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-600">
+                        Error Detective: Roof Gardens
+                    </h1>
+                    <p class="text-xs text-slate-500 font-medium">Click the single incorrect word, then type the correct term!</p>
+                </div>
+            </div>
+            <div id="stats-bar" class="flex items-center space-x-4 bg-emerald-50 px-4 py-2 rounded-2xl border border-emerald-200/60 shadow-sm">
+                <div class="text-sm font-semibold text-slate-700">Case: <span id="current-q" class="text-emerald-600 font-bold">1</span> / 20</div>
+                <div class="text-sm font-semibold text-slate-700">Score: <span id="current-score" class="text-teal-600 font-bold">0</span></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Game Container -->
+    <main class="flex-grow flex items-center justify-center p-4 sm:p-6">
+        <div class="w-full max-w-2xl bg-white border border-emerald-100 rounded-3xl p-6 sm:p-10 shadow-xl relative overflow-hidden">
+            
+            <!-- Start Screen -->
+            <div id="start-screen" class="text-center py-6">
+                <div class="inline-block p-5 bg-gradient-to-br from-emerald-400 to-teal-500 rounded-3xl shadow-lg shadow-emerald-500/20 mb-6 text-white">
+                    <span class="text-5xl">🌱🕵️‍♂️</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold mb-3 text-slate-800">Tokyo Roof Gardens Case Files</h2>
+                <p class="text-slate-600 text-sm sm:text-base mb-8 max-w-lg mx-auto leading-relaxed">
+                    Welcome, Detective! Review the 20 statements based on the reading passage. Each statement contains <strong>exactly one error word</strong>. 
+                    <br><br>
+                    <span class="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-lg text-xs font-semibold border border-emerald-200">How to play:</span> 
+                    1. Click the wrong word. If incorrect, try again! 
+                    <br>2. Once you find the correct error word, type what it should be corrected to.
+                </p>
+                <button onclick="startGame()" class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-bold rounded-2xl shadow-lg shadow-emerald-500/25 transition transform active:scale-95 text-base">
+                    Start Investigation 🚀
+                </button>
+            </div>
+
+            <!-- Quiz Screen -->
+            <div id="quiz-screen" class="hidden">
+                <!-- Case Badge -->
+                <div class="flex items-center justify-between mb-4">
+                    <span id="case-badge" class="px-3 py-1 bg-emerald-100 text-emerald-800 font-bold text-xs rounded-full border border-emerald-200">
+                        Case #1
+                    </span>
+                    <span id="instruction-status" class="text-xs text-emerald-700 font-bold">Step 1: Click the incorrect word</span>
+                </div>
+
+                <!-- Sentence with clickable words (Enlarged font size) -->
+                <div class="mb-6 bg-emerald-50/50 p-6 sm:p-8 rounded-3xl border border-emerald-200 shadow-sm">
+                    <p class="text-xs text-emerald-700 font-bold uppercase tracking-widest mb-3 flex items-center gap-1.5">
+                        <span>🔍</span> Target Statement for Inspection:
+                    </p>
+                    <div id="sentence-container" class="text-xl sm:text-2xl font-bold text-slate-900 leading-relaxed tracking-wide">
+                        <!-- Dynamic words injected here -->
+                    </div>
+                </div>
+
+                <!-- Correction Input Area (Shown after clicking the correct error word) -->
+                <div id="correction-area" class="hidden mb-6 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                    <p class="text-xs font-semibold text-slate-600 mb-2">Great! You found the error: <span id="selected-word-preview" class="text-emerald-700 font-bold"></span></p>
+                    <label for="correction-input" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">What should this word be corrected to?</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="correction-input" placeholder="Type the correct word here..." class="flex-grow px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white text-sm font-medium text-slate-800">
+                        <button onclick="submitCorrection()" class="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-md transition text-sm">
+                            Submit Fix ✅
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Explanation Box (Hidden initially) -->
+                <div id="explanation-box" class="hidden mb-6 p-4 rounded-2xl border text-sm">
+                    <!-- Dynamic Explanation -->
+                </div>
+
+                <!-- Next Button -->
+                <button id="next-btn" onclick="nextQuestion()" class="hidden w-full py-3.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold rounded-2xl transition shadow-lg shadow-emerald-500/20">
+                    Next Case ➡️
+                </button>
+            </div>
+
+            <!-- Result Screen -->
+            <div id="result-screen" class="hidden text-center py-6">
+                <div class="inline-block p-5 bg-gradient-to-br from-amber-400 to-emerald-500 rounded-3xl shadow-lg mb-6 text-white">
+                    <span class="text-5xl">🏆</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold mb-2 text-slate-800">Investigation Complete!</h2>
+                <p id="final-score-text" class="text-lg text-slate-600 font-medium mb-4"></p>
+                <div id="badge-title" class="text-sm font-bold text-emerald-800 bg-emerald-100 py-2.5 px-5 rounded-2xl inline-block border border-emerald-200 mb-8 shadow-sm"></div>
+                <div>
+                    <button onclick="restartGame()" class="px-8 py-3.5 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-bold rounded-2xl shadow-lg shadow-emerald-500/25 transition transform active:scale-95 text-base">
+                        Inspect Again 🔄
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white/80 backdrop-blur-md border-t border-emerald-100 py-3 px-6 text-center text-xs text-slate-500 font-medium">
+        Error Detective: Roof Gardens Game • Designed by Miss Sasirus Rukchart (T. Nana)
+    </footer>
+
+    <!-- JavaScript Game Logic -->
+    <script>
+        // 20 Error Detective Questions (Each with strictly 1 single error word)
+        const questions = [
+            {
+                tokens: ["From", "the", "top", "of", "the", "Atago", "Building", "in", "Osaka,", "Japan,", "all", "that", "you", "can", "see", "around", "you", "are", "other", "buildings."],
+                errorIndex: 8, // Osaka,
+                correctWord: "Tokyo",
+                explanation: "Error! The text states the building is in Tokyo, Japan, not Osaka."
+            },
+            {
+                tokens: ["Tokyo", "is", "one", "of", "the", "world's", "smallest", "cities."],
+                errorIndex: 6, // smallest
+                correctWord: "biggest",
+                explanation: "Error! Tokyo is described in the text as one of the world's 'biggest' cities."
+            },
+            {
+                tokens: ["With", "around", "13", "million", "animals,", "Tokyo", "has", "an", "area", "of", "more", "than", "2,000", "square", "kilometres."],
+                errorIndex: 4, // animals,
+                correctWord: "people",
+                explanation: "Error! It should be 'people' (around 13 million people), not animals."
+            },
+            {
+                tokens: ["Most", "of", "this", "area", "is", "water,", "buildings", "and", "streets."],
+                errorIndex: 5, // water,
+                correctWord: "concrete",
+                explanation: "Error! The text says most of the area is 'concrete' buildings and streets, not water."
+            },
+            {
+                tokens: ["All", "this", "concrete", "isn't", "very", "nice", "to", "look", "at,", "but", "it", "also", "makes", "the", "city", "cooler."],
+                errorIndex: 15, // cooler.
+                correctWord: "hotter",
+                explanation: "Error! Concrete absorbs heat and makes the city 'hotter', not cooler."
+            },
+            {
+                tokens: ["The", "concrete", "in", "the", "buildings", "and", "streets", "absorbs", "a", "lot", "of", "heat", "from", "the", "moon."],
+                errorIndex: 14, // moon.
+                correctWord: "sun",
+                explanation: "Error! Concrete absorbs heat from the 'sun', not the moon."
+            },
+            {
+                tokens: ["Scientists", "say", "that", "cities", "can", "be", "5", "degrees", "(C)", "colder", "than", "the", "countryside", "around", "them."],
+                errorIndex: 9, // colder
+                correctWord: "hotter",
+                explanation: "Error! Cities can be 5 degrees (C) 'hotter' than the countryside."
+            },
+            {
+                tokens: ["As", "Tokyo", "has", "shrunk", "over", "the", "past", "100", "years,", "it", "has", "become", "hotter", "and", "hotter."],
+                errorIndex: 3, // shrunk
+                correctWord: "grown",
+                explanation: "Error! Tokyo has 'grown' over the past 100 years, not shrunk."
+            },
+            {
+                tokens: ["But", "on", "the", "roof", "of", "the", "Atago", "Building", "there", "is", "something", "that", "may", "change", "all", "this:", "a", "factory."],
+                errorIndex: 17, // factory.
+                correctWord: "garden",
+                explanation: "Error! It is a 'garden, with flowers, grass and small trees', not a factory."
+            },
+            {
+                tokens: ["It's", "a", "garden,", "with", "plastic", "flowers,", "grass", "and", "small", "trees."],
+                errorIndex: 4, // plastic
+                correctWord: "flowers",
+                explanation: "Error! The text says 'with flowers, grass and small trees' (not plastic)."
+            },
+            {
+                tokens: ["It's", "a", "common", "place", "for", "a", "garden,", "but", "more", "and", "more", "buildings", "in", "Tokyo", "are", "going", "to", "have", "them."],
+                errorIndex: 2, // common
+                correctWord: "unusual",
+                explanation: "Error! It is described as an 'unusual' place for a garden."
+            },
+            {
+                tokens: ["In", "2001", "the", "Tokyo", "city", "government", "said", "that", "all", "new", "buildings", "must", "have", "a", "park", "on", "their", "roof."],
+                errorIndex: 14, // park
+                correctWord: "garden",
+                explanation: "Error! New buildings must have a 'garden' on their roof."
+            },
+            {
+                tokens: ["Plants", "trap", "so", "much", "heat", "from", "the", "sun."],
+                errorIndex: 1, // trap
+                correctWord: "don't absorb",
+                explanation: "Error! The text states 'Plants don't absorb so much heat from the sun'."
+            },
+            {
+                tokens: ["The", "government", "hopes", "roof", "gardens", "will", "make", "the", "city", "a", "warmer", "place."],
+                errorIndex: 10, // warmer
+                correctWord: "cooler",
+                explanation: "Error! The government hopes roof gardens will make the city a 'cooler' place."
+            },
+            {
+                tokens: ["Plants", "also", "help", "to", "fight", "water", "pollution."],
+                errorIndex: 5, // water
+                correctWord: "air",
+                explanation: "Error! Plants help to fight 'air pollution', not water pollution."
+            },
+            {
+                tokens: ["The", "garden's", "also", "a", "horrible", "place", "to", "sit,", "says", "Yoko", "Mori."],
+                errorIndex: 4, // horrible
+                correctWord: "nice",
+                explanation: "Error! Yoko Mori says it's 'a nice place to sit'."
+            },
+            {
+                tokens: ["Yoko", "Mori", "works", "in", "the", "Atago", "Building", "and", "often", "comes", "up", "here", "to", "eat", "her", "breakfast."],
+                errorIndex: 15, // breakfast.
+                correctWord: "lunch",
+                explanation: "Error! Yoko comes up here to eat her 'lunch', not breakfast."
+            },
+            {
+                tokens: ["Japan's", "ugly", "gardens", "have", "always", "been", "famous."],
+                errorIndex: 1, // ugly
+                correctWord: "beautiful",
+                explanation: "Error! The text refers to 'Japan's beautiful gardens', not ugly ones."
+            },
+            {
+                tokens: ["Now", "roof", "gardens", "are", "helping", "to", "make", "the", "environment", "worse."],
+                errorIndex: 9, // worse.
+                correctWord: "better",
+                explanation: "Error! Roof gardens are helping to make the environment 'better'."
+            },
+            {
+                tokens: ["Tokyo", "has", "around", "13", "million", "people,", "and", "it", "has", "an", "area", "of", "less", "than", "2,000", "square", "kilometres."],
+                errorIndex: 12, // less
+                correctWord: "more",
+                explanation: "Error! Tokyo has an area of 'more than' 2,000 square kilometres."
+            }
+        ];
+
+        let currentIndex = 0;
+        let score = 0;
+        let errorFound = false;
+
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const sentenceContainer = document.getElementById('sentence-container');
+        const currentQEl = document.getElementById('current-q');
+        const currentScoreEl = document.getElementById('current-score');
+        const caseBadge = document.getElementById('case-badge');
+        const instructionStatus = document.getElementById('instruction-status');
+        const correctionArea = document.getElementById('correction-area');
+        const selectedWordPreview = document.getElementById('selected-word-preview');
+        const correctionInput = document.getElementById('correction-input');
+        const explanationBox = document.getElementById('explanation-box');
+        const nextBtn = document.getElementById('next-btn');
+
+        function startGame() {
+            currentIndex = 0;
+            score = 0;
+            startScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            errorFound = false;
+            correctionArea.classList.add('hidden');
+            explanationBox.classList.add('hidden');
+            nextBtn.classList.add('hidden');
+            correctionInput.value = '';
+            instructionStatus.textContent = "Step 1: Click the incorrect word";
+            instructionStatus.className = "text-xs text-emerald-700 font-bold";
+            
+            const q = questions[currentIndex];
+            currentQEl.textContent = currentIndex + 1;
+            currentScoreEl.textContent = score;
+            caseBadge.textContent = `Case #${currentIndex + 1} of 20`;
+
+            sentenceContainer.innerHTML = '';
+            q.tokens.forEach((word, idx) => {
+                const span = document.createElement('span');
+                span.className = "word-token";
+                span.textContent = word + " ";
+                span.onclick = () => selectToken(idx, word, span);
+                sentenceContainer.appendChild(span);
+            });
+        }
+
+        function selectToken(idx, word, element) {
+            if (errorFound) return;
+
+            const q = questions[currentIndex];
+            const allTokens = sentenceContainer.querySelectorAll('.word-token');
+
+            if (idx === q.errorIndex) {
+                // Correct error word found!
+                errorFound = true;
+                element.classList.add('selected');
+                allTokens.forEach(t => t.style.pointerEvents = 'none');
+                
+                instructionStatus.textContent = "Step 2: Type correction below";
+                selectedWordPreview.textContent = word.replace(',', '').replace('.', '');
+                correctionArea.classList.remove('hidden');
+                correctionInput.focus();
+            } else {
+                // Incorrect word clicked - let them try again immediately
+                element.classList.add('bg-rose-100', 'text-rose-700');
+                setTimeout(() => {
+                    element.classList.remove('bg-rose-100', 'text-rose-700');
+                }, 600);
+            }
+        }
+
+        function submitCorrection() {
+            if (!errorFound) return;
+
+            const q = questions[currentIndex];
+            const userTyped = correctionInput.value.trim().toLowerCase();
+            const correctTarget = q.correctWord.toLowerCase();
+
+            correctionArea.classList.add('hidden');
+
+            const isCorrectWord = userTyped.includes(correctTarget) || correctTarget.includes(userTyped);
+
+            if (isCorrectWord) {
+                score += 10;
+                currentScoreEl.textContent = score;
+                explanationBox.className = "mb-6 p-4 rounded-2xl border bg-emerald-50 border-emerald-300 text-emerald-900";
+                explanationBox.innerHTML = `<strong>Case Solved! ✅ Perfect Detective Work!</strong><br>${q.explanation}`;
+            } else {
+                explanationBox.className = "mb-6 p-4 rounded-2xl border bg-rose-50 border-rose-300 text-rose-900";
+                explanationBox.innerHTML = `<strong>Correction Incorrect ❌</strong><br>The correct term is <strong>"${q.correctWord}"</strong>.<br>${q.explanation}`;
+            }
+
+            instructionStatus.textContent = "Completed";
+            explanationBox.classList.remove('hidden');
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentIndex++;
+            if (currentIndex < questions.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+
+            const maxScore = questions.length * 10;
+            document.getElementById('final-score-text').textContent = `You scored ${score} out of ${maxScore} points!`;
+
+            const badgeTitle = document.getElementById('badge-title');
+            if (score === maxScore) {
+                badgeTitle.textContent = "🏆 Rank: Master Chief Detective (Flawless Roof Garden Investigation!)";
+            } else if (score >= 150) {
+                badgeTitle.textContent = "⭐ Rank: Senior Detective (Great job spotting the errors!)";
+            } else if (score >= 100) {
+                badgeTitle.textContent = "🔍 Rank: Junior Detective (Keep up the good work!)";
+            } else {
+                badgeTitle.textContent = "📖 Rank: Rookie Trainee (Review the reading passage again!)";
+            }
+        }
+
+        function restartGame() {
+            startGame();
+        }
+    </script>
+</body>
+</html>

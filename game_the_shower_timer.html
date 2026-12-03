@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Shower Timer - Grade 9 (M.3) English Learning Hub</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka for playful headings & Inter for clear reading -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for crisp UI icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tone.js for interactive sound effects (No external audio files) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Fredoka', 'sans-serif'],
+                    },
+                    colors: {
+                        aqua: {
+                            50: '#ecfeff',
+                            100: '#cffafe',
+                            400: '#22d3ee',
+                            500: '#06b6d4',
+                            600: '#0891b2',
+                            700: '#0e7490',
+                        },
+                        sunshine: {
+                            400: '#facc15',
+                            500: '#eab308',
+                        },
+                        coral: {
+                            400: '#fb7185',
+                            500: '#f43f5e',
+                        },
+                        mint: {
+                            400: '#34d399',
+                            500: '#10b981',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #e0f2fe 0%, #fef9c3 50%, #dcfce7 100%);
+            min-height: 100vh;
+        }
+        .bubble-card {
+            box-shadow: 0 10px 25px -5px rgba(6, 182, 212, 0.15), 0 8px 10px -6px rgba(6, 182, 212, 0.1);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .bubble-btn {
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.15);
+        }
+        .bubble-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.15);
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        .vocab-highlight {
+            background-color: #fef08a;
+            color: #854d0e;
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            border-bottom: 2px dashed #eab308;
+            transition: all 0.2s;
+        }
+        .vocab-highlight:hover {
+            background-color: #fde047;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="text-slate-800 pb-12">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-gradient-to-r from-cyan-500 via-sky-500 to-teal-500 text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 bg-white text-cyan-600 rounded-2xl flex items-center justify-center text-2xl shadow-md animate-float">
+                    <i class="fa-solid fa-shower"></i>
+                </div>
+                <div>
+                    <span class="bg-yellow-400 text-slate-900 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Grade 9 (M.3) English</span>
+                    <h1 class="font-display text-xl sm:text-2xl font-bold tracking-wide drop-shadow-sm">The Shower Timer</h1>
+                    <p class="text-xs sm:text-sm font-medium text-cyan-100 flex items-center gap-1.5 mt-0.5">
+                        <i class="fa-solid fa-chalkboard-user text-yellow-300"></i>
+                        <span>Presented by <strong class="text-white font-semibold">Miss Sasirus Rukchart (T. Nana)</strong></span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Score & Sound Toggle -->
+            <div class="flex items-center gap-3">
+                <div class="bg-white/20 backdrop-blur-sm px-4 py-1.5 rounded-2xl flex items-center gap-2 border border-white/30">
+                    <i class="fa-solid fa-star text-yellow-300 text-lg"></i>
+                    <span class="font-display font-bold text-lg" id="totalScoreDisplay">0</span>
+                    <span class="text-xs font-medium opacity-90">PTS</span>
+                </div>
+                <button id="soundToggleBtn" onclick="toggleSound()" class="w-10 h-10 bg-white/20 hover:bg-white/30 rounded-xl flex items-center justify-center transition" title="Toggle Sound Effects">
+                    <i id="soundIcon" class="fa-solid fa-volume-high"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="bg-white/95 backdrop-blur-md text-slate-700 border-b border-cyan-100 overflow-x-auto">
+            <div class="max-w-6xl mx-auto px-4 flex space-x-2 py-2 min-w-max">
+                <button onclick="switchTab('lesson')" id="tab-lesson" class="nav-tab px-4 py-2 rounded-xl font-display font-semibold text-sm sm:text-base flex items-center gap-2 bg-cyan-500 text-white shadow-sm">
+                    <i class="fa-solid fa-book-open"></i> 1. Read & Learn
+                </button>
+                <button onclick="switchTab('vocab')" id="tab-vocab" class="nav-tab px-4 py-2 rounded-xl font-display font-semibold text-sm sm:text-base flex items-center gap-2 hover:bg-cyan-50 text-slate-600">
+                    <i class="fa-solid fa-puzzle-piece"></i> 2. Vocab Match Game
+                </button>
+                <button onclick="switchTab('sequence')" id="tab-sequence" class="nav-tab px-4 py-2 rounded-xl font-display font-semibold text-sm sm:text-base flex items-center gap-2 hover:bg-cyan-50 text-slate-600">
+                    <i class="fa-solid fa-list-ol"></i> 3. How It Works (Order)
+                </button>
+                <button onclick="switchTab('quiz')" id="tab-quiz" class="nav-tab px-4 py-2 rounded-xl font-display font-semibold text-sm sm:text-base flex items-center gap-2 hover:bg-cyan-50 text-slate-600">
+                    <i class="fa-solid fa-droplet"></i> 4. Save Water Quiz
+                </button>
+                <button onclick="switchTab('writing')" id="tab-writing" class="nav-tab px-4 py-2 rounded-xl font-display font-semibold text-sm sm:text-base flex items-center gap-2 hover:bg-cyan-50 text-slate-600">
+                    <i class="fa-solid fa-pen-nib"></i> 5. Ad Creator Studio
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-5xl mx-auto px-4 mt-6">
+
+        <!-- Interactive Toast Notification Box (Replaces alert) -->
+        <div id="toastBox" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+            <div class="bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 border-2 border-cyan-400">
+                <span id="toastIcon" class="text-2xl">🎉</span>
+                <div>
+                    <h4 id="toastTitle" class="font-display font-bold text-sm text-cyan-300">Awesome!</h4>
+                    <p id="toastMsg" class="text-xs text-slate-200">You earned 10 points!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- SECTION 1: INTERACTIVE LESSON & READING    -->
+        <!-- ========================================== -->
+        <section id="section-lesson" class="tab-section space-y-6">
+            <!-- Hero Banner -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 bubble-card border-4 border-cyan-300 relative overflow-hidden">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="space-y-3 flex-1">
+                        <div class="inline-flex items-center gap-2 bg-rose-100 text-rose-600 px-3 py-1 rounded-full text-xs font-bold uppercase">
+                            <i class="fa-solid fa-bullhorn"></i> Product Advertisement Reading
+                        </div>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-cyan-700">
+                            The Shower Timer <span class="text-rose-500">- for shorter showers!</span>
+                        </h2>
+                        <p class="text-slate-600 text-sm sm:text-base">
+                            Read the product advertisement carefully! Click on any <span class="vocab-highlight" onclick="showVocabModal('save water')">highlighted word</span> to inspect its meaning and example sentence.
+                        </p>
+                    </div>
+                    
+                    <!-- Interactive Shower Timer Simulator Widget -->
+                    <div class="bg-gradient-to-br from-cyan-500 to-blue-600 text-white p-5 rounded-3xl shadow-lg w-full md:w-72 text-center border-4 border-white">
+                        <div class="text-xs uppercase tracking-wider font-bold text-cyan-100 mb-1">Try The Simulator!</div>
+                        <div id="simDisplay" class="font-display text-4xl font-bold bg-slate-900/40 py-2 rounded-2xl mb-3 tracking-widest">
+                            03:00
+                        </div>
+                        <div id="simStatus" class="text-xs font-medium text-yellow-200 mb-3 h-4">Choose shower time below:</div>
+                        <div class="grid grid-cols-3 gap-2 mb-3">
+                            <button onclick="startShowerSim(2)" class="bubble-btn bg-yellow-400 hover:bg-yellow-300 text-slate-900 font-bold py-1.5 rounded-xl text-xs">2 Min</button>
+                            <button onclick="startShowerSim(3)" class="bubble-btn bg-emerald-400 hover:bg-emerald-300 text-slate-900 font-bold py-1.5 rounded-xl text-xs">3 Min</button>
+                            <button onclick="startShowerSim(5)" class="bubble-btn bg-rose-400 hover:bg-rose-300 text-white font-bold py-1.5 rounded-xl text-xs">5 Min</button>
+                        </div>
+                        <button onclick="stopShowerSim()" class="text-xs underline text-cyan-100 hover:text-white">Reset Timer</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Reading Passage Card -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Left/Center: Full Text -->
+                <div class="lg:col-span-2 bg-white rounded-3xl p-6 sm:p-8 bubble-card border-2 border-sky-200 space-y-6">
+                    <!-- Intro -->
+                    <div class="bg-sky-50 p-4 rounded-2xl border-l-4 border-sky-500">
+                        <p class="text-base sm:text-lg font-medium leading-relaxed text-slate-800">
+                            "We use a lot of water in our homes. We use it to do things like wash clothes and take showers. Now, if you use the <strong class="text-cyan-700">SHOWER TIMER</strong>, you'll <span class="vocab-highlight" onclick="showVocabModal('save water')">save water</span> every day!"
+                        </p>
+                    </div>
+
+                    <!-- Part 1: What it does -->
+                    <div class="space-y-2">
+                        <h3 class="font-display text-xl font-bold text-emerald-600 flex items-center gap-2">
+                            <span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-sm"><i class="fa-solid fa-gear"></i></span>
+                            What it does
+                        </h3>
+                        <p class="text-slate-700 leading-relaxed pl-10">
+                            The Shower Timer <span class="vocab-highlight" onclick="showVocabModal('controls')">controls</span> the time that you spend in the shower. It makes it easy for you to take a shorter shower, and so to save water.
+                        </p>
+                    </div>
+
+                    <!-- Part 2: How it works -->
+                    <div class="space-y-2">
+                        <h3 class="font-display text-xl font-bold text-amber-600 flex items-center gap-2">
+                            <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-sm"><i class="fa-solid fa-clock"></i></span>
+                            How it works
+                        </h3>
+                        <p class="text-slate-700 leading-relaxed pl-10">
+                            You choose the time that you want to spend in the shower, for example two, three or five minutes. After that time, the water slowly turns off. An <span class="vocab-highlight" onclick="showVocabModal('alarm')">alarm</span> rings to tell you that it's time to end your shower. Then the water stops.
+                        </p>
+                    </div>
+
+                    <!-- Part 3: Why use the Shower Timer? -->
+                    <div class="space-y-3">
+                        <h3 class="font-display text-xl font-bold text-rose-600 flex items-center gap-2">
+                            <span class="w-8 h-8 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-sm"><i class="fa-solid fa-heart"></i></span>
+                            Why use the Shower Timer?
+                        </h3>
+                        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 pl-2 sm:pl-10">
+                            <li class="bg-purple-50 p-3 rounded-2xl flex items-center gap-3 border border-purple-200">
+                                <i class="fa-solid fa-sliders text-purple-500 text-lg"></i>
+                                <span class="text-sm font-medium">Special <span class="vocab-highlight" onclick="showVocabModal('features')">features</span>, such as a <span class="vocab-highlight" onclick="showVocabModal('flexible')">flexible</span> timer</span>
+                            </li>
+                            <li class="bg-emerald-50 p-3 rounded-2xl flex items-center gap-3 border border-emerald-200">
+                                <i class="fa-solid fa-thumbs-up text-emerald-500 text-lg"></i>
+                                <span class="text-sm font-medium">Easy to use</span>
+                            </li>
+                            <li class="bg-amber-50 p-3 rounded-2xl flex items-center gap-3 border border-amber-200">
+                                <i class="fa-solid fa-piggy-bank text-amber-500 text-lg"></i>
+                                <span class="text-sm font-medium">Saves water, <span class="vocab-highlight" onclick="showVocabModal('electricity')">electricity</span> and money</span>
+                            </li>
+                            <li class="bg-cyan-50 p-3 rounded-2xl flex items-center gap-3 border border-cyan-200">
+                                <i class="fa-solid fa-earth-americas text-cyan-500 text-lg"></i>
+                                <span class="text-sm font-medium">Good for the <span class="vocab-highlight" onclick="showVocabModal('environment')">environment</span></span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Slogan Footer -->
+                    <div class="bg-gradient-to-r from-cyan-600 to-teal-600 text-white p-5 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div>
+                            <p class="font-display text-lg font-bold">Do your part for the environment and cut your <span class="underline decoration-yellow-300 cursor-pointer" onclick="showVocabModal('bills')">bills</span>.</p>
+                            <p class="text-xs text-cyan-100">Save water, save the planet!</p>
+                        </div>
+                        <button onclick="switchTab('vocab')" class="bubble-btn bg-yellow-400 hover:bg-yellow-300 text-slate-900 font-display font-bold px-5 py-2.5 rounded-xl text-sm whitespace-nowrap">
+                            Play Games <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Column: Vocabulary Inspector & Grammar Note -->
+                <div class="space-y-6">
+                    <!-- Word Bank Card -->
+                    <div class="bg-white rounded-3xl p-6 bubble-card border-2 border-yellow-300">
+                        <h3 class="font-display text-xl font-bold text-amber-600 mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-book-bookmark"></i> Key Vocabulary
+                        </h3>
+                        <p class="text-xs text-slate-500 mb-4">Tap any word below to see its definition:</p>
+                        <div class="flex flex-wrap gap-2" id="vocabButtonList">
+                            <!-- Populated by JS -->
+                        </div>
+                        <div id="vocabDetailCard" class="mt-4 bg-amber-50 p-4 rounded-2xl border border-amber-200">
+                            <div class="flex items-center justify-between mb-1">
+                                <span id="vWord" class="font-display font-bold text-lg text-amber-800">environment</span>
+                                <span id="vPos" class="text-xs bg-amber-200 text-amber-900 px-2 py-0.5 rounded-md font-semibold">noun</span>
+                            </div>
+                            <p id="vDef" class="text-sm text-slate-700 mb-2">The natural world around us, including land, water, air, plants, and animals.</p>
+                            <p id="vEx" class="text-xs italic text-slate-600 bg-white p-2 rounded-xl border border-amber-100">"Using less water is good for the environment."</p>
+                        </div>
+                    </div>
+
+                    <!-- M.3 Grammar Spotlight: First Conditional -->
+                    <div class="bg-gradient-to-br from-indigo-500 to-purple-600 text-white rounded-3xl p-6 bubble-card">
+                        <span class="bg-white/20 text-xs font-bold px-2.5 py-1 rounded-full uppercase">M.3 Grammar Focus</span>
+                        <h3 class="font-display text-xl font-bold mt-2 mb-2">First Conditional (If-Clause)</h3>
+                        <p class="text-xs text-indigo-100 mb-3">Used to talk about real possibilities in the future:</p>
+                        <div class="bg-white/15 backdrop-blur-sm p-3 rounded-2xl text-sm space-y-1 border border-white/20">
+                            <p class="font-semibold text-yellow-300">If + Present Simple, will + V.1</p>
+                            <p class="text-xs leading-relaxed">
+                                "<strong>If you use</strong> the Shower Timer, <strong>you'll save</strong> water every day!"
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SECTION 2: VOCABULARY MATCHING GAME        -->
+        <!-- ========================================== -->
+        <section id="section-vocab" class="tab-section hidden space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 bubble-card border-4 border-purple-300">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                    <div>
+                        <span class="bg-purple-100 text-purple-700 text-xs font-bold px-3 py-1 rounded-full uppercase">Game 1: Memory & Meaning</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-purple-700 mt-1">Match Words & Definitions</h2>
+                        <p class="text-slate-600 text-sm">Click a <strong>Vocabulary Word</strong> on the left, then click its matching <strong>Meaning</strong> on the right!</p>
+                    </div>
+                    <button onclick="initVocabGame()" class="bubble-btn bg-purple-500 hover:bg-purple-600 text-white font-display font-bold px-4 py-2 rounded-xl text-sm">
+                        <i class="fa-solid fa-rotate-right mr-1"></i> Restart Game
+                    </button>
+                </div>
+
+                <!-- Match Counter -->
+                <div class="mb-4 flex items-center gap-3">
+                    <div class="flex-1 bg-slate-100 h-4 rounded-full overflow-hidden p-0.5">
+                        <div id="vocabProgressBar" class="bg-gradient-to-r from-purple-500 to-pink-500 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                    <span id="vocabMatchCount" class="font-display font-bold text-purple-700 text-sm">0 / 6 Matched</span>
+                </div>
+
+                <!-- Matching Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div id="vocabWordsCol" class="space-y-3">
+                        <!-- Words rendered via JS -->
+                    </div>
+                    <div id="vocabDefsCol" class="space-y-3">
+                        <!-- Definitions rendered via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SECTION 3: SEQUENCE ORDERING GAME          -->
+        <!-- ========================================== -->
+        <section id="section-sequence" class="tab-section hidden space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 bubble-card border-4 border-amber-300">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                    <div>
+                        <span class="bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full uppercase">Game 2: Process Logic</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-amber-600 mt-1">How Does The Shower Timer Work?</h2>
+                        <p class="text-slate-600 text-sm">Arrange the 4 steps in the correct chronological order (Step 1 to Step 4) using the arrow buttons!</p>
+                    </div>
+                    <button onclick="initSequenceGame()" class="bubble-btn bg-amber-500 hover:bg-amber-600 text-white font-display font-bold px-4 py-2 rounded-xl text-sm">
+                        <i class="fa-solid fa-shuffle mr-1"></i> Shuffle Steps
+                    </button>
+                </div>
+
+                <div id="sequenceList" class="space-y-3 max-w-3xl mx-auto">
+                    <!-- Steps rendered via JS -->
+                </div>
+
+                <div class="mt-6 text-center">
+                    <button onclick="checkSequenceOrder()" class="bubble-btn bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold px-8 py-3 rounded-2xl text-lg">
+                        <i class="fa-solid fa-check-circle mr-2"></i> Check My Order!
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SECTION 4: SAVE WATER QUIZ CHALLENGE       -->
+        <!-- ========================================== -->
+        <section id="section-quiz" class="tab-section hidden space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 bubble-card border-4 border-emerald-300 max-w-3xl mx-auto">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full uppercase">Game 3: Reading Comprehension</span>
+                    <span id="quizCounter" class="font-display font-bold text-emerald-600">Question 1 of 6</span>
+                </div>
+
+                <!-- Water Tank Visual Meter -->
+                <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4 mb-6 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-cyan-500 text-white flex items-center justify-center text-2xl shrink-0">
+                        <i class="fa-solid fa-droplet"></i>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex justify-between text-xs font-bold text-cyan-800 mb-1">
+                            <span>Water Saved Tank</span>
+                            <span id="waterLitresText">0 Litres Saved</span>
+                        </div>
+                        <div class="w-full bg-cyan-100 h-3.5 rounded-full overflow-hidden">
+                            <div id="waterTankBar" class="bg-cyan-500 h-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question Box -->
+                <div id="quizContainer">
+                    <h3 id="quizQuestionText" class="font-display text-xl sm:text-2xl font-bold text-slate-800 mb-5">
+                        Loading question...
+                    </h3>
+                    <div id="quizOptionsGrid" class="space-y-3">
+                        <!-- Options injected via JS -->
+                    </div>
+                    <div id="quizFeedback" class="hidden mt-5 p-4 rounded-2xl text-sm font-medium"></div>
+                    <div class="mt-6 flex justify-end">
+                        <button id="nextQuizBtn" onclick="nextQuizQuestion()" class="hidden bubble-btn bg-cyan-500 hover:bg-cyan-600 text-white font-display font-bold px-6 py-2.5 rounded-xl">
+                            Next Question <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quiz Result Screen -->
+                <div id="quizResultScreen" class="hidden text-center py-6 space-y-4">
+                    <div class="text-6xl">🏆</div>
+                    <h3 class="font-display text-3xl font-bold text-emerald-600">Quiz Completed!</h3>
+                    <p id="quizFinalSummary" class="text-slate-600 text-lg">You saved 60 litres of water!</p>
+                    <button onclick="initQuizGame()" class="bubble-btn bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold px-6 py-3 rounded-2xl">
+                        Play Quiz Again
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SECTION 5: AD CREATOR STUDIO (WRITING TASK)-->
+        <!-- ========================================== -->
+        <section id="section-writing" class="tab-section hidden space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 bubble-card border-4 border-rose-300">
+                <div class="mb-6">
+                    <span class="bg-rose-100 text-rose-700 text-xs font-bold px-3 py-1 rounded-full uppercase">M.3 Writing Task (Skills Builder)</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-rose-600 mt-1">Create Your Own Eco-Product Poster!</h2>
+                    <p class="text-slate-600 text-sm">Just like the textbook exercise on the right page, plan and generate your own product advertisement in English!</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Form Inputs (Matches textbook table: Name, What it does, How it works, Why it's special) -->
+                    <div class="space-y-4 bg-rose-50/60 p-5 rounded-3xl border border-rose-200">
+                        <div>
+                            <label class="block font-display font-bold text-sm text-rose-800 mb-1">1. Name of the Product & Slogan</label>
+                            <input type="text" id="adNameInput" oninput="updateAdPreview()" placeholder="e.g., The Solar Backpack - power on the go!" value="The Smart Eco-Bottle" class="w-full px-4 py-2.5 rounded-xl border-2 border-rose-200 focus:border-rose-500 focus:outline-none text-sm font-medium">
+                        </div>
+
+                        <div>
+                            <label class="block font-display font-bold text-sm text-rose-800 mb-1">2. Choose Product Icon & Theme Color</label>
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" onclick="setAdTheme('cyan', 'fa-bottle-water')" class="px-3 py-2 rounded-xl bg-cyan-500 text-white text-xs font-bold flex items-center gap-1"><i class="fa-solid fa-bottle-water"></i> Ocean Blue</button>
+                                <button type="button" onclick="setAdTheme('emerald', 'fa-solar-panel')" class="px-3 py-2 rounded-xl bg-emerald-500 text-white text-xs font-bold flex items-center gap-1"><i class="fa-solid fa-solar-panel"></i> Eco Green</button>
+                                <button type="button" onclick="setAdTheme('amber', 'fa-lightbulb')" class="px-3 py-2 rounded-xl bg-amber-500 text-white text-xs font-bold flex items-center gap-1"><i class="fa-solid fa-lightbulb"></i> Solar Gold</button>
+                                <button type="button" onclick="setAdTheme('purple', 'fa-bicycle')" class="px-3 py-2 rounded-xl bg-purple-500 text-white text-xs font-bold flex items-center gap-1"><i class="fa-solid fa-bicycle"></i> Royal Purple</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block font-display font-bold text-sm text-rose-800 mb-1">3. What it does (Main purpose)</label>
+                            <textarea id="adDoesInput" oninput="updateAdPreview()" rows="2" class="w-full px-4 py-2 rounded-xl border-2 border-rose-200 focus:border-rose-500 focus:outline-none text-sm">It reminds you to drink water and reduces single-use plastic waste every day.</textarea>
+                        </div>
+
+                        <div>
+                            <label class="block font-display font-bold text-sm text-rose-800 mb-1">4. How it works</label>
+                            <textarea id="adWorksInput" oninput="updateAdPreview()" rows="2" class="w-full px-4 py-2 rounded-xl border-2 border-rose-200 focus:border-rose-500 focus:outline-none text-sm">The cap glows every hour to remind you to drink. It also filters tap water automatically.</textarea>
+                        </div>
+
+                        <div>
+                            <label class="block font-display font-bold text-sm text-rose-800 mb-1">5. Why it's special (Key benefits)</label>
+                            <input type="text" id="adSpecialInput" oninput="updateAdPreview()" value="Easy to carry, saves money, and keeps plastic out of the ocean!" class="w-full px-4 py-2.5 rounded-xl border-2 border-rose-200 focus:border-rose-500 focus:outline-none text-sm">
+                        </div>
+
+                        <button onclick="copyAdText()" class="w-full bubble-btn bg-rose-500 hover:bg-rose-600 text-white font-display font-bold py-3 rounded-2xl text-sm">
+                            <i class="fa-solid fa-copy mr-2"></i> Copy Advertisement Text for Homework
+                        </button>
+                    </div>
+
+                    <!-- Live Poster Preview -->
+                    <div class="flex flex-col justify-center">
+                        <div class="text-xs font-bold uppercase text-slate-400 tracking-wider mb-2 text-center">Live Advertisement Poster Preview</div>
+                        <div id="adPosterCard" class="bg-gradient-to-br from-cyan-500 to-blue-600 text-white rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-white space-y-5 relative overflow-hidden">
+                            <div class="flex items-center justify-between">
+                                <span class="bg-yellow-400 text-slate-900 text-xs font-extrabold px-3 py-1 rounded-full uppercase">New Eco Invention!</span>
+                                <div class="w-12 h-12 bg-white/20 rounded-2xl flex items-center justify-center text-2xl">
+                                    <i id="adPreviewIcon" class="fa-solid fa-bottle-water"></i>
+                                </div>
+                            </div>
+
+                            <h3 id="adPreviewTitle" class="font-display text-2xl sm:text-3xl font-bold leading-tight drop-shadow">
+                                The Smart Eco-Bottle
+                            </h3>
+
+                            <div class="bg-white/15 backdrop-blur-sm p-4 rounded-2xl space-y-3 border border-white/25 text-sm">
+                                <div>
+                                    <h4 class="font-display font-bold text-yellow-300 uppercase text-xs tracking-wider">What it does</h4>
+                                    <p id="adPreviewDoes" class="mt-0.5 leading-relaxed">It reminds you to drink water and reduces single-use plastic waste every day.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-display font-bold text-yellow-300 uppercase text-xs tracking-wider">How it works</h4>
+                                    <p id="adPreviewWorks" class="mt-0.5 leading-relaxed">The cap glows every hour to remind you to drink. It also filters tap water automatically.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-display font-bold text-yellow-300 uppercase text-xs tracking-wider">Why it's special</h4>
+                                    <p id="adPreviewSpecial" class="mt-0.5 leading-relaxed">Easy to carry, saves money, and keeps plastic out of the ocean!</p>
+                                </div>
+                            </div>
+
+                            <div class="pt-2 flex items-center justify-between">
+                                <span class="text-xs font-semibold text-white/90">Do your part for the planet!</span>
+                                <span class="bg-white text-slate-900 font-display font-bold px-4 py-1.5 rounded-xl text-xs shadow">BUY IT TODAY!</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Credit -->
+    <footer class="max-w-5xl mx-auto px-4 mt-10 text-center">
+        <div class="inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm px-5 py-2.5 rounded-full shadow-sm border border-cyan-200 text-slate-700 text-xs sm:text-sm font-medium">
+            <i class="fa-solid fa-graduation-cap text-cyan-600 text-base"></i>
+            <span>Presented by <strong class="font-display text-cyan-700">Miss Sasirus Rukchart (T. Nana)</strong> &bull; Grade 9 (M.3) English</span>
+        </div>
+    </footer>
+
+    <script>
+        // ==========================================
+        // DATA STORE: VOCABULARY, SEQUENCE & QUIZ
+        // ==========================================
+        const vocabData = [
+            {
+                word: "save water",
+                pos: "verb phrase",
+                def: "To use less water and avoid wasting it.",
+                ex: "If you take shorter showers, you will save water every day."
+            },
+            {
+                word: "controls",
+                pos: "verb",
+                def: "Manages, limits, or directs how something works.",
+                ex: "The Shower Timer controls the time that you spend in the shower."
+            },
+            {
+                word: "alarm",
+                pos: "noun",
+                def: "A sound or bell that warns or reminds you of the time.",
+                ex: "An alarm rings to tell you that it's time to end your shower."
+            },
+            {
+                word: "features",
+                pos: "noun (plural)",
+                def: "Special, useful parts or qualities of a product.",
+                ex: "This device has special features, such as a flexible timer."
+            },
+            {
+                word: "flexible",
+                pos: "adjective",
+                def: "Able to be changed or adjusted easily to fit different needs.",
+                ex: "With a flexible timer, you can choose two, three, or five minutes."
+            },
+            {
+                word: "electricity",
+                pos: "noun",
+                def: "Energy used to power lights, heaters, and machines.",
+                ex: "Shorter hot showers save water, electricity, and money."
+            },
+            {
+                word: "environment",
+                pos: "noun",
+                def: "The natural world around us, including land, water, air, plants, and animals.",
+                ex: "Using less water is good for the environment."
+            },
+            {
+                word: "bills",
+                pos: "noun (plural)",
+                def: "Statements showing how much money you owe for water or electricity.",
+                ex: "Do your part for the environment and cut your bills."
+            }
+        ];
+
+        const sequenceStepsData = [
+            { id: 1, text: "Choose the time that you want to spend in the shower (2, 3, or 5 minutes).", icon: "fa-hand-pointer" },
+            { id: 2, text: "After your chosen time ends, the water slowly turns off.", icon: "fa-faucet-drip" },
+            { id: 3, text: "An alarm rings to tell you that it is time to end your shower.", icon: "fa-bell" },
+            { id: 4, text: "Finally, the water stops completely.", icon: "fa-circle-stop" }
+        ];
+
+        const quizQuestionsData = [
+            {
+                q: "1. What is the main purpose of the Shower Timer?",
+                options: [
+                    "To make the water hotter",
+                    "To help people take shorter showers",
+                    "To wash clothes more quickly",
+                    "To clean the bathroom automatically"
+                ],
+                answer: 1,
+                explanation: "Correct! The text states: 'The Shower Timer controls the time that you spend in the shower. It makes it easy for you to take a shorter shower, and so to save water.'"
+            },
+            {
+                q: "2. How can you set the shower time?",
+                options: [
+                    "By asking someone else to set it",
+                    "By pressing the alarm button",
+                    "By waiting for the water to stop",
+                    "By choosing from options like two, three, or five minutes"
+                ],
+                answer: 3,
+                explanation: "Spot on! You choose the time that you want to spend in the shower, for example two, three or five minutes."
+            },
+            {
+                q: "3. What happens when the time you choose is finished?",
+                options: [
+                    "The water becomes hotter",
+                    "The alarm gets louder and louder",
+                    "The alarm rings and the water slowly turns off",
+                    "Nothing happens"
+                ],
+                answer: 2,
+                explanation: "Great job! After your chosen time ends, the water slowly turns off and an alarm rings."
+            },
+            {
+                q: "4. What will the alarm tell you?",
+                options: [
+                    "That the water is too cold",
+                    "That it’s time to start showering",
+                    "That it’s time to end your shower",
+                    "That you should use more water"
+                ],
+                answer: 2,
+                explanation: "Correct! 'An alarm rings to tell you that it's time to end your shower.'"
+            },
+            {
+                q: "5. Which is NOT a reason for using the Shower Timer?",
+                options: [
+                    "It saves water",
+                    "It saves electricity",
+                    "It is difficult to use",
+                    "It is good for the environment"
+                ],
+                answer: 2,
+                explanation: "Well done! The advertisement says it is 'easy to use', NOT difficult to use."
+            },
+            {
+                q: "6. Complete the M.3 First Conditional sentence: 'If you _____ the Shower Timer, you'll save water every day!'",
+                options: [
+                    "used",
+                    "will use",
+                    "use",
+                    "using"
+                ],
+                answer: 2,
+                explanation: "Grammar Master! In a First Conditional sentence, we use Present Simple ('use') after 'If'."
+            },
+            {
+                q: "7. What does the phrase 'cut your bills' mean in the slogan?",
+                options: [
+                    "Use scissors on paper",
+                    "Reduce the amount of money you pay for water and electricity",
+                    "Stop taking showers forever",
+                    "Buy more timers for your friends"
+                ],
+                answer: 1,
+                explanation: "Exactly! 'Cut your bills' means to lower your monthly utility costs."
+            }
+        ];
+
+        // ==========================================
+        // GLOBAL STATE & SOUND EFFECTS (Tone.js)
+        // ==========================================
+        let totalScore = 0;
+        let soundEnabled = true;
+        let simInterval = null;
+
+        // Vocab Game State
+        let selectedVocabWord = null;
+        let matchedPairsCount = 0;
+        const gameVocabSubset = vocabData.slice(0, 6);
+
+        // Sequence Game State
+        let currentSequenceOrder = [];
+
+        // Quiz State
+        let currentQuizIdx = 0;
+        let waterLitresSaved = 0;
+        let quizAnswered = false;
+
+        // Ad Theme State
+        let currentAdGradient = "from-cyan-500 to-blue-600";
+
+        function playTone(type) {
+            if (!soundEnabled || typeof Tone === "undefined") return;
+            try {
+                if (Tone.context.state !== "running") {
+                    Tone.start();
+                }
+                const synth = new Tone.Synth().toDestination();
+                if (type === "click") {
+                    synth.triggerAttackRelease("C5", "32n");
+                } else if (type === "success") {
+                    synth.triggerAttackRelease("E5", "16n");
+                    setTimeout(() => synth.triggerAttackRelease("G5", "16n"), 90);
+                    setTimeout(() => synth.triggerAttackRelease("C6", "8n"), 180);
+                } else if (type === "error") {
+                    synth.triggerAttackRelease("A3", "16n");
+                    setTimeout(() => synth.triggerAttackRelease("F3", "8n"), 110);
+                } else if (type === "alarm") {
+                    synth.triggerAttackRelease("A5", "16n");
+                    setTimeout(() => synth.triggerAttackRelease("A5", "16n"), 150);
+                    setTimeout(() => synth.triggerAttackRelease("A5", "8n"), 300);
+                }
+            } catch (e) {
+                console.warn("Audio playback skipped:", e);
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById("soundIcon");
+            if (icon) {
+                icon.className = soundEnabled ? "fa-solid fa-volume-high" : "fa-solid fa-volume-xmark text-rose-200";
+            }
+            showToast(soundEnabled ? "Sound On" : "Sound Muted", soundEnabled ? "Interactive audio effects enabled." : "Audio effects muted.", soundEnabled ? "🔊" : "🔇");
+        }
+
+        function addScore(points) {
+            totalScore += points;
+            const scoreEl = document.getElementById("totalScoreDisplay");
+            if (scoreEl) scoreEl.textContent = totalScore;
+        }
+
+        function showToast(title, msg, icon = "🎉") {
+            const box = document.getElementById("toastBox");
+            if (!box) return;
+            document.getElementById("toastTitle").textContent = title;
+            document.getElementById("toastMsg").textContent = msg;
+            document.getElementById("toastIcon").textContent = icon;
+
+            box.classList.remove("translate-y-24", "opacity-0");
+            box.classList.add("translate-y-0", "opacity-100");
+
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                box.classList.add("translate-y-24", "opacity-0");
+                box.classList.remove("translate-y-0", "opacity-100");
+            }, 2800);
+        }
+
+        // ==========================================
+        // NAVIGATION TABS
+        // ==========================================
+        function switchTab(tabId) {
+            playTone("click");
+            document.querySelectorAll(".tab-section").forEach(sec => sec.classList.add("hidden"));
+            const targetSection = document.getElementById("section-" + tabId);
+            if (targetSection) targetSection.classList.remove("hidden");
+
+            document.querySelectorAll(".nav-tab").forEach(btn => {
+                btn.classList.remove("bg-cyan-500", "text-white", "shadow-sm");
+                btn.classList.add("hover:bg-cyan-50", "text-slate-600");
+            });
+
+            const activeBtn = document.getElementById("tab-" + tabId);
+            if (activeBtn) {
+                activeBtn.classList.add("bg-cyan-500", "text-white", "shadow-sm");
+                activeBtn.classList.remove("hover:bg-cyan-50", "text-slate-600");
+            }
+        }
+
+        // ==========================================
+        // SECTION 1: VOCABULARY INSPECTOR & SIMULATOR
+        // ==========================================
+        function initLessonVocab() {
+            const listContainer = document.getElementById("vocabButtonList");
+            if (!listContainer) return;
+            listContainer.innerHTML = "";
+
+            vocabData.forEach(item => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-300 text-amber-900 font-semibold text-xs transition cursor-pointer border border-amber-300";
+                btn.textContent = item.word;
+                btn.addEventListener("click", () => showVocabModal(item.word));
+                listContainer.appendChild(btn);
+            });
+        }
+
+        function showVocabModal(wordText) {
+            playTone("click");
+            const found = vocabData.find(v => v.word.toLowerCase() === wordText.toLowerCase());
+            if (!found) return;
+
+            document.getElementById("vWord").textContent = found.word;
+            document.getElementById("vPos").textContent = found.pos;
+            document.getElementById("vDef").textContent = found.def;
+            document.getElementById("vEx").textContent = `"${found.ex}"`;
+
+            const detailCard = document.getElementById("vocabDetailCard");
+            if (detailCard) {
+                detailCard.classList.add("ring-4", "ring-amber-400");
+                setTimeout(() => detailCard.classList.remove("ring-4", "ring-amber-400"), 450);
+            }
+        }
+
+        function startShowerSim(minutes) {
+            playTone("click");
+            clearInterval(simInterval);
+            // Fast-forward simulation (1 real second = 15 simulated seconds) so students see it finish quickly
+            let remainingSeconds = minutes * 60;
+            const display = document.getElementById("simDisplay");
+            const status = document.getElementById("simStatus");
+
+            status.textContent = `🚿 Shower running (${minutes} min timer)...`;
+            status.className = "text-xs font-bold text-emerald-200 mb-3 h-4";
+
+            const updateClock = () => {
+                const mins = Math.floor(remainingSeconds / 60);
+                const secs = remainingSeconds % 60;
+                display.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+            };
+            updateClock();
+
+            simInterval = setInterval(() => {
+                remainingSeconds -= 15;
+                if (remainingSeconds <= 30 && remainingSeconds > 0) {
+                    status.textContent = "💧 Water slowly turning off...";
+                    status.className = "text-xs font-bold text-yellow-300 mb-3 h-4";
+                }
+                if (remainingSeconds <= 0) {
+                    remainingSeconds = 0;
+                    updateClock();
+                    clearInterval(simInterval);
+                    playTone("alarm");
+                    status.textContent = "🔔 BEEP! Water stopped. Water saved!";
+                    status.className = "text-xs font-bold text-rose-200 mb-3 h-4";
+                    showToast("Shower Timer Complete!", "Alarm rang & water stopped automatically!", "🚿");
+                } else {
+                    updateClock();
+                }
+            }, 350);
+        }
+
+        function stopShowerSim() {
+            playTone("click");
+            clearInterval(simInterval);
+            document.getElementById("simDisplay").textContent = "03:00";
+            document.getElementById("simStatus").textContent = "Choose shower time below:";
+            document.getElementById("simStatus").className = "text-xs font-medium text-yellow-200 mb-3 h-4";
+        }
+
+        // ==========================================
+        // SECTION 2: VOCABULARY MATCHING GAME
+        // ==========================================
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function initVocabGame() {
+            selectedVocabWord = null;
+            matchedPairsCount = 0;
+            updateVocabProgress();
+
+            const wordsCol = document.getElementById("vocabWordsCol");
+            const defsCol = document.getElementById("vocabDefsCol");
+            if (!wordsCol || !defsCol) return;
+
+            wordsCol.innerHTML = "";
+            defsCol.innerHTML = "";
+
+            const shuffledWords = shuffleArray(gameVocabSubset);
+            const shuffledDefs = shuffleArray(gameVocabSubset);
+
+            shuffledWords.forEach(item => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.dataset.word = item.word;
+                btn.className = "vocab-word-btn w-full text-left p-4 rounded-2xl border-2 border-purple-200 bg-purple-50 hover:bg-purple-100 font-display font-bold text-purple-900 transition flex items-center justify-between cursor-pointer";
+                btn.innerHTML = `<span>${item.word}</span><span class="text-xs bg-white px-2 py-0.5 rounded-lg text-purple-600 border border-purple-200">${item.pos}</span>`;
+                btn.addEventListener("click", () => handleVocabWordClick(btn, item.word));
+                wordsCol.appendChild(btn);
+            });
+
+            shuffledDefs.forEach(item => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.dataset.word = item.word;
+                btn.className = "vocab-def-btn w-full text-left p-4 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:bg-sky-50 text-slate-700 text-sm font-medium transition cursor-pointer";
+                btn.textContent = item.def;
+                btn.addEventListener("click", () => handleVocabDefClick(btn, item.word));
+                defsCol.appendChild(btn);
+            });
+        }
+
+        function handleVocabWordClick(btnElement, word) {
+            if (btnElement.disabled) return;
+            playTone("click");
+
+            document.querySelectorAll(".vocab-word-btn").forEach(b => {
+                if (!b.disabled) {
+                    b.classList.remove("ring-4", "ring-purple-400", "bg-purple-200");
+                }
+            });
+
+            selectedVocabWord = { word, element: btnElement };
+            btnElement.classList.add("ring-4", "ring-purple-400", "bg-purple-200");
+        }
+
+        function handleVocabDefClick(defBtnElement, targetWord) {
+            if (defBtnElement.disabled) return;
+
+            if (!selectedVocabWord) {
+                playTone("error");
+                showToast("Select a Word First!", "Tap a purple vocabulary word on the left first.", "👈");
+                return;
+            }
+
+            if (selectedVocabWord.word === targetWord) {
+                playTone("success");
+                // Mark both matched
+                const wordBtn = selectedVocabWord.element;
+                wordBtn.disabled = true;
+                defBtnElement.disabled = true;
+
+                wordBtn.className = "vocab-word-btn w-full text-left p-4 rounded-2xl border-2 border-emerald-400 bg-emerald-100 text-emerald-900 font-display font-bold flex items-center justify-between opacity-85";
+                wordBtn.innerHTML = `<span><i class="fa-solid fa-check-circle text-emerald-600 mr-2"></i>${targetWord}</span><span class="text-xs font-bold text-emerald-700">MATCHED</span>`;
+
+                defBtnElement.className = "vocab-def-btn w-full text-left p-4 rounded-2xl border-2 border-emerald-400 bg-emerald-100 text-emerald-900 text-sm font-medium opacity-85";
+
+                selectedVocabWord = null;
+                matchedPairsCount++;
+                addScore(10);
+                updateVocabProgress();
+
+                if (matchedPairsCount === gameVocabSubset.length) {
+                    showToast("Vocabulary Master!", "You matched all 6 words! (+60 PTS)", "🏆");
+                } else {
+                    showToast("Great Match!", "+10 Points!", "✨");
+                }
+            } else {
+                playTone("error");
+                defBtnElement.classList.add("border-rose-500", "bg-rose-100");
+                setTimeout(() => {
+                    defBtnElement.classList.remove("border-rose-500", "bg-rose-100");
+                }, 500);
+                showToast("Not Quite!", "Try another definition for '" + selectedVocabWord.word + "'.", "🤔");
+            }
+        }
+
+        function updateVocabProgress() {
+            const total = gameVocabSubset.length;
+            const pct = Math.round((matchedPairsCount / total) * 100);
+            const bar = document.getElementById("vocabProgressBar");
+            const label = document.getElementById("vocabMatchCount");
+            if (bar) bar.style.width = pct + "%";
+            if (label) label.textContent = `${matchedPairsCount} / ${total} Matched`;
+        }
+
+        // ==========================================
+        // SECTION 3: SEQUENCE ORDERING GAME
+        // ==========================================
+        function initSequenceGame() {
+            currentSequenceOrder = shuffleArray(sequenceStepsData);
+            // Guarantee it's not already solved on initial shuffle
+            if (currentSequenceOrder.every((item, idx) => item.id === idx + 1)) {
+                [currentSequenceOrder[0], currentSequenceOrder[1]] = [currentSequenceOrder[1], currentSequenceOrder[0]];
+            }
+            renderSequenceList();
+        }
+
+        function renderSequenceList() {
+            const container = document.getElementById("sequenceList");
+            if (!container) return;
+            container.innerHTML = "";
+
+            currentSequenceOrder.forEach((step, index) => {
+                const row = document.createElement("div");
+                row.className = "bg-amber-50 border-2 border-amber-200 p-4 rounded-2xl flex items-center justify-between gap-4 shadow-sm";
+                row.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-amber-500 text-white font-display font-bold flex items-center justify-center shrink-0">${index + 1}</span>
+                        <i class="fa-solid ${step.icon} text-amber-600 text-lg hidden sm:inline"></i>
+                        <p class="text-sm sm:text-base font-medium text-slate-800">${step.text}</p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-1.5 shrink-0">
+                        <button type="button" ${index === 0 ? "disabled" : ""} onclick="moveSequenceStep(${index}, -1)" class="w-9 h-9 rounded-xl bg-white border border-amber-300 hover:bg-amber-200 disabled:opacity-30 text-amber-800 flex items-center justify-center cursor-pointer" title="Move Up">
+                            <i class="fa-solid fa-arrow-up"></i>
+                        </button>
+                        <button type="button" ${index === currentSequenceOrder.length - 1 ? "disabled" : ""} onclick="moveSequenceStep(${index}, 1)" class="w-9 h-9 rounded-xl bg-white border border-amber-300 hover:bg-amber-200 disabled:opacity-30 text-amber-800 flex items-center justify-center cursor-pointer" title="Move Down">
+                            <i class="fa-solid fa-arrow-down"></i>
+                        </button>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        function moveSequenceStep(index, direction) {
+            playTone("click");
+            const newIndex = index + direction;
+            if (newIndex < 0 || newIndex >= currentSequenceOrder.length) return;
+            const temp = currentSequenceOrder[index];
+            currentSequenceOrder[index] = currentSequenceOrder[newIndex];
+            currentSequenceOrder[newIndex] = temp;
+            renderSequenceList();
+        }
+
+        function checkSequenceOrder() {
+            const isCorrect = currentSequenceOrder.every((step, idx) => step.id === idx + 1);
+            if (isCorrect) {
+                playTone("success");
+                addScore(30);
+                showToast("Perfect Order!", "You mastered how The Shower Timer works! (+30 PTS)", "🌟");
+            } else {
+                playTone("error");
+                showToast("Check Again!", "Hint: First you choose the time, and last the water stops.", "🔄");
+            }
+        }
+
+        // ==========================================
+        // SECTION 4: SAVE WATER QUIZ CHALLENGE
+        // ==========================================
+        function initQuizGame() {
+            currentQuizIdx = 0;
+            waterLitresSaved = 0;
+            quizAnswered = false;
+            updateWaterTank();
+
+            document.getElementById("quizContainer").classList.remove("hidden");
+            document.getElementById("quizResultScreen").classList.add("hidden");
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            quizAnswered = false;
+            const qObj = quizQuestionsData[currentQuizIdx];
+            document.getElementById("quizCounter").textContent = `Question ${currentQuizIdx + 1} of ${quizQuestionsData.length}`;
+            document.getElementById("quizQuestionText").textContent = qObj.q;
+
+            const feedback = document.getElementById("quizFeedback");
+            feedback.classList.add("hidden");
+            document.getElementById("nextQuizBtn").classList.add("hidden");
+
+            const optionsGrid = document.getElementById("quizOptionsGrid");
+            optionsGrid.innerHTML = "";
+
+            const letters = ["A", "B", "C", "D"];
+            qObj.options.forEach((optText, idx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "quiz-opt-btn w-full text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-emerald-400 hover:bg-emerald-50 transition flex items-center gap-3 font-medium text-slate-800 cursor-pointer";
+                btn.innerHTML = `
+                    <span class="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 font-display font-bold flex items-center justify-center shrink-0">${letters[idx]}</span>
+                    <span>${optText}</span>
+                `;
+                btn.addEventListener("click", () => handleQuizAnswer(idx, btn));
+                optionsGrid.appendChild(btn);
+            });
+        }
+
+        function handleQuizAnswer(selectedIdx, clickedBtn) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+
+            const qObj = quizQuestionsData[currentQuizIdx];
+            const allBtns = document.querySelectorAll(".quiz-opt-btn");
+            const feedback = document.getElementById("quizFeedback");
+
+            allBtns.forEach((b, idx) => {
+                b.disabled = true;
+                if (idx === qObj.answer) {
+                    b.classList.remove("border-slate-200");
+                    b.classList.add("border-emerald-500", "bg-emerald-100", "text-emerald-900", "font-bold");
+                }
+            });
+
+            if (selectedIdx === qObj.answer) {
+                playTone("success");
+                addScore(15);
+                waterLitresSaved += 10;
+                updateWaterTank();
+                feedback.className = "mt-5 p-4 rounded-2xl text-sm font-medium bg-emerald-100 text-emerald-900 border border-emerald-300";
+                feedback.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> ${qObj.explanation} <strong>(+10L Water Saved!)</strong>`;
+            } else {
+                playTone("error");
+                clickedBtn.classList.remove("border-slate-200");
+                clickedBtn.classList.add("border-rose-500", "bg-rose-100", "text-rose-900");
+                feedback.className = "mt-5 p-4 rounded-2xl text-sm font-medium bg-rose-100 text-rose-900 border border-rose-300";
+                feedback.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600 mr-1"></i> ${qObj.explanation}`;
+            }
+
+            feedback.classList.remove("hidden");
+            document.getElementById("nextQuizBtn").classList.remove("hidden");
+        }
+
+        function nextQuizQuestion() {
+            playTone("click");
+            currentQuizIdx++;
+            if (currentQuizIdx < quizQuestionsData.length) {
+                renderQuizQuestion();
+            } else {
+                document.getElementById("quizContainer").classList.add("hidden");
+                document.getElementById("quizResultScreen").classList.remove("hidden");
+                document.getElementById("quizFinalSummary").textContent = `You saved ${waterLitresSaved} out of ${quizQuestionsData.length * 10} litres of water!`;
+                playTone("success");
+            }
+        }
+
+        function updateWaterTank() {
+            const maxLitres = quizQuestionsData.length * 10;
+            const pct = Math.round((waterLitresSaved / maxLitres) * 100);
+            document.getElementById("waterTankBar").style.width = pct + "%";
+            document.getElementById("waterLitresText").textContent = `${waterLitresSaved} Litres Saved`;
+        }
+
+        // ==========================================
+        // SECTION 5: AD CREATOR STUDIO
+        // ==========================================
+        function setAdTheme(colorName, iconClass) {
+            playTone("click");
+            const gradients = {
+                cyan: "from-cyan-500 to-blue-600",
+                emerald: "from-emerald-500 to-teal-600",
+                amber: "from-amber-500 to-orange-600",
+                purple: "from-purple-500 to-indigo-600"
+            };
+            const poster = document.getElementById("adPosterCard");
+            poster.classList.remove(...Object.values(gradients).flatMap(g => g.split(" ")));
+            currentAdGradient = gradients[colorName] || gradients.cyan;
+            poster.classList.add(...currentAdGradient.split(" "));
+
+            document.getElementById("adPreviewIcon").className = `fa-solid ${iconClass}`;
+        }
+
+        function updateAdPreview() {
+            document.getElementById("adPreviewTitle").textContent = document.getElementById("adNameInput").value || "Your Eco-Product Name";
+            document.getElementById("adPreviewDoes").textContent = document.getElementById("adDoesInput").value || "Describe what your product does...";
+            document.getElementById("adPreviewWorks").textContent = document.getElementById("adWorksInput").value || "Explain how your product works...";
+            document.getElementById("adPreviewSpecial").textContent = document.getElementById("adSpecialInput").value || "List why it is special...";
+        }
+
+        function copyAdText() {
+            playTone("success");
+            const title = document.getElementById("adNameInput").value;
+            const does = document.getElementById("adDoesInput").value;
+            const works = document.getElementById("adWorksInput").value;
+            const special = document.getElementById("adSpecialInput").value;
+
+            const fullText = `${title}\n\nWhat it does:\n${does}\n\nHow it works:\n${works}\n\nWhy it's special:\n${special}\n\nDo your part for the planet! BUY IT TODAY!`;
+
+            const tempArea = document.createElement("textarea");
+            tempArea.value = fullText;
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempArea);
+
+            addScore(20);
+            showToast("Copied to Clipboard!", "Your English advertisement is ready to paste! (+20 PTS)", "📋");
+        }
+
+        // ==========================================
+        // INITIALIZATION ON LOAD
+        // ==========================================
+        window.addEventListener("DOMContentLoaded", () => {
+            initLessonVocab();
+            initVocabGame();
+            initSequenceGame();
+            initQuizGame();
+            updateAdPreview();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car-Free Days: Fact Error Detective</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 50%, #eff6ff 100%);
+        }
+        .animate-bounce-short {
+            animation: bounce 1.5s infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800 flex flex-col items-center justify-between p-4 md:p-8">
+
+    <!-- Header / Navbar -->
+    <header class="w-full max-w-4xl bg-white/80 backdrop-blur-md rounded-2xl shadow-md p-4 mb-6 flex flex-col sm:flex-row items-center justify-between border border-emerald-100">
+        <div class="flex items-center gap-3 mb-3 sm:mb-0">
+            <div class="bg-emerald-500 text-white p-2.5 rounded-xl shadow-lg shadow-emerald-200">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+            </div>
+            <div>
+                <h1 class="text-xl font-bold text-emerald-900 tracking-wide">Spot the error game</h1>
+                <p class="text-xs text-emerald-600 font-medium">Car-Free Days Reading Challenge</p>
+            </div>
+        </div>
+        
+        <div class="flex items-center gap-4">
+            <button onclick="openReadingModal()" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-xs font-bold px-4 py-2.5 rounded-xl transition-all flex items-center gap-2 border border-emerald-300 shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+                View Original Text
+            </button>
+            <div class="flex items-center gap-3 bg-emerald-50 px-3 py-2 rounded-xl border border-emerald-200">
+                <div class="text-center">
+                    <span class="block text-[9px] uppercase tracking-wider text-emerald-600 font-bold">Score</span>
+                    <span id="score-display" class="text-base font-extrabold text-emerald-700">0</span>
+                </div>
+                <div class="h-6 w-px bg-emerald-200"></div>
+                <div class="text-center">
+                    <span class="block text-[9px] uppercase tracking-wider text-emerald-600 font-bold">Question</span>
+                    <span id="progress-display" class="text-base font-extrabold text-emerald-700">1 / 20</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="w-full max-w-4xl flex-1 flex flex-col justify-center items-center">
+
+        <!-- Welcome Screen -->
+        <div id="welcome-screen" class="w-full bg-white rounded-3xl shadow-xl p-8 md:p-12 text-center border border-emerald-100 transition-all duration-300">
+            <div class="inline-block bg-emerald-100 p-4 rounded-full text-emerald-600 mb-6 shadow-inner">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-4">Can You Spot the Content Errors?</h2>
+            <p class="text-slate-600 max-w-xl mx-auto mb-8 text-base leading-relaxed">
+                You will be presented with 20 sentences inspired by the "Car-Free Days" article. Each sentence contains 1 factual error that does not match the original text. Click on the incorrect part or word to pass the test!
+            </p>
+            <button onclick="startGame()" class="bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold px-8 py-4 rounded-2xl shadow-lg shadow-emerald-200 transition-all transform hover:-translate-y-0.5 active:translate-y-0 text-lg">
+                Start Detective Mission 🚀
+            </button>
+        </div>
+
+        <!-- Quiz Screen (Hidden initially) -->
+        <div id="quiz-screen" class="w-full bg-white rounded-3xl shadow-xl p-6 md:p-10 border border-emerald-100 hidden flex-col">
+            <!-- Progress Bar -->
+            <div class="w-full bg-slate-100 rounded-full h-2.5 mb-4 overflow-hidden">
+                <div id="progress-bar" class="bg-emerald-500 h-2.5 rounded-full transition-all duration-300" style="width: 5%"></div>
+            </div>
+
+            <!-- Quick Read Helper Bar -->
+            <div class="flex items-center justify-between mb-4 bg-emerald-50/70 px-4 py-2 rounded-xl border border-emerald-100">
+                <span id="badge-paragraph" class="bg-emerald-200 text-emerald-900 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Paragraph 1</span>
+                <button onclick="openReadingModal()" class="text-xs text-emerald-700 hover:text-emerald-900 font-bold underline flex items-center gap-1">
+                    📖 Need help? Read original text
+                </button>
+            </div>
+
+            <!-- Question Box -->
+            <div class="mb-8">
+                <div class="flex items-center justify-between mb-2">
+                    <h3 class="text-xl md:text-2xl font-bold text-slate-900">Find the error in this statement:</h3>
+                    <span class="text-xs text-slate-400 font-medium">Click the incorrect word/phrase</span>
+                </div>
+                <div id="sentence-container" class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-6 md:p-8 flex flex-wrap gap-2.5 items-center justify-center text-lg md:text-xl font-medium shadow-sm">
+                    <!-- Word tokens will be injected here -->
+                </div>
+            </div>
+
+            <!-- Feedback Area -->
+            <div id="feedback-box" class="hidden p-4 rounded-2xl mb-6 flex items-start gap-3 transition-all">
+                <div id="feedback-icon" class="flex-shrink-0 mt-0.5"></div>
+                <div>
+                    <h4 id="feedback-title" class="font-bold text-base"></h4>
+                    <p id="feedback-desc" class="text-sm mt-1"></p>
+                </div>
+            </div>
+
+            <!-- Next Button -->
+            <div class="flex justify-end">
+                <button id="next-btn" onclick="nextQuestion()" class="hidden bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3 rounded-xl shadow-md transition-all">
+                    Next Challenge →
+                </button>
+            </div>
+        </div>
+
+        <!-- Completion Screen (Hidden initially) -->
+        <div id="completion-screen" class="w-full bg-white rounded-3xl shadow-xl p-8 md:p-12 text-center border border-emerald-100 hidden flex-col items-center">
+            <div class="bg-emerald-100 text-emerald-600 p-5 rounded-full mb-6 shadow-inner animate-bounce-short">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                </svg>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-2">Mission Completed! 🎉</h2>
+            <p class="text-slate-600 mb-6 text-base">You have successfully examined all 20 statements from the Car-Free Days article.</p>
+            
+            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-6 mb-8 w-full max-w-sm">
+                <span class="block text-sm uppercase tracking-wider text-emerald-700 font-bold mb-1">Final Score</span>
+                <span id="final-score" class="text-4xl font-extrabold text-emerald-800">0 / 20</span>
+                <p id="final-remark" class="text-sm text-emerald-600 font-medium mt-2">Outstanding detective work!</p>
+            </div>
+
+            <button onclick="restartGame()" class="bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold px-8 py-4 rounded-2xl shadow-lg shadow-emerald-200 transition-all text-lg">
+                Play Again 🔄
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-8 text-center text-xs text-slate-400 font-medium">
+        English Reading & Writing Grade 10 • Designed by T. Nana
+    </footer>
+
+    <!-- Original Text Reading Modal -->
+    <div id="reading-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-3xl p-6 md:p-8 max-w-2xl w-full shadow-2xl flex flex-col max-h-[85vh] border border-emerald-100">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-100 mb-4">
+                <div class="flex items-center gap-2">
+                    <div class="bg-emerald-500 text-white p-2 rounded-xl">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900">Original Reading: Car-Free Days</h3>
+                </div>
+                <button onclick="closeReadingModal()" class="text-slate-400 hover:text-slate-600 bg-slate-100 hover:bg-slate-200 p-2 rounded-full transition-all">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="overflow-y-auto space-y-4 pr-2 text-slate-700 text-sm md:text-base leading-relaxed">
+                <div class="p-4 bg-emerald-50/50 rounded-2xl border border-emerald-100">
+                    <span class="inline-block bg-emerald-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-full mb-2">Paragraph 1</span>
+                    <p>Brussels in Belgium is a city of around 1.5 million people. Like all cities, it is usually full of cars. But for one day in September each year, Brussels is quiet. There are no cars on the roads. This is Car-Free Day. Nobody is allowed to drive into the city centre. People have to walk or ride bicycles, or catch a bus or train.</p>
+                </div>
+                
+                <div class="p-4 bg-emerald-50/50 rounded-2xl border border-emerald-100">
+                    <span class="inline-block bg-emerald-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-full mb-2">Paragraph 2</span>
+                    <p>On Car-Free Day in 2010 a big crowd of people walked through the streets of Brussels. 'I think it's a great idea,' said one man. 'Usually I drive everywhere. But today I have time to look around at my beautiful city.'</p>
+                </div>
+
+                <div class="p-4 bg-emerald-50/50 rounded-2xl border border-emerald-100">
+                    <span class="inline-block bg-emerald-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-full mb-2">Paragraph 3</span>
+                    <p>The first car-free day was in France in 1998. The French government wanted to show people what it would be like without so many cars. It was a very popular idea, and the next year other countries had car-free days too. In 2010, cities in thirty-nine European countries had car-free days. Cars were not allowed in Rome, Athens, Paris and many other cities.</p>
+                </div>
+
+                <div class="p-4 bg-emerald-50/50 rounded-2xl border border-emerald-100">
+                    <span class="inline-block bg-emerald-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-full mb-2">Paragraph 4</span>
+                    <p>'Cars cause serious problems,' says Margot Lerner, who works for the Belgian government. 'They cause a lot of unhealthy air pollution. And they are dangerous. Each year many people are killed by cars. So we need to use them less. And we need people to use trains and buses more. Car-free days make people think about these things.'</p>
+                </div>
+
+                <div class="p-4 bg-emerald-50/50 rounded-2xl border border-emerald-100">
+                    <span class="inline-block bg-emerald-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-full mb-2">Paragraph 5</span>
+                    <p>But some people aren't so happy. 'One day without cars is not enough,' says Sophie Doyen, a student. 'I'd like to see a car-free year!'</p>
+                </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100 mt-4 flex justify-end">
+                <button onclick="closeReadingModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-6 py-2.5 rounded-xl transition-all shadow-md">
+                    Back to Game
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Modal for Alerts (No alert() used) -->
+    <div id="custom-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-2xl p-6 max-w-sm w-full shadow-2xl text-center">
+            <h3 id="modal-title" class="text-lg font-bold text-slate-900 mb-2">Notice</h3>
+            <p id="modal-message" class="text-sm text-slate-600 mb-4"></p>
+            <button onclick="closeModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-5 py-2 rounded-xl w-full">Got it</button>
+        </div>
+    </div>
+
+    <script>
+        // 20 Questions dataset covering original text details with factual errors embedded in specific token ranges
+        const questions = [
+            {
+                id: 1,
+                paragraph: "Paragraph 1",
+                textTokens: ["Brussels", "in", "France", "is", "a", "city", "of", "around", "1.5", "million", "people."],
+                errorIndices: [2], // "France" should be "Belgium"
+                explanation: "Brussels is in Belgium, not France."
+            },
+            {
+                id: 2,
+                paragraph: "Paragraph 1",
+                textTokens: ["Brussels", "in", "Belgium", "is", "a", "town", "of", "around", "1.5", "million", "people."],
+                errorIndices: [5], // "town" should be "city"
+                explanation: "The text states Brussels is a 'city', not a town."
+            },
+            {
+                id: 3,
+                paragraph: "Paragraph 1",
+                textTokens: ["Brussels", "in", "Belgium", "is", "a", "city", "of", "around", "3.5", "million", "people."],
+                errorIndices: [8], // "3.5" should be "1.5"
+                explanation: "Brussels has around 1.5 million people, not 3.5 million."
+            },
+            {
+                id: 4,
+                paragraph: "Paragraph 1",
+                textTokens: ["For", "one", "day", "in", "August", "each", "year,", "Brussels", "is", "quiet."],
+                errorIndices: [4], // "August" should be "September"
+                explanation: "The car-free day takes place in September, not August."
+            },
+            {
+                id: 5,
+                paragraph: "Paragraph 1",
+                textTokens: ["Nobody", "is", "allowed", "to", "drive", "into", "the", "city", "centre.", "People", "have", "to", "walk", "or", "ride", "horses,"],
+                errorIndices: [15], // "horses," should be "bicycles,"
+                explanation: "People have to walk or ride bicycles, catch a bus or train—not horses."
+            },
+            {
+                id: 6,
+                paragraph: "Paragraph 2",
+                textTokens: ["On", "Car-Free", "Day", "in", "2012", "a", "big", "crowd", "of", "people", "walked", "through", "the", "streets."],
+                errorIndices: [4], // "2012" should be "2010"
+                explanation: "Car-Free Day happened in 2010 according to Paragraph 2."
+            },
+            {
+                id: 7,
+                paragraph: "Paragraph 2",
+                textTokens: ["'Usually", "I", "drive", "everywhere.',", "said", "one", "woman", "looking", "around."],
+                errorIndices: [6], // "woman" should be "man"
+                explanation: "The quote ''I think it's a great idea,' said one man."
+            },
+            {
+                id: 8,
+                paragraph: "Paragraph 2",
+                textTokens: ["'Today", "I", "have", "time", "to", "look", "around", "at", "my", "ugly", "city.'"],
+                errorIndices: [9], // "ugly" should be "beautiful"
+                explanation: "The man said 'my beautiful city', not ugly."
+            },
+            {
+                id: 9,
+                paragraph: "Paragraph 3",
+                textTokens: ["The", "first", "car-free", "day", "was", "in", "France", "in", "1998."],
+                errorIndices: [6], // Wait, France is correct in text, let's check text: "The first car-free day was in France in 1998." -> Let's make error "Germany" or year "2008"
+                textTokens: ["The", "first", "car-free", "day", "was", "in", "France", "in", "2008."],
+                errorIndices: [8], // "2008" should be "1998"
+                explanation: "The first car-free day was in 1998, not 2008."
+            },
+            {
+                id: 10,
+                paragraph: "Paragraph 3",
+                textTokens: ["The", "Spanish", "government", "wanted", "to", "show", "people", "what", "it", "would", "be", "like."],
+                errorIndices: [1], // "Spanish" should be "French"
+                explanation: "It was the French government, not the Spanish government."
+            },
+            {
+                id: 11,
+                paragraph: "Paragraph 3",
+                textTokens: ["In", "2010,", "cities", "in", "twenty-nine", "European", "countries", "had", "car-free", "days."],
+                errorIndices: [4], // "twenty-nine" should be "thirty-nine"
+                explanation: "Cities in thirty-nine European countries had car-free days, not twenty-nine."
+            },
+            {
+                id: 12,
+                paragraph: "Paragraph 3",
+                textTokens: ["Cars", "were", "not", "allowed", "in", "Rome,", "Berlin,", "Paris", "and", "many", "other", "cities."],
+                errorIndices: [5], // "Berlin," should be "Athens,"
+                explanation: "The text lists Rome, Athens, Paris, and many other cities."
+            },
+            {
+                id: 13,
+                paragraph: "Paragraph 4",
+                textTokens: ["'Cars", "cause", "serious", "problems,'", "says", "Margot", "Lerner,", "who", "works", "for", "the", "British", "government."],
+                errorIndices: [11], // "British" should be "Belgian"
+                explanation: "Margot Lerner works for the Belgian government, not the British."
+            },
+            {
+                id: 14,
+                paragraph: "Paragraph 4",
+                textTokens: ["'They", "cause", "a", "lot", "of", "healthy", "air", "pollution.'"],
+                errorIndices: [5], // "healthy" should be "unhealthy"
+                explanation: "Cars cause unhealthy air pollution."
+            },
+            {
+                id: 15,
+                paragraph: "Paragraph 4",
+                textTokens: ["'And", "they", "are", "safe.", "Each", "year", "many", "people", "are", "killed", "by", "cars.'"],
+                errorIndices: [3], // "safe." should be "dangerous."
+                explanation: "Cars are dangerous, and many people are killed by cars each year."
+            },
+            {
+                id: 16,
+                paragraph: "Paragraph 4",
+                textTokens: ["'So", "we", "need", "to", "use", "them", "more.", "And", "we", "need", "people", "to", "use", "trains", "and", "buses", "more.'"],
+                errorIndices: [5, 6], // "them more." should be "them less."
+                errorIndices: [6], // "more." should be "less."
+                explanation: "Margot Lerner says 'we need to use them less', not more."
+            },
+            {
+                id: 17,
+                paragraph: "Paragraph 4",
+                textTokens: ["'Car-free", "days", "make", "people", "forget", "about", "these", "things.'"],
+                errorIndices: [4], // "forget" should be "think"
+                explanation: "Car-free days make people think about these things, not forget them."
+            },
+            {
+                id: 18,
+                paragraph: "Paragraph 5",
+                textTokens: ["'One", "day", "without", "cars", "is", "plenty,'", "says", "Sophie", "Doyen,"],
+                errorIndices: [5], // "plenty,'" should be "not enough,'"
+                explanation: "Sophie Doyen says 'One day without cars is not enough'."
+            },
+            {
+                id: 19,
+                paragraph: "Paragraph 5",
+                textTokens: ["'One", "day", "without", "cars", "is", "not", "enough,'", "says", "Sophie", "Doyen,", "a", "teacher."],
+                errorIndices: [11], // "teacher." should be "student."
+                explanation: "Sophie Doyen is a student, not a teacher."
+            },
+            {
+                id: 20,
+                paragraph: "Paragraph 5",
+                textTokens: ["'I'd", "like", "to", "see", "a", "car-free", "month!'"],
+                errorIndices: [6], // "month!'" should be "year!'"
+                explanation: "Sophie Doyen says 'I'd like to see a car-free year!'"
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let answeredCurrent = false;
+
+        function openReadingModal() {
+            document.getElementById('reading-modal').classList.remove('hidden');
+            document.getElementById('reading-modal').classList.add('flex');
+        }
+
+        function closeReadingModal() {
+            document.getElementById('reading-modal').classList.remove('flex');
+            document.getElementById('reading-modal').classList.add('hidden');
+        }
+
+        function showModal(title, message) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-message').innerText = message;
+            document.getElementById('custom-modal').classList.remove('hidden');
+            document.getElementById('custom-modal').classList.add('flex');
+        }
+
+        function closeModal() {
+            document.getElementById('custom-modal').classList.remove('flex');
+            document.getElementById('custom-modal').classList.add('hidden');
+        }
+
+        function startGame() {
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            document.getElementById('quiz-screen').classList.add('flex');
+            currentQuestionIndex = 0;
+            score = 0;
+            updateScoreDisplay();
+            loadQuestion();
+        }
+
+        function updateScoreDisplay() {
+            document.getElementById('score-display').innerText = score;
+            document.getElementById('progress-display').innerText = `${currentQuestionIndex + 1} / ${questions.length}`;
+            const progressPercent = ((currentQuestionIndex + 1) / questions.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+        }
+
+        function loadQuestion() {
+            answeredCurrent = false;
+            const q = questions[currentQuestionIndex];
+            document.getElementById('badge-paragraph').innerText = q.paragraph;
+            document.getElementById('feedback-box').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+            updateScoreDisplay();
+
+            const container = document.getElementById('sentence-container');
+            container.innerHTML = '';
+
+            q.textTokens.forEach((token, index) => {
+                const span = document.createElement('span');
+                span.innerText = token;
+                span.className = "px-3 py-1.5 bg-white border border-slate-300 rounded-xl cursor-pointer hover:bg-emerald-50 hover:border-emerald-400 hover:text-emerald-800 transition-all shadow-sm select-none";
+                span.onclick = () => handleTokenClick(index, span);
+                container.appendChild(span);
+            });
+        }
+
+        function handleTokenClick(tokenIndex, element) {
+            if (answeredCurrent) return;
+            
+            const q = questions[currentQuestionIndex];
+            const isError = q.errorIndices.includes(tokenIndex);
+            const feedbackBox = document.getElementById('feedback-box');
+            const feedbackIcon = document.getElementById('feedback-icon');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackDesc = document.getElementById('feedback-desc');
+
+            answeredCurrent = true;
+
+            if (isError) {
+                // Correctly identified error
+                score += 1;
+                updateScoreDisplay();
+                element.className = "px-3 py-1.5 bg-emerald-500 text-white border border-emerald-600 rounded-xl font-bold shadow-md scale-105 transition-all";
+                
+                feedbackBox.className = "p-4 rounded-2xl mb-6 flex items-start gap-3 bg-emerald-50 border border-emerald-200 text-emerald-900 transition-all";
+                feedbackIcon.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`;
+                feedbackTitle.innerText = "Correct! You spotted the error!";
+                feedbackDesc.innerText = q.explanation;
+            } else {
+                // Wrong guess
+                element.className = "px-3 py-1.5 bg-rose-500 text-white border border-rose-600 rounded-xl font-bold shadow-md transition-all";
+                
+                // Highlight the actual error(s)
+                const containerTokens = document.getElementById('sentence-container').children;
+                q.errorIndices.forEach(errIdx => {
+                    containerTokens[errIdx].className = "px-3 py-1.5 bg-emerald-500 text-white border border-emerald-600 rounded-xl font-bold shadow-md transition-all ring-4 ring-emerald-200";
+                });
+
+                feedbackBox.className = "p-4 rounded-2xl mb-6 flex items-start gap-3 bg-rose-50 border border-rose-200 text-rose-900 transition-all";
+                feedbackIcon.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-rose-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`;
+                feedbackTitle.innerText = "Incorrect! That word is correct according to the text.";
+                feedbackDesc.innerText = `The actual error is highlighted in green. Reason: ${q.explanation}`;
+            }
+
+            feedbackBox.classList.remove('hidden');
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < questions.length) {
+                loadQuestion();
+            } else {
+                showCompletionScreen();
+            }
+        }
+
+        function showCompletionScreen() {
+            document.getElementById('quiz-screen').classList.remove('flex');
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('completion-screen').classList.remove('hidden');
+            document.getElementById('completion-screen').classList.add('flex');
+            document.getElementById('final-score').innerText = `${score} / ${questions.length}`;
+
+            const remark = document.getElementById('final-remark');
+            if (score === 20) {
+                remark.innerText = "Legendary Detective! Perfect score! 🌟";
+            } else if (score >= 15) {
+                remark.innerText = "Great job! Excellent reading comprehension! 👏";
+            } else if (score >= 10) {
+                remark.innerText = "Good effort! Review the reading passage to sharpen your skills. 👍";
+            } else {
+                remark.innerText = "Keep practicing! Read the original text closely and try again! 💪";
+            }
+        }
+
+        function restartGame() {
+            document.getElementById('completion-screen').classList.remove('flex');
+            document.getElementById('completion-screen').classList.add('hidden');
+            document.getElementById('welcome-screen').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roof Gardens - Grade 10 English Reading & Writing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #dcfce7 50%, #fef9c3 100%);
+            min-height: 100vh;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+        .tab-active {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.3);
+        }
+        .card-bounce {
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .card-bounce:hover {
+            transform: translateY(-4px);
+        }
+        .word-chip {
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .word-chip:active {
+            transform: scale(0.95);
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #34d399;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-emerald-300 selection:text-emerald-950 pb-12">
+
+    <!-- Compact Top Header Banner -->
+    <header class="bg-white/90 backdrop-blur-md sticky top-0 z-40 border-b border-emerald-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-3 sm:px-4 pt-2 pb-1.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center text-white text-lg sm:text-xl shadow-sm">
+                    🌿
+                </div>
+                <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-1 mb-0.5">
+                        <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-amber-300 text-amber-950 rounded-full">G.10 • Unit 10</span>
+                        <span class="px-2 py-0.5 text-[10px] font-bold tracking-wide bg-gradient-to-r from-emerald-500 to-teal-500 text-white rounded-full truncate">👩‍🏫 Designed by Miss Sasirus Rukchart (T. Nana)</span>
+                    </div>
+                    <h1 class="text-base sm:text-xl font-bold bg-gradient-to-r from-emerald-600 via-teal-600 to-sky-600 bg-clip-text text-transparent truncate">
+                        Roof Gardens: Greening the Concrete Jungle
+                    </h1>
+                </div>
+            </div>
+
+            <!-- Live Score & Sound Toggle (Compact) -->
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button id="soundToggle" onclick="toggleSound()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition font-semibold text-xs flex items-center gap-1" title="Toggle Sound Effects">
+                    <span id="soundIcon">🔊</span>
+                    <span class="hidden md:inline">Sound ON</span>
+                </button>
+                <div class="bg-gradient-to-r from-amber-400 to-orange-400 text-white px-2.5 py-1.5 rounded-xl shadow-sm flex items-center gap-1.5 font-display font-bold">
+                    <span class="text-sm">⭐</span>
+                    <div class="leading-none">
+                        <div class="text-[9px] uppercase opacity-90">XP</div>
+                        <div id="totalScoreDisplay" class="text-xs sm:text-sm">0/220</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs (Compact) -->
+        <nav class="max-w-6xl mx-auto px-3 sm:px-4 pb-2 pt-0.5 overflow-x-auto">
+            <div class="flex gap-1.5 min-w-max">
+                <button onclick="switchTab('reading')" id="tab-reading" class="tab-btn tab-active px-3 py-1.5 rounded-lg font-display font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition">
+                    <span>📖</span> 1. Interactive Reading
+                </button>
+                <button onclick="switchTab('vocab')" id="tab-vocab" class="tab-btn bg-white/80 hover:bg-white text-slate-700 px-3 py-1.5 rounded-lg font-display font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition shadow-sm">
+                    <span>🧩</span> 2. Vocab Builder
+                </button>
+                <button onclick="switchTab('comprehension')" id="tab-comprehension" class="tab-btn bg-white/80 hover:bg-white text-slate-700 px-3 py-1.5 rounded-lg font-display font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition shadow-sm">
+                    <span>🎯</span> 3. Reading Quest
+                </button>
+                <button onclick="switchTab('writing')" id="tab-writing" class="tab-btn bg-white/80 hover:bg-white text-slate-700 px-3 py-1.5 rounded-lg font-display font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition shadow-sm">
+                    <span>✍️</span> 4. Writing Studio
+                </button>
+                <button onclick="switchTab('game')" id="tab-game" class="tab-btn bg-gradient-to-r from-purple-500 to-pink-500 text-white px-3 py-1.5 rounded-lg font-display font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition shadow-sm hover:opacity-95">
+                    <span>🎮</span> 5. Eco-Rooftop Game
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-6xl mx-auto px-4 pt-6">
+
+        <!-- ==================== SECTION 1: INTERACTIVE READING ==================== -->
+        <section id="section-reading" class="tab-section space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border-2 border-emerald-100">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b-2 border-slate-100">
+                    <div>
+                        <span class="inline-block px-3 py-1 bg-rose-500 text-white font-bold text-xs rounded-lg tracking-widest uppercase mb-1">EN NEWS • TOKYO, JAPAN</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-800">10 Roof Gardens</h2>
+                        <p class="text-slate-500 text-sm mt-1">💡 Tip: Click on any <span class="bg-amber-200 text-amber-900 px-1.5 py-0.5 rounded font-semibold">highlighted vocabulary word</span> to inspect its definition and example!</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="toggleParagraphNumbers()" class="px-3.5 py-2 bg-sky-100 hover:bg-sky-200 text-sky-800 rounded-xl font-semibold text-sm transition">
+                            🔢 Toggle Paragraph Hints
+                        </button>
+                        <button onclick="readAloudText()" id="ttsBtn" class="px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl font-semibold text-sm shadow transition flex items-center gap-1.5">
+                            <span>🗣️</span> Listen to Article
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Grid: Article on Left, Key Word Inspector & Visual Summary on Right -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Reading Passage -->
+                    <div class="lg:col-span-2 space-y-4 text-base sm:text-lg leading-relaxed text-slate-700 bg-slate-50/70 p-5 sm:p-6 rounded-2xl border border-slate-200/80">
+                        <div class="paragraph-block p-3 rounded-xl transition hover:bg-white" data-p="1">
+                            <span class="p-badge inline-flex items-center justify-center w-7 h-7 rounded-full bg-emerald-500 text-white font-bold text-sm mr-2">1</span>
+                            From the top of the Atago Building in Tokyo, Japan, all that you can see around you are other buildings. Tokyo is one of the world’s biggest cities. With around 13 million people, it has an <button onclick="inspectWord('area')" class="bg-amber-200 hover:bg-amber-300 text-amber-950 font-semibold px-1.5 rounded transition">area</button> of more than 2,000 <button onclick="inspectWord('square')" class="bg-amber-200 hover:bg-amber-300 text-amber-950 font-semibold px-1.5 rounded transition">square</button> kilometres. Most of this area is <button onclick="inspectWord('concrete')" class="bg-amber-200 hover:bg-amber-300 text-amber-950 font-semibold px-1.5 rounded transition">concrete</button> buildings and streets. That’s a lot of concrete.
+                        </div>
+
+                        <div class="paragraph-block p-3 rounded-xl transition hover:bg-white" data-p="2">
+                            <span class="p-badge inline-flex items-center justify-center w-7 h-7 rounded-full bg-sky-500 text-white font-bold text-sm mr-2">2</span>
+                            All this concrete isn’t very nice to look at. But it also makes the city hotter. The concrete in the buildings and streets <button onclick="inspectWord('absorbs')" class="bg-amber-200 hover:bg-amber-300 text-amber-950 font-semibold px-1.5 rounded transition">absorbs</button> a lot of <button onclick="inspectWord('heat')" class="bg-amber-200 hover:bg-amber-300 text-amber-950 font-semibold px-1.5 rounded transition">heat</button> from the sun. Scientists say that cities can be 5 <button onclick="inspectWord('degrees')" class="bg-amber-200 hover:bg-amber-300 text-amber-950 font-semibold px-1.5 rounded transition">degrees</button> (C) hotter than the <button onclick="inspectWord('countryside')" class="bg-amber-200 hover:bg-amber-300 text-amber-950 font-semibold px-1.5 rounded transition">countryside</button> around them. As Tokyo has grown over the past 100 years, it has become hotter and hotter.
+                        </div>
+
+                        <div class="paragraph-block p-3 rounded-xl transition hover:bg-white" data-p="3">
+                            <span class="p-badge inline-flex items-center justify-center w-7 h-7 rounded-full bg-purple-500 text-white font-bold text-sm mr-2">3</span>
+                            But on the <button onclick="inspectWord('roof')" class="bg-amber-200 hover:bg-amber-300 text-amber-950 font-semibold px-1.5 rounded transition">roof</button> of the Atago Building there is something that may change all this. It’s a garden, with flowers, grass and small trees. It’s an <button onclick="inspectWord('unusual')" class="bg-amber-200 hover:bg-amber-300 text-amber-950 font-semibold px-1.5 rounded transition">unusual</button> place for a garden, but more and more buildings in Tokyo are going to have them.
+                        </div>
+
+                        <div class="paragraph-block p-3 rounded-xl transition hover:bg-white" data-p="4">
+                            <span class="p-badge inline-flex items-center justify-center w-7 h-7 rounded-full bg-amber-500 text-white font-bold text-sm mr-2">4</span>
+                            In 2001 the Tokyo city government said that all new buildings must have a garden on their roof. Plants don’t absorb so much heat from the sun. The government hopes roof gardens will make the city a cooler place. Plants also help to fight air pollution.
+                        </div>
+
+                        <div class="paragraph-block p-3 rounded-xl transition hover:bg-white" data-p="5">
+                            <span class="p-badge inline-flex items-center justify-center w-7 h-7 rounded-full bg-rose-500 text-white font-bold text-sm mr-2">5</span>
+                            ‘The garden’s also a nice place to sit,’ says Yoko Mori, who works in the Atago Building. ‘I often come up here to eat my lunch. Japan’s beautiful gardens have always been famous. And now roof gardens are helping to make the <button onclick="inspectWord('environment')" class="bg-amber-200 hover:bg-amber-300 text-amber-950 font-semibold px-1.5 rounded transition">environment</button> better.’
+                        </div>
+                    </div>
+
+                    <!-- Sidebar: Word Inspector + Key Facts -->
+                    <div class="space-y-5">
+                        <!-- Word Inspector Box -->
+                        <div id="wordInspectorCard" class="bg-gradient-to-br from-amber-50 to-orange-100 rounded-2xl p-5 border-2 border-amber-300 shadow-md">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-200/80 px-2.5 py-1 rounded-full">🔍 Word Spotlight</span>
+                                <span id="wordPos" class="text-xs font-bold text-orange-700 italic">noun / adj</span>
+                            </div>
+                            <h3 id="wordTitle" class="text-2xl font-bold text-slate-900 capitalize mb-1">Click a word!</h3>
+                            <p id="wordDef" class="text-slate-700 text-sm mb-3 leading-relaxed">Select any highlighted yellow word in the passage to explore its definition, part of speech, and context sentence.</p>
+                            <div id="wordExampleBox" class="bg-white/80 rounded-xl p-3 text-xs text-slate-600 border border-amber-200 hidden">
+                                <strong class="text-amber-900 block mb-0.5">Example:</strong>
+                                <span id="wordExample"></span>
+                            </div>
+                        </div>
+
+                        <!-- Quick Visual Infographic Card -->
+                        <div class="bg-gradient-to-br from-sky-500 to-indigo-600 text-white rounded-2xl p-5 shadow-lg">
+                            <h3 class="font-display text-lg font-bold mb-3 flex items-center gap-2">
+                                <span>📊</span> Tokyo Fast Facts
+                            </h3>
+                            <div class="space-y-2.5 text-sm">
+                                <div class="bg-white/15 backdrop-blur-sm rounded-xl p-2.5 flex items-center justify-between">
+                                    <span>👥 Population</span>
+                                    <span class="font-bold">~13 Million</span>
+                                </div>
+                                <div class="bg-white/15 backdrop-blur-sm rounded-xl p-2.5 flex items-center justify-between">
+                                    <span>🗺️ Total Area</span>
+                                    <span class="font-bold">&gt; 2,000 sq km</span>
+                                </div>
+                                <div class="bg-white/15 backdrop-blur-sm rounded-xl p-2.5 flex items-center justify-between">
+                                    <span>🌡️ Urban Heat Effect</span>
+                                    <span class="font-bold text-amber-300">+5°C Hotter</span>
+                                </div>
+                                <div class="bg-white/15 backdrop-blur-sm rounded-xl p-2.5 flex items-center justify-between">
+                                    <span>📜 Green Roof Law</span>
+                                    <span class="font-bold text-emerald-300">Since 2001</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button onclick="switchTab('vocab')" class="w-full py-3.5 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-display font-bold rounded-2xl shadow-md transition flex items-center justify-center gap-2">
+                            <span>Ready for Vocabulary Practice!</span> <span>➡️</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 2: VOCABULARY BUILDER ==================== -->
+        <section id="section-vocab" class="tab-section hidden space-y-6">
+            <!-- Part A: Complete each sentence -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border-2 border-pink-100">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div>
+                        <span class="px-3 py-1 bg-pink-100 text-pink-700 font-bold text-xs rounded-full uppercase">Vocabulary • Part A</span>
+                        <h2 class="text-2xl font-bold text-slate-800 mt-1">Complete Each Sentence with the Correct Word</h2>
+                        <p class="text-slate-500 text-sm">Click a word from the colorful Word Bank below, then click the blank line where it belongs!</p>
+                    </div>
+                    <button onclick="resetVocabA()" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-sm font-semibold transition">
+                        🔄 Reset Part A
+                    </button>
+                </div>
+
+                <!-- Word Bank -->
+                <div id="vocabA-bank" class="flex flex-wrap gap-2.5 p-4 bg-gradient-to-r from-pink-100 via-purple-100 to-indigo-100 rounded-2xl mb-6 border border-pink-200">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Sentences -->
+                <div id="vocabA-questions" class="space-y-3.5 text-base sm:text-lg">
+                    <!-- Populated via JS -->
+                </div>
+
+                <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
+                    <div id="vocabA-feedback" class="font-semibold text-sm"></div>
+                    <button onclick="checkVocabA()" class="px-6 py-3 bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-display font-bold rounded-2xl shadow-md transition">
+                        ✅ Check Part A Answers (+50 XP)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Part B: Synonym / Meaning Match -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border-2 border-amber-100">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div>
+                        <span class="px-3 py-1 bg-amber-100 text-amber-800 font-bold text-xs rounded-full uppercase">Vocabulary • Part B</span>
+                        <h2 class="text-2xl font-bold text-slate-800 mt-1">Match the Phrase with the Same Meaning</h2>
+                        <p class="text-slate-500 text-sm">Choose the correct definition phrase for each <span class="text-sky-600 font-bold">blue word</span> in the sentences.</p>
+                    </div>
+                    <button onclick="resetVocabB()" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-sm font-semibold transition">
+                        🔄 Reset Part B
+                    </button>
+                </div>
+
+                <div id="vocabB-questions" class="space-y-4">
+                    <!-- Populated via JS -->
+                </div>
+
+                <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
+                    <div id="vocabB-feedback" class="font-semibold text-sm"></div>
+                    <button onclick="checkVocabB()" class="px-6 py-3 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-display font-bold rounded-2xl shadow-md transition">
+                        ✅ Check Part B Answers (+50 XP)
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 3: READING COMPREHENSION QUEST ==================== -->
+        <section id="section-comprehension" class="tab-section hidden space-y-6">
+            <!-- A: Main Purpose & B: Paragraph Headings -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Main Purpose -->
+                <div class="bg-white rounded-3xl p-6 shadow-xl border-2 border-sky-100 flex flex-col justify-between">
+                    <div>
+                        <span class="px-3 py-1 bg-sky-100 text-sky-700 font-bold text-xs rounded-full uppercase">In Other Words • Part A</span>
+                        <h2 class="text-xl font-bold text-slate-800 mt-2 mb-4">What is the main purpose of the passage?</h2>
+                        <div id="purposeOptions" class="space-y-3">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                    <div id="purposeFeedback" class="mt-4 text-sm font-semibold"></div>
+                </div>
+
+                <!-- Paragraph Headings -->
+                <div class="bg-white rounded-3xl p-6 shadow-xl border-2 border-purple-100 flex flex-col justify-between">
+                    <div>
+                        <span class="px-3 py-1 bg-purple-100 text-purple-700 font-bold text-xs rounded-full uppercase">In Other Words • Part B</span>
+                        <h2 class="text-xl font-bold text-slate-800 mt-2 mb-4">Match Each Heading to the Correct Paragraph</h2>
+                        <div id="headingQuestions" class="space-y-3.5">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center justify-between gap-2">
+                        <div id="headingFeedback" class="text-sm font-semibold"></div>
+                        <button onclick="checkHeadings()" class="px-5 py-2.5 bg-purple-600 hover:bg-purple-700 text-white font-display font-bold rounded-xl shadow transition text-sm">
+                            Check Headings (+30 XP)
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- General Understanding: True / False -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border-2 border-emerald-100">
+                <span class="px-3 py-1 bg-emerald-100 text-emerald-700 font-bold text-xs rounded-full uppercase">General Understanding</span>
+                <h2 class="text-2xl font-bold text-slate-800 mt-2 mb-4">True (T) or False (F)?</h2>
+                <div id="tfQuestions" class="space-y-3">
+                    <!-- Populated by JS -->
+                </div>
+                <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+                    <div id="tfFeedback" class="text-sm font-semibold"></div>
+                    <button onclick="checkTF()" class="px-6 py-3 bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold rounded-2xl shadow transition">
+                        Check True/False (+40 XP)
+                    </button>
+                </div>
+            </div>
+
+            <!-- In Detail: Short Answer Quiz -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border-2 border-orange-100">
+                <span class="px-3 py-1 bg-orange-100 text-orange-700 font-bold text-xs rounded-full uppercase">In Detail • Guided Comprehension</span>
+                <h2 class="text-2xl font-bold text-slate-800 mt-2 mb-1">Answer the Questions Based on the Text</h2>
+                <p class="text-slate-500 text-sm mb-5">Type your short answer in English or click "Hint" if you need a clue from the passage!</p>
+                <div id="detailQuestions" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Populated by JS -->
+                </div>
+                <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+                    <div id="detailFeedback" class="text-sm font-semibold"></div>
+                    <button onclick="checkDetailAnswers()" class="px-6 py-3 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-display font-bold rounded-2xl shadow transition">
+                        Verify My Answers (+50 XP)
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 4: GRADE 10 WRITING STUDIO ==================== -->
+        <section id="section-writing" class="tab-section hidden space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border-2 border-teal-200">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                    <div>
+                        <span class="px-3 py-1 bg-teal-100 text-teal-800 font-bold text-xs rounded-full uppercase">M.4 Writing Workshop • Opinion & Cause-Effect Paragraph</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-800 mt-1">Write Your Own Green City Proposal!</h2>
+                        <p class="text-slate-600 text-sm mt-1">Practice Grade 10 paragraph organization: <strong>Topic Sentence → Supporting Reasons → Concrete Example → Concluding Sentence</strong>.</p>
+                    </div>
+                    <div class="bg-teal-50 border border-teal-200 px-4 py-2 rounded-2xl text-right">
+                        <div class="text-xs text-teal-700 font-bold uppercase">Word Count Goal</div>
+                        <div id="wordCounter" class="text-xl font-display font-bold text-teal-900">0 / 60 words</div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Left: Prompt & Sentence Starters -->
+                    <div class="space-y-4">
+                        <div class="bg-gradient-to-br from-emerald-500 to-teal-600 text-white p-5 rounded-2xl shadow-md">
+                            <h3 class="font-display font-bold text-lg mb-2">📌 Writing Prompt</h3>
+                            <p class="text-sm leading-relaxed text-emerald-50">
+                                "Should your school or city build more <strong>roof gardens</strong>? Why or why not? Write a well-structured paragraph (60–100 words) explaining your opinion."
+                            </p>
+                        </div>
+
+                        <div class="bg-amber-50 border-2 border-amber-200 p-4 rounded-2xl">
+                            <h4 class="font-bold text-amber-900 text-sm mb-2 flex items-center gap-1.5">
+                                <span>✨</span> Click to Insert Sentence Starters:
+                            </h4>
+                            <div class="space-y-2 text-xs">
+                                <button onclick="insertStarter('In my opinion, building roof gardens in our city is a wonderful idea because ')" class="w-full text-left p-2 bg-white hover:bg-amber-100 rounded-xl border border-amber-200 transition font-medium text-slate-700">
+                                    1. <strong>Topic:</strong> "In my opinion, building roof gardens..."
+                                </button>
+                                <button onclick="insertStarter('First of all, plants absorb less heat from the sun, which makes ')" class="w-full text-left p-2 bg-white hover:bg-amber-100 rounded-xl border border-amber-200 transition font-medium text-slate-700">
+                                    2. <strong>Reason 1:</strong> "First of all, plants absorb less heat..."
+                                </button>
+                                <button onclick="insertStarter('Furthermore, green spaces help fight air pollution and create ')" class="w-full text-left p-2 bg-white hover:bg-amber-100 rounded-xl border border-amber-200 transition font-medium text-slate-700">
+                                    3. <strong>Reason 2:</strong> "Furthermore, green spaces help fight..."
+                                </button>
+                                <button onclick="insertStarter('For example, just like the Atago Building in Tokyo, people can ')" class="w-full text-left p-2 bg-white hover:bg-amber-100 rounded-xl border border-amber-200 transition font-medium text-slate-700">
+                                    4. <strong>Example:</strong> "For example, just like the Atago Building..."
+                                </button>
+                                <button onclick="insertStarter('In conclusion, roof gardens can transform concrete areas into ')" class="w-full text-left p-2 bg-white hover:bg-amber-100 rounded-xl border border-amber-200 transition font-medium text-slate-700">
+                                    5. <strong>Conclusion:</strong> "In conclusion, roof gardens can transform..."
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Target Vocabulary Checklist -->
+                        <div class="bg-sky-50 border-2 border-sky-200 p-4 rounded-2xl">
+                            <h4 class="font-bold text-sky-900 text-sm mb-2">🎯 Bonus Target Words (Use 3+):</h4>
+                            <div id="targetVocabBadges" class="flex flex-wrap gap-1.5">
+                                <!-- Populated via JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Writing Editor & Live Feedback -->
+                    <div class="lg:col-span-2 flex flex-col gap-4">
+                        <textarea id="writingArea" oninput="analyzeWriting()" rows="10" placeholder="Start typing your English paragraph here... Try using vocabulary words like 'concrete', 'absorb', 'heat', 'environment', 'unusual', or 'roof'!" class="w-full p-5 rounded-2xl border-2 border-slate-200 focus:border-teal-500 focus:ring-4 focus:ring-teal-100 outline-none text-base sm:text-lg leading-relaxed text-slate-800 bg-slate-50/50 transition resize-none"></textarea>
+
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex gap-2">
+                                <button onclick="loadSampleParagraph()" class="px-4 py-2.5 bg-indigo-100 hover:bg-indigo-200 text-indigo-800 font-semibold rounded-xl text-sm transition">
+                                    👀 View Model Answer
+                                </button>
+                                <button onclick="copyWriting()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl text-sm transition">
+                                    📋 Copy Text
+                                </button>
+                            </div>
+                            <button onclick="evaluateWriting()" class="px-6 py-3 bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-600 hover:to-emerald-600 text-white font-display font-bold rounded-2xl shadow-md transition">
+                                🌟 Evaluate My Paragraph
+                            </button>
+                        </div>
+
+                        <!-- Automated Writing Rubric Feedback Box -->
+                        <div id="writingEvaluationBox" class="hidden bg-gradient-to-r from-teal-50 to-emerald-50 border-2 border-emerald-300 rounded-2xl p-5 space-y-2">
+                            <h4 class="font-display font-bold text-lg text-emerald-900 flex items-center gap-2">
+                                <span>🏆</span> Teacher AI Writing Feedback
+                            </h4>
+                            <div id="writingFeedbackDetails" class="text-sm text-slate-700 space-y-1.5"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 5: ECO-ROOFTOP COOLER MINI-GAME ==================== -->
+        <section id="section-game" class="tab-section hidden">
+            <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-xl border-2 border-purple-200">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+                    <div>
+                        <span class="px-3 py-1 bg-purple-100 text-purple-700 font-bold text-xs rounded-full uppercase">Interactive Arcade Challenge</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-800 mt-1">🌱 Eco-Rooftop: Cool Down Tokyo!</h2>
+                        <p class="text-slate-600 text-sm">Answer rapid-fire vocabulary & reading questions to plant roof gardens on hot concrete buildings before Tokyo overheats!</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="bg-rose-100 text-rose-800 px-4 py-2 rounded-2xl font-display font-bold text-center">
+                            <div class="text-[10px] uppercase">City Temp</div>
+                            <div id="cityTempDisplay" class="text-xl">38°C 🔥</div>
+                        </div>
+                        <div class="bg-emerald-100 text-emerald-800 px-4 py-2 rounded-2xl font-display font-bold text-center">
+                            <div class="text-[10px] uppercase">Green Roofs</div>
+                            <div id="greenRoofCount" class="text-xl">0 / 8 🌿</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual Skyline Canvas -->
+                <div class="relative w-full rounded-2xl overflow-hidden border-2 border-sky-300 shadow-inner bg-sky-200 mb-5">
+                    <canvas id="skylineCanvas" class="w-full h-56 sm:h-64 block"></canvas>
+                    
+                    <!-- Overlay Start / Win / Lose Modal inside Game -->
+                    <div id="gameOverlay" class="absolute inset-0 bg-slate-900/75 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center text-white">
+                        <div class="text-5xl mb-2">🏙️➡️🌿</div>
+                        <h3 id="gameOverlayTitle" class="font-display text-2xl sm:text-3xl font-bold mb-2">Mission: Cool Down Tokyo!</h3>
+                        <p id="gameOverlayDesc" class="text-sm sm:text-base text-slate-200 max-w-md mb-5">
+                            Concrete buildings absorb heat and make Tokyo 5°C hotter! Answer 8 questions correctly to transform all 8 rooftops into lush green gardens.
+                        </p>
+                        <button onclick="startGame()" class="px-7 py-3.5 bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-500 hover:to-teal-600 text-slate-950 font-display font-bold text-lg rounded-2xl shadow-lg transform transition hover:scale-105">
+                            🚀 Start Eco-Mission
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Game Question Deck -->
+                <div id="gameQuestionArea" class="hidden bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 p-5 sm:p-6 rounded-2xl border-2 border-purple-200">
+                    <div class="flex items-center justify-between mb-3">
+                        <span id="gameQBadge" class="px-3 py-1 bg-purple-600 text-white text-xs font-bold rounded-full">Question 1 of 8</span>
+                        <span id="gameStreakBadge" class="text-sm font-bold text-amber-600">🔥 Streak: 0</span>
+                    </div>
+                    <h3 id="gameQuestionText" class="text-lg sm:text-xl font-bold text-slate-800 mb-4">Loading question...</h3>
+                    <div id="gameOptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <!-- Options injected by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Custom Toast Notification (No alert() used!) -->
+    <div id="toastMessage" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 border border-slate-700">
+            <span id="toastIcon" class="text-2xl">🎉</span>
+            <span id="toastText" class="font-semibold text-sm">Awesome job!</span>
+        </div>
+    </div>
+
+    <script>
+        // ==================== SOUND EFFECTS (Tone.js) ====================
+        let soundEnabled = true;
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+            document.querySelector('#soundToggle span:last-child').textContent = soundEnabled ? 'Sound ON' : 'Sound OFF';
+        }
+
+        function playTone(type) {
+            if (!soundEnabled || typeof Tone === 'undefined') return;
+            try {
+                if (Tone.context.state !== 'running') Tone.start();
+                const synth = new Tone.Synth().toDestination();
+                if (type === 'correct') {
+                    synth.triggerAttackRelease("C5", "16n");
+                    setTimeout(() => synth.triggerAttackRelease("E5", "16n"), 90);
+                    setTimeout(() => synth.triggerAttackRelease("G5", "8n"), 180);
+                } else if (type === 'wrong') {
+                    synth.triggerAttackRelease("E3", "8n");
+                    setTimeout(() => synth.triggerAttackRelease("C3", "8n"), 120);
+                } else if (type === 'click') {
+                    synth.triggerAttackRelease("A4", "32n");
+                }
+            } catch (e) {}
+        }
+
+        // ==================== TOAST HELPER ====================
+        let toastTimeout;
+        function showToast(msg, icon = '✨') {
+            const toast = document.getElementById('toastMessage');
+            document.getElementById('toastText').textContent = msg;
+            document.getElementById('toastIcon').textContent = icon;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3200);
+        }
+
+        // ==================== SCORE TRACKING ====================
+        const scores = { vocabA: 0, vocabB: 0, purpose: 0, headings: 0, tf: 0, detail: 0 };
+        function updateTotalScore() {
+            const total = Object.values(scores).reduce((a, b) => a + b, 0);
+            document.getElementById('totalScoreDisplay').textContent = `${total} / 220`;
+        }
+
+        // ==================== TAB NAVIGATION ====================
+        function switchTab(tabName) {
+            playTone('click');
+            document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(`section-${tabName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('tab-active');
+                if (btn.id !== 'tab-game') {
+                    btn.classList.add('bg-white/80', 'text-slate-700');
+                }
+            });
+
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            if (tabName !== 'game') {
+                activeBtn.classList.remove('bg-white/80', 'text-slate-700');
+                activeBtn.classList.add('tab-active');
+            }
+            if (tabName === 'game') {
+                resizeCanvas();
+                drawSkyline();
+            }
+        }
+
+        // ==================== SECTION 1: READING & WORD SPOTLIGHT ====================
+        const dictionary = {
+            area: {
+                pos: "noun",
+                def: "The amount of space that a flat surface or region covers.",
+                ex: "Tokyo has an area of more than 2,000 square kilometres."
+            },
+            square: {
+                pos: "adjective",
+                def: "Used before units of length to describe the measurement of an area (length × width).",
+                ex: "This room is 12 square metres (4 metres long and 3 metres wide)."
+            },
+            concrete: {
+                pos: "noun / adjective",
+                def: "A very hard, strong building material made by mixing cement, sand, small stones, and water.",
+                ex: "The walls of this building are made of concrete, so they are very strong."
+            },
+            absorbs: {
+                pos: "verb",
+                def: "Takes in liquid, gas, or heat from the surface or space around it.",
+                ex: "Concrete absorbs a lot of heat from the sun during the day."
+            },
+            heat: {
+                pos: "noun",
+                def: "The quality of being hot; high temperature or warmth.",
+                ex: "Can you feel the heat from that pot? Don't touch it!"
+            },
+            degrees: {
+                pos: "noun (plural)",
+                def: "Units used for measuring temperature (e.g., Celsius or Fahrenheit).",
+                ex: "Cities can be 5 degrees (C) hotter than the countryside."
+            },
+            countryside: {
+                pos: "noun",
+                def: "Land outside towns and cities, with fields, woods, and farms.",
+                ex: "At weekends I love to drive into the countryside because it's peaceful."
+            },
+            roof: {
+                pos: "noun",
+                def: "The top covering of a building or house that protects it from rain and sun.",
+                ex: "All new buildings in Tokyo must have a garden on their roof."
+            },
+            unusual: {
+                pos: "adjective",
+                def: "Different from what is common or expected; rare or surprising.",
+                ex: "A rooftop is an unusual place for a garden, but it works great!"
+            },
+            environment: {
+                pos: "noun",
+                def: "The natural world of land, water, air, plants, and animals around us.",
+                ex: "Roof gardens help reduce pollution and make the environment better."
+            }
+        };
+
+        function inspectWord(key) {
+            playTone('click');
+            const entry = dictionary[key];
+            if (!entry) return;
+            document.getElementById('wordTitle').textContent = key;
+            document.getElementById('wordPos').textContent = entry.pos;
+            document.getElementById('wordDef').textContent = entry.def;
+            document.getElementById('wordExample').textContent = entry.ex;
+            document.getElementById('wordExampleBox').classList.remove('hidden');
+        }
+
+        let showBadges = true;
+        function toggleParagraphNumbers() {
+            showBadges = !showBadges;
+            document.querySelectorAll('.p-badge').forEach(b => {
+                b.style.display = showBadges ? 'inline-flex' : 'none';
+            });
+        }
+
+        function readAloudText() {
+            if (!('speechSynthesis' in window)) {
+                showToast("Sorry, text-to-speech isn't supported in this browser.", "⚠️");
+                return;
+            }
+            if (window.speechSynthesis.speaking) {
+                window.speechSynthesis.cancel();
+                document.getElementById('ttsBtn').innerHTML = '<span>🗣️</span> Listen to Article';
+                return;
+            }
+            const text = Array.from(document.querySelectorAll('.paragraph-block'))
+                .map(p => p.innerText.replace(/^[1-5]\s*/, ''))
+                .join(' ');
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'en-US';
+            utterance.rate = 0.95;
+            utterance.onend = () => {
+                document.getElementById('ttsBtn').innerHTML = '<span>🗣️</span> Listen to Article';
+            };
+            document.getElementById('ttsBtn').innerHTML = '<span>⏹️</span> Stop Audio';
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // ==================== SECTION 2: VOCABULARY BUILDER ====================
+        const vocabAData = [
+            { id: 1, before: "This room is 12 ", after: " metres. It’s 4 metres long and 3 metres wide.", answer: "square" },
+            { id: 2, before: "Cars cause air pollution. They’re not good for the ", after: ".", answer: "environment" },
+            { id: 3, before: "That’s an ", after: " colour for an egg. I’ve never seen a blue egg!", answer: "unusual" },
+            { id: 4, before: "The walls of this building are made of ", after: ", so they are very strong.", answer: "concrete" },
+            { id: 5, before: "Can you feel the ", after: " from that pot? Don’t touch it or you’ll burn your hand.", answer: "heat" }
+        ];
+        const vocabAWords = ["square", "concrete", "heat", "unusual", "environment"];
+        let selectedBankWord = null;
+        let userVocabAAnswers = {};
+
+        function renderVocabA() {
+            const bankEl = document.getElementById('vocabA-bank');
+            bankEl.innerHTML = '';
+            vocabAWords.forEach(word => {
+                const isUsed = Object.values(userVocabAAnswers).includes(word);
+                const btn = document.createElement('button');
+                btn.textContent = word;
+                btn.disabled = isUsed;
+                btn.className = `word-chip px-4 py-2 rounded-xl font-bold text-sm sm:text-base shadow-sm border-2 ${
+                    isUsed
+                        ? 'bg-slate-200 text-slate-400 border-slate-300 cursor-not-allowed line-through'
+                        : selectedBankWord === word
+                        ? 'bg-pink-600 text-white border-pink-700 scale-105 ring-4 ring-pink-200'
+                        : 'bg-white text-pink-700 border-pink-300 hover:bg-pink-50'
+                }`;
+                btn.onclick = () => {
+                    playTone('click');
+                    selectedBankWord = (selectedBankWord === word) ? null : word;
+                    renderVocabA();
+                };
+                bankEl.appendChild(btn);
+            });
+
+            const qEl = document.getElementById('vocabA-questions');
+            qEl.innerHTML = '';
+            vocabAData.forEach(item => {
+                const filled = userVocabAAnswers[item.id];
+                const isCorrect = filled === item.answer;
+                let btnStyle = 'bg-white border-slate-300 text-slate-400 hover:border-pink-400';
+                let badgeHtml = '';
+
+                if (filled) {
+                    if (isCorrect) {
+                        btnStyle = 'bg-emerald-100 border-emerald-500 text-emerald-900';
+                        badgeHtml = `<span class="ml-auto text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500 text-white">✅ Correct! (+10 XP)</span>`;
+                    } else {
+                        btnStyle = 'bg-rose-100 border-rose-500 text-rose-900';
+                        badgeHtml = `<span class="ml-auto text-xs font-bold px-2.5 py-1 rounded-full bg-rose-500 text-white">❌ Try again (click word to remove)</span>`;
+                    }
+                }
+
+                const div = document.createElement('div');
+                div.className = `p-3.5 rounded-2xl border flex flex-wrap items-center gap-1.5 transition ${
+                    filled ? (isCorrect ? 'bg-emerald-50/60 border-emerald-200' : 'bg-rose-50/60 border-rose-200') : 'bg-slate-50 border-slate-200'
+                }`;
+                div.innerHTML = `
+                    <span class="font-bold text-pink-600 mr-1">${item.id}.</span>
+                    <span>${item.before}</span>
+                    <button onclick="placeWordA(${item.id})" id="blankA-${item.id}" class="min-w-[130px] px-3 py-1 rounded-xl border-2 border-dashed font-bold text-center transition ${btnStyle}">
+                        ${filled || 'click to fill'}
+                    </button>
+                    <span>${item.after}</span>
+                    ${badgeHtml}
+                `;
+                qEl.appendChild(div);
+            });
+        }
+
+        function placeWordA(id) {
+            const item = vocabAData.find(q => q.id === id);
+            if (selectedBankWord) {
+                userVocabAAnswers[id] = selectedBankWord;
+                selectedBankWord = null;
+                if (userVocabAAnswers[id] === item.answer) {
+                    playTone('correct');
+                    showToast(`Question ${id}: Correct! (+10 XP)`, "✅");
+                } else {
+                    playTone('wrong');
+                    showToast(`Question ${id}: Not quite! Click the word to remove it.`, "❌");
+                }
+            } else if (userVocabAAnswers[id]) {
+                playTone('click');
+                delete userVocabAAnswers[id];
+            } else {
+                playTone('click');
+                showToast("Select a word from the pink Word Bank first!", "👆");
+            }
+            // Live score calculation
+            const correctCount = vocabAData.filter(q => userVocabAAnswers[q.id] === q.answer).length;
+            scores.vocabA = correctCount * 10;
+            updateTotalScore();
+            renderVocabA();
+        }
+
+        function resetVocabA() {
+            userVocabAAnswers = {};
+            selectedBankWord = null;
+            document.getElementById('vocabA-feedback').textContent = '';
+            renderVocabA();
+        }
+
+        function checkVocabA() {
+            let correct = 0;
+            vocabAData.forEach(item => {
+                const btn = document.getElementById(`blankA-${item.id}`);
+                if (userVocabAAnswers[item.id] === item.answer) {
+                    correct++;
+                    btn.className = "min-w-[130px] px-3 py-1 rounded-xl border-2 bg-emerald-100 border-emerald-500 text-emerald-900 font-bold";
+                } else {
+                    btn.className = "min-w-[130px] px-3 py-1 rounded-xl border-2 bg-rose-100 border-rose-500 text-rose-900 font-bold";
+                }
+            });
+            const fb = document.getElementById('vocabA-feedback');
+            if (correct === 5) {
+                playTone('correct');
+                scores.vocabA = 50;
+                updateTotalScore();
+                fb.innerHTML = `<span class="text-emerald-600">🎉 Perfect! 5/5 correct! (+50 XP)</span>`;
+                showToast("Vocabulary Part A Mastered! +50 XP", "🏆");
+            } else {
+                playTone('wrong');
+                scores.vocabA = correct * 10;
+                updateTotalScore();
+                fb.innerHTML = `<span class="text-rose-600">You got ${correct}/5 right. Click any red box to clear and try again!</span>`;
+            }
+        }
+
+        // Part B Data
+        const vocabBData = [
+            { id: 1, pre: "There’s a hole in the ", blue: "roof", post: " of our house, so the rain comes in.", answer: "the top part that covers a house or building" },
+            { id: 2, pre: "At weekends I love to drive into the ", blue: "countryside", post: ". It’s so peaceful there.", answer: "forests, farms and all of the land outside cities" },
+            { id: 3, pre: "A tree uses its roots to ", blue: "absorb", post: " water from the ground.", answer: "take in" },
+            { id: 4, pre: "Yesterday it was 19 ", blue: "degrees", post: ", but today it’s 24 degrees.", answer: "units for measuring temperature" },
+            { id: 5, pre: "Bob’s farm covers a very large ", blue: "area", post: ". He has many large fields.", answer: "amount of space" }
+        ];
+        const vocabBChoices = [
+            "units for measuring temperature",
+            "amount of space",
+            "forests, farms and all of the land outside cities",
+            "take in",
+            "the top part that covers a house or building"
+        ];
+
+        function renderVocabB() {
+            const container = document.getElementById('vocabB-questions');
+            container.innerHTML = '';
+            vocabBData.forEach(item => {
+                const row = document.createElement('div');
+                row.id = `rowB-${item.id}`;
+                row.className = 'p-4 rounded-2xl bg-amber-50/60 border border-amber-200 flex flex-col md:flex-row md:items-center justify-between gap-3 transition';
+                row.innerHTML = `
+                    <div class="text-base sm:text-lg">
+                        <span class="font-bold text-amber-700 mr-1">${item.id}.</span>
+                        ${item.pre}<span class="text-sky-600 font-bold underline decoration-sky-300 decoration-2">${item.blue}</span>${item.post}
+                        <span id="statusB-${item.id}" class="ml-2 text-xs font-bold"></span>
+                    </div>
+                    <select id="selectB-${item.id}" onchange="checkSingleVocabB(${item.id})" class="p-2.5 rounded-xl border-2 border-amber-300 bg-white text-sm font-semibold text-slate-700 focus:border-amber-500 outline-none md:w-80 transition">
+                        <option value="">-- Choose meaning --</option>
+                        ${vocabBChoices.map(c => `<option value="${c}">${c}</option>`).join('')}
+                    </select>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        function checkSingleVocabB(id) {
+            const item = vocabBData.find(q => q.id === id);
+            const sel = document.getElementById(`selectB-${id}`);
+            const status = document.getElementById(`statusB-${id}`);
+            const row = document.getElementById(`rowB-${id}`);
+
+            if (!sel.value) {
+                sel.className = 'p-2.5 rounded-xl border-2 border-amber-300 bg-white text-sm font-semibold text-slate-700 focus:border-amber-500 outline-none md:w-80 transition';
+                row.className = 'p-4 rounded-2xl bg-amber-50/60 border border-amber-200 flex flex-col md:flex-row md:items-center justify-between gap-3 transition';
+                status.innerHTML = '';
+            } else if (sel.value === item.answer) {
+                playTone('correct');
+                sel.className = 'p-2.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-sm font-semibold text-emerald-900 outline-none md:w-80 transition';
+                row.className = 'p-4 rounded-2xl bg-emerald-50/70 border-2 border-emerald-300 flex flex-col md:flex-row md:items-center justify-between gap-3 transition';
+                status.innerHTML = `<span class="text-emerald-600">✅ Correct! (+10 XP)</span>`;
+                showToast(`"${item.blue}" matched! +10 XP`, "✅");
+            } else {
+                playTone('wrong');
+                sel.className = 'p-2.5 rounded-xl border-2 border-rose-500 bg-rose-50 text-sm font-semibold text-rose-900 outline-none md:w-80 transition';
+                row.className = 'p-4 rounded-2xl bg-rose-50/70 border-2 border-rose-300 flex flex-col md:flex-row md:items-center justify-between gap-3 transition';
+                status.innerHTML = `<span class="text-rose-600">❌ Incorrect, try another option</span>`;
+            }
+
+            const correctCount = vocabBData.filter(q => document.getElementById(`selectB-${q.id}`).value === q.answer).length;
+            scores.vocabB = correctCount * 10;
+            updateTotalScore();
+        }
+
+        function resetVocabB() {
+            renderVocabB();
+            document.getElementById('vocabB-feedback').textContent = '';
+        }
+
+        function checkVocabB() {
+            let correct = 0;
+            vocabBData.forEach(item => {
+                const sel = document.getElementById(`selectB-${item.id}`);
+                if (sel.value === item.answer) {
+                    correct++;
+                    sel.classList.remove('border-amber-300', 'border-rose-500', 'bg-rose-50');
+                    sel.classList.add('border-emerald-500', 'bg-emerald-50');
+                } else {
+                    sel.classList.remove('border-amber-300', 'border-emerald-500', 'bg-emerald-50');
+                    sel.classList.add('border-rose-500', 'bg-rose-50');
+                }
+            });
+            const fb = document.getElementById('vocabB-feedback');
+            if (correct === 5) {
+                playTone('correct');
+                scores.vocabB = 50;
+                updateTotalScore();
+                fb.innerHTML = `<span class="text-emerald-600">🌟 Fantastic! All 5 definitions matched! (+50 XP)</span>`;
+                showToast("Vocabulary Part B Completed! +50 XP", "🌟");
+            } else {
+                playTone('wrong');
+                scores.vocabB = correct * 10;
+                updateTotalScore();
+                fb.innerHTML = `<span class="text-rose-600">You matched ${correct}/5 correctly. Fix the red dropdowns!</span>`;
+            }
+        }
+
+        // ==================== SECTION 3: READING QUEST ====================
+        const purposeChoices = [
+            { id: 1, text: "To describe a new idea for making cities cooler.", correct: true },
+            { id: 2, text: "To describe the city of Tokyo.", correct: false },
+            { id: 3, text: "To explain how to start a roof garden.", correct: false }
+        ];
+
+        function renderPurpose() {
+            const box = document.getElementById('purposeOptions');
+            box.innerHTML = '';
+            purposeChoices.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.id = `purpose-${opt.id}`;
+                btn.className = 'w-full text-left p-3.5 rounded-2xl border-2 border-slate-200 hover:border-sky-400 bg-slate-50 hover:bg-sky-50 font-semibold text-slate-700 transition flex items-center gap-3';
+                btn.innerHTML = `<span class="w-7 h-7 rounded-full bg-white border border-slate-300 flex items-center justify-center font-bold text-sm text-sky-700">${opt.id}</span><span>${opt.text}</span>`;
+                btn.onclick = () => selectPurpose(opt);
+                box.appendChild(btn);
+            });
+        }
+
+        function selectPurpose(opt) {
+            purposeChoices.forEach(c => {
+                const el = document.getElementById(`purpose-${c.id}`);
+                el.className = 'w-full text-left p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50 font-semibold text-slate-700 transition flex items-center gap-3';
+            });
+            const chosenEl = document.getElementById(`purpose-${opt.id}`);
+            const fb = document.getElementById('purposeFeedback');
+            if (opt.correct) {
+                playTone('correct');
+                chosenEl.classList.replace('border-slate-200', 'border-emerald-500');
+                chosenEl.classList.replace('bg-slate-50', 'bg-emerald-50');
+                fb.innerHTML = `<span class="text-emerald-600">✅ Spot on! That's the main idea of the article.</span>`;
+            } else {
+                playTone('wrong');
+                chosenEl.classList.replace('border-slate-200', 'border-rose-500');
+                chosenEl.classList.replace('bg-slate-50', 'bg-rose-50');
+                fb.innerHTML = `<span class="text-rose-600">❌ Not quite—think about why Tokyo introduced roof gardens!</span>`;
+            }
+        }
+
+        // Headings
+        const headingData = [
+            { id: 1, heading: "Concrete makes cities hotter places.", answer: "2" },
+            { id: 2, heading: "Tokyo – a very big city.", answer: "1" },
+            { id: 3, heading: "One worker’s opinion about the roof garden.", answer: "5" }
+        ];
+
+        function renderHeadings() {
+            const container = document.getElementById('headingQuestions');
+            container.innerHTML = '';
+            headingData.forEach(item => {
+                const div = document.createElement('div');
+                div.id = `headRow-${item.id}`;
+                div.className = 'p-3 rounded-2xl bg-purple-50/70 border border-purple-200 flex items-center justify-between gap-2 transition';
+                div.innerHTML = `
+                    <div class="text-sm sm:text-base font-medium text-slate-800">
+                        <span>${item.heading}</span>
+                        <span id="headStatus-${item.id}" class="block text-xs font-bold mt-0.5"></span>
+                    </div>
+                    <select id="headSel-${item.id}" onchange="checkSingleHeading(${item.id})" class="px-3 py-1.5 rounded-xl border-2 border-purple-300 bg-white font-bold text-purple-800 text-sm outline-none shrink-0">
+                        <option value="">Para ?</option>
+                        <option value="1">Paragraph 1</option>
+                        <option value="2">Paragraph 2</option>
+                        <option value="3">Paragraph 3</option>
+                        <option value="4">Paragraph 4</option>
+                        <option value="5">Paragraph 5</option>
+                    </select>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function checkSingleHeading(id) {
+            const item = headingData.find(q => q.id === id);
+            const sel = document.getElementById(`headSel-${id}`);
+            const status = document.getElementById(`headStatus-${id}`);
+            const row = document.getElementById(`headRow-${id}`);
+
+            if (!sel.value) {
+                status.innerHTML = '';
+                row.className = 'p-3 rounded-2xl bg-purple-50/70 border border-purple-200 flex items-center justify-between gap-2 transition';
+                sel.className = 'px-3 py-1.5 rounded-xl border-2 border-purple-300 bg-white font-bold text-purple-800 text-sm outline-none shrink-0';
+            } else if (sel.value === item.answer) {
+                playTone('correct');
+                row.className = 'p-3 rounded-2xl bg-emerald-50 border-2 border-emerald-400 flex items-center justify-between gap-2 transition';
+                sel.className = 'px-3 py-1.5 rounded-xl border-2 border-emerald-500 bg-emerald-100 font-bold text-emerald-900 text-sm shrink-0';
+                status.innerHTML = `<span class="text-emerald-600">✅ Correct! (+10 XP)</span>`;
+            } else {
+                playTone('wrong');
+                row.className = 'p-3 rounded-2xl bg-rose-50 border-2 border-rose-400 flex items-center justify-between gap-2 transition';
+                sel.className = 'px-3 py-1.5 rounded-xl border-2 border-rose-500 bg-rose-100 font-bold text-rose-900 text-sm shrink-0';
+                status.innerHTML = `<span class="text-rose-600">❌ Wrong paragraph, try again!</span>`;
+            }
+
+            const correctCount = headingData.filter(q => document.getElementById(`headSel-${q.id}`).value === q.answer).length;
+            scores.headings = correctCount * 10;
+            updateTotalScore();
+        }
+
+        function checkHeadings() {
+            let correct = 0;
+            headingData.forEach(item => {
+                const sel = document.getElementById(`headSel-${item.id}`);
+                if (sel.value === item.answer) {
+                    correct++;
+                    sel.className = 'px-3 py-1.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 font-bold text-emerald-800 text-sm';
+                } else {
+                    sel.className = 'px-3 py-1.5 rounded-xl border-2 border-rose-500 bg-rose-50 font-bold text-rose-800 text-sm';
+                }
+            });
+            const fb = document.getElementById('headingFeedback');
+            if (correct === 3) {
+                playTone('correct');
+                scores.headings = 30;
+                updateTotalScore();
+                fb.innerHTML = `<span class="text-emerald-600">✅ 3/3 Matched! (+30 XP)</span>`;
+            } else {
+                playTone('wrong');
+                scores.headings = correct * 10;
+                updateTotalScore();
+                fb.innerHTML = `<span class="text-rose-600">${correct}/3 correct. Re-check paragraphs 1, 2, and 5!</span>`;
+            }
+        }
+
+        // True / False
+        const tfData = [
+            { id: 1, stmt: "There are a lot of concrete buildings in Tokyo.", answer: "T" },
+            { id: 2, stmt: "The countryside is usually cooler than the city.", answer: "T" },
+            { id: 3, stmt: "The Atago Building has a garden on its roof.", answer: "T" },
+            { id: 4, stmt: "The workers in the building aren’t allowed to go up to the roof garden.", answer: "F" }
+        ];
+        let userTF = {};
+
+        function renderTF() {
+            const box = document.getElementById('tfQuestions');
+            box.innerHTML = '';
+            tfData.forEach(item => {
+                const row = document.createElement('div');
+                row.id = `tfRow-${item.id}`;
+                row.className = 'p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-3';
+                row.innerHTML = `
+                    <span class="font-medium text-slate-800"><strong class="text-emerald-600 mr-1">${item.id}.</strong> ${item.stmt}</span>
+                    <div class="flex gap-2">
+                        <button onclick="setTF(${item.id}, 'T')" id="tf-${item.id}-T" class="px-4 py-1.5 rounded-xl border-2 border-slate-300 bg-white font-bold text-sm hover:border-emerald-400 transition">True (T)</button>
+                        <button onclick="setTF(${item.id}, 'F')" id="tf-${item.id}-F" class="px-4 py-1.5 rounded-xl border-2 border-slate-300 bg-white font-bold text-sm hover:border-rose-400 transition">False (F)</button>
+                    </div>
+                `;
+                box.appendChild(row);
+            });
+        }
+
+        function setTF(id, val) {
+            userTF[id] = val;
+            const item = tfData.find(q => q.id === id);
+            const row = document.getElementById(`tfRow-${id}`);
+            const isCorrect = val === item.answer;
+
+            ['T', 'F'].forEach(opt => {
+                const btn = document.getElementById(`tf-${id}-${opt}`);
+                if (opt === val) {
+                    btn.className = isCorrect
+                        ? 'px-4 py-1.5 rounded-xl border-2 border-emerald-600 bg-emerald-600 text-white font-bold text-sm shadow-sm'
+                        : 'px-4 py-1.5 rounded-xl border-2 border-rose-600 bg-rose-600 text-white font-bold text-sm shadow-sm';
+                } else {
+                    btn.className = 'px-4 py-1.5 rounded-xl border-2 border-slate-300 bg-white text-slate-700 font-bold text-sm hover:border-slate-400 transition';
+                }
+            });
+
+            if (isCorrect) {
+                playTone('correct');
+                row.className = 'p-3.5 rounded-2xl bg-emerald-50 border-2 border-emerald-400 flex flex-wrap items-center justify-between gap-3 transition';
+                showToast(`Statement ${id}: Correct! (+10 XP)`, "✅");
+            } else {
+                playTone('wrong');
+                row.className = 'p-3.5 rounded-2xl bg-rose-50 border-2 border-rose-400 flex flex-wrap items-center justify-between gap-3 transition';
+                showToast(`Statement ${id}: Incorrect, re-read the passage!`, "❌");
+            }
+
+            const correctCount = tfData.filter(q => userTF[q.id] === q.answer).length;
+            scores.tf = correctCount * 10;
+            updateTotalScore();
+        }
+
+        function checkTF() {
+            let correct = 0;
+            tfData.forEach(item => {
+                const row = document.getElementById(`tfRow-${item.id}`);
+                if (userTF[item.id] === item.answer) {
+                    correct++;
+                    row.className = 'p-3.5 rounded-2xl bg-emerald-50 border-2 border-emerald-400 flex flex-wrap items-center justify-between gap-3';
+                } else {
+                    row.className = 'p-3.5 rounded-2xl bg-rose-50 border-2 border-rose-400 flex flex-wrap items-center justify-between gap-3';
+                }
+            });
+            const fb = document.getElementById('tfFeedback');
+            if (correct === 4) {
+                playTone('correct');
+                scores.tf = 40;
+                updateTotalScore();
+                fb.innerHTML = `<span class="text-emerald-600">🎉 4/4 Correct! (+40 XP)</span>`;
+            } else {
+                playTone('wrong');
+                scores.tf = correct * 10;
+                updateTotalScore();
+                fb.innerHTML = `<span class="text-rose-600">${correct}/4 correct. Check the highlighted statements!</span>`;
+            }
+        }
+
+        // In Detail Short Answers
+        const detailData = [
+            { id: 1, q: "How many people live in Tokyo?", keywords: ["13", "thirteen"], model: "Around 13 million people.", hint: "Check Paragraph 1!" },
+            { id: 2, q: "What is the area of Tokyo?", keywords: ["2,000", "2000"], model: "More than 2,000 square kilometres.", hint: "Look for a number with 'square kilometres' in Paragraph 1." },
+            { id: 3, q: "By how much can cities be hotter than the countryside around them?", keywords: ["5", "five"], model: "5 degrees (C).", hint: "Scientists mention a temperature difference in Paragraph 2." },
+            { id: 4, q: "What does the Atago Building’s roof garden have in it?", keywords: ["flowers", "grass", "trees"], model: "Flowers, grass and small trees.", hint: "Read the second sentence of Paragraph 3." },
+            { id: 5, q: "Who said that all new buildings must have a garden on their roof?", keywords: ["government", "tokyo city"], model: "The Tokyo city government.", hint: "Check the start of Paragraph 4 (In 2001...)." },
+            { id: 6, q: "How does Yoko Mori use the roof garden?", keywords: ["lunch", "eat", "sit"], model: "She often goes up there to sit and eat her lunch.", hint: "Read Yoko Mori's quote in Paragraph 5." }
+        ];
+
+        function renderDetail() {
+            const grid = document.getElementById('detailQuestions');
+            grid.innerHTML = '';
+            detailData.forEach(item => {
+                const card = document.createElement('div');
+                card.id = `detailCard-${item.id}`;
+                card.className = 'p-4 rounded-2xl bg-orange-50/60 border border-orange-200 space-y-2 transition';
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2">
+                        <label class="font-bold text-slate-800 text-sm">${item.id}. ${item.q}</label>
+                        <button onclick="showToast('${item.hint}', '💡')" class="text-xs px-2 py-0.5 bg-amber-200 hover:bg-amber-300 text-amber-900 rounded-lg font-bold shrink-0">Hint</button>
+                    </div>
+                    <div class="flex gap-2">
+                        <input id="detailInput-${item.id}" onkeydown="if(event.key==='Enter') checkSingleDetail(${item.id})" type="text" placeholder="Type short answer..." class="w-full px-3.5 py-2 rounded-xl border-2 border-orange-200 focus:border-orange-500 bg-white text-sm outline-none" />
+                        <button onclick="checkSingleDetail(${item.id})" class="px-3.5 py-2 bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs rounded-xl shadow-sm shrink-0 transition">
+                            Check
+                        </button>
+                    </div>
+                    <div id="detailStatus-${item.id}" class="text-xs font-bold"></div>
+                    <div id="detailModel-${item.id}" class="hidden text-xs font-semibold text-emerald-700 bg-emerald-100/80 px-2.5 py-1 rounded-lg">
+                        Model Answer: ${item.model}
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        const detailSolved = {};
+        function checkSingleDetail(id) {
+            const item = detailData.find(q => q.id === id);
+            const inp = document.getElementById(`detailInput-${id}`);
+            const status = document.getElementById(`detailStatus-${id}`);
+            const modelBox = document.getElementById(`detailModel-${id}`);
+            const card = document.getElementById(`detailCard-${id}`);
+            const val = inp.value.trim().toLowerCase();
+
+            if (!val) {
+                showToast("Please type an answer first!", "✍️");
+                return;
+            }
+
+            const isMatch = item.keywords.some(kw => val.includes(kw));
+            modelBox.classList.remove('hidden');
+
+            if (isMatch) {
+                playTone('correct');
+                detailSolved[id] = true;
+                inp.className = 'w-full px-3.5 py-2 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-sm outline-none font-semibold text-emerald-900';
+                card.className = 'p-4 rounded-2xl bg-emerald-50/70 border-2 border-emerald-300 space-y-2 transition';
+                status.innerHTML = `<span class="text-emerald-600">✅ Great answer!</span>`;
+                showToast(`Question ${id} Verified!`, "✅");
+            } else {
+                playTone('wrong');
+                detailSolved[id] = false;
+                inp.className = 'w-full px-3.5 py-2 rounded-xl border-2 border-rose-400 bg-rose-50 text-sm outline-none text-rose-900';
+                card.className = 'p-4 rounded-2xl bg-rose-50/70 border-2 border-rose-300 space-y-2 transition';
+                status.innerHTML = `<span class="text-rose-600">❌ Not quite—compare with the Model Answer below and try again!</span>`;
+            }
+
+            const solvedCount = Object.values(detailSolved).filter(Boolean).length;
+            scores.detail = Math.round((solvedCount / 6) * 50);
+            updateTotalScore();
+        }
+
+        function checkDetailAnswers() {
+            let correct = 0;
+            detailData.forEach(item => {
+                const inp = document.getElementById(`detailInput-${item.id}`);
+                const modelBox = document.getElementById(`detailModel-${item.id}`);
+                const val = inp.value.trim().toLowerCase();
+                const isMatch = item.keywords.some(kw => val.includes(kw));
+                modelBox.classList.remove('hidden');
+                if (isMatch) {
+                    correct++;
+                    inp.classList.remove('border-orange-200', 'border-rose-400');
+                    inp.classList.add('border-emerald-500', 'bg-emerald-50');
+                } else {
+                    inp.classList.remove('border-orange-200', 'border-emerald-500');
+                    inp.classList.add('border-rose-400', 'bg-rose-50');
+                }
+            });
+            const fb = document.getElementById('detailFeedback');
+            if (correct === 6) {
+                playTone('correct');
+                scores.detail = 50;
+                updateTotalScore();
+                fb.innerHTML = `<span class="text-emerald-600">🏆 Incredible! All 6 details captured accurately! (+50 XP)</span>`;
+            } else {
+                playTone('wrong');
+                scores.detail = Math.round((correct / 6) * 50);
+                updateTotalScore();
+                fb.innerHTML = `<span class="text-amber-700">You got ${correct}/6 key details! Compare your answers with the green Model Answers above.</span>`;
+            }
+        }
+
+        // ==================== SECTION 4: WRITING STUDIO ====================
+        const targetWordsList = ["concrete", "absorb", "heat", "environment", "unusual", "roof", "pollution", "cooler"];
+        function initTargetBadges() {
+            const container = document.getElementById('targetVocabBadges');
+            container.innerHTML = targetWordsList.map(w =>
+                `<span id="tv-${w}" class="px-2.5 py-1 rounded-lg bg-white border border-sky-200 text-sky-800 text-xs font-bold transition">${w}</span>`
+            ).join('');
+        }
+
+        function insertStarter(phrase) {
+            playTone('click');
+            const area = document.getElementById('writingArea');
+            const spacer = area.value.length > 0 && !area.value.endsWith(' ') ? ' ' : '';
+            area.value += spacer + phrase;
+            area.focus();
+            analyzeWriting();
+        }
+
+        function analyzeWriting() {
+            const text = document.getElementById('writingArea').value.trim();
+            const words = text ? text.split(/\s+/).filter(Boolean) : [];
+            const counter = document.getElementById('wordCounter');
+            counter.textContent = `${words.length} / 60 words`;
+            counter.className = words.length >= 60
+                ? 'text-xl font-display font-bold text-emerald-600'
+                : 'text-xl font-display font-bold text-teal-900';
+
+            const lower = text.toLowerCase();
+            targetWordsList.forEach(w => {
+                const badge = document.getElementById(`tv-${w}`);
+                if (lower.includes(w)) {
+                    badge.className = 'px-2.5 py-1 rounded-lg bg-emerald-500 border border-emerald-600 text-white text-xs font-bold shadow-sm';
+                } else {
+                    badge.className = 'px-2.5 py-1 rounded-lg bg-white border border-sky-200 text-sky-800 text-xs font-bold';
+                }
+            });
+        }
+
+        function loadSampleParagraph() {
+            playTone('click');
+            document.getElementById('writingArea').value =
+                "In my opinion, building roof gardens in our city is a wonderful idea because they solve many urban problems. First of all, concrete buildings absorb a lot of heat from the sun, whereas plants keep the roof much cooler. Furthermore, green spaces help fight air pollution and create a healthier environment for everyone. For example, just like the Atago Building in Tokyo, students and workers can relax and eat lunch surrounded by flowers and trees. In conclusion, roof gardens can transform hot concrete areas into peaceful, eco-friendly spaces.";
+            analyzeWriting();
+            showToast("Sample Grade 10 model paragraph loaded!", "📖");
+        }
+
+        function copyWriting() {
+            const area = document.getElementById('writingArea');
+            area.select();
+            document.execCommand('copy');
+            showToast("Paragraph copied to clipboard!", "📋");
+        }
+
+        function evaluateWriting() {
+            const text = document.getElementById('writingArea').value.trim();
+            const words = text ? text.split(/\s+/).filter(Boolean) : [];
+            const lower = text.toLowerCase();
+            const usedTargets = targetWordsList.filter(w => lower.includes(w));
+            const hasConnectors = ["first", "furthermore", "because", "for example", "in conclusion", "however", "also"].some(c => lower.includes(c));
+
+            const box = document.getElementById('writingEvaluationBox');
+            const details = document.getElementById('writingFeedbackDetails');
+            box.classList.remove('hidden');
+
+            if (words.length < 20) {
+                playTone('wrong');
+                details.innerHTML = `<p class="text-rose-700 font-semibold">⚠️ Your paragraph is quite short (${words.length} words). Try expanding your ideas to at least 60 words using the sentence starters on the left!</p>`;
+                return;
+            }
+
+            playTone('correct');
+            details.innerHTML = `
+                <p>📏 <strong>Length Check:</strong> You wrote <strong>${words.length} words</strong> ${words.length >= 60 ? '✅ (Meets Grade 10 target!)' : '⚡ (Aim for 60+ words for full detail)'}.</p>
+                <p>📚 <strong>Unit Vocabulary Used (${usedTargets.length}):</strong> ${usedTargets.length > 0 ? usedTargets.map(w => `<span class="px-2 py-0.5 bg-emerald-200 text-emerald-900 rounded font-bold text-xs">${w}</span>`).join(' ') : 'Try adding words like <em>concrete, heat, absorb, environment</em>.'}</p>
+                <p>🔗 <strong>Cohesion & Linking Words:</strong> ${hasConnectors ? '✅ Great use of transition signals to connect your ideas smoothly!' : '💡 Tip: Add transition words like <em>First of all, Furthermore, For example, In conclusion</em>.'}</p>
+            `;
+            showToast("Writing evaluated! Great effort!", "✍️");
+        }
+
+        // ==================== SECTION 5: ECO-ROOFTOP MINI-GAME ====================
+        const gameQuestions = [
+            { q: "Why is Tokyo up to 5°C hotter than the surrounding countryside?", options: ["Because concrete absorbs heat from the sun", "Because there are too many parks", "Because it never rains in Tokyo", "Because of underground trains"], correct: 0 },
+            { q: "What did the Tokyo city government decide in 2001?", options: ["All buildings must be painted white", "All new buildings must have a roof garden", "Cars are banned from Tokyo", "No new buildings can be built"], correct: 1 },
+            { q: "Which word means 'the top part that covers a house or building'?", options: ["Concrete", "Area", "Roof", "Square"], correct: 2 },
+            { q: "What plants are growing on the roof of the Atago Building?", options: ["Bamboo and cactus", "Flowers, grass and small trees", "Only vegetables", "Apple and orange trees"], correct: 1 },
+            { q: "Which word means 'to take in' (like roots taking in water or concrete taking in heat)?", options: ["Absorb", "Burn", "Measure", "Cover"], correct: 0 },
+            { q: "Besides cooling the city, what else do roof garden plants help fight?", options: ["Traffic jams", "Air pollution", "Noise from airplanes", "Heavy snow"], correct: 1 },
+            { q: "How does Yoko Mori use the Atago Building's roof garden?", options: ["She plays tennis there", "She grows vegetables to sell", "She sits there to eat her lunch", "She sleeps there every night"], correct: 2 },
+            { q: "Complete: 'This room is 12 ______ metres (4m long × 3m wide).'", options: ["unusual", "degrees", "concrete", "square"], correct: 3 }
+        ];
+
+        let gameIndex = 0;
+        let greenRoofs = 0;
+        let streak = 0;
+        let gameActive = false;
+
+        function startGame() {
+            playTone('click');
+            gameIndex = 0;
+            greenRoofs = 0;
+            streak = 0;
+            gameActive = true;
+            document.getElementById('gameOverlay').classList.add('hidden');
+            document.getElementById('gameQuestionArea').classList.remove('hidden');
+            updateGameHUD();
+            loadGameQuestion();
+            drawSkyline();
+        }
+
+        function updateGameHUD() {
+            const temp = 38 - greenRoofs;
+            document.getElementById('cityTempDisplay').textContent = `${temp}°C ${temp <= 31 ? '❄️' : '🔥'}`;
+            document.getElementById('greenRoofCount').textContent = `${greenRoofs} / 8 🌿`;
+            document.getElementById('gameStreakBadge').textContent = `🔥 Streak: ${streak}`;
+        }
+
+        function loadGameQuestion() {
+            const item = gameQuestions[gameIndex];
+            document.getElementById('gameQBadge').textContent = `Building ${gameIndex + 1} of 8`;
+            document.getElementById('gameQuestionText').textContent = item.q;
+            const grid = document.getElementById('gameOptionsGrid');
+            grid.innerHTML = '';
+            item.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'p-4 rounded-2xl bg-white hover:bg-purple-100 border-2 border-purple-200 hover:border-purple-500 text-left font-bold text-slate-800 transition shadow-sm';
+                btn.textContent = opt;
+                btn.onclick = () => handleGameAnswer(idx, btn);
+                grid.appendChild(btn);
+            });
+        }
+
+        function handleGameAnswer(idx, btnEl) {
+            if (!gameActive) return;
+            const item = gameQuestions[gameIndex];
+            const allBtns = document.querySelectorAll('#gameOptionsGrid button');
+            allBtns.forEach(b => b.disabled = true);
+
+            if (idx === item.correct) {
+                playTone('correct');
+                btnEl.classList.replace('bg-white', 'bg-emerald-500');
+                btnEl.classList.replace('border-purple-200', 'border-emerald-600');
+                btnEl.classList.add('text-white');
+                greenRoofs++;
+                streak++;
+                showToast("Roof Garden Planted! City cooled by -1°C!", "🌱");
+            } else {
+                playTone('wrong');
+                btnEl.classList.replace('bg-white', 'bg-rose-500');
+                btnEl.classList.replace('border-purple-200', 'border-rose-600');
+                btnEl.classList.add('text-white');
+                allBtns[item.correct].classList.replace('bg-white', 'bg-emerald-100');
+                allBtns[item.correct].classList.replace('border-purple-200', 'border-emerald-500');
+                streak = 0;
+                showToast("Oops! Concrete stayed hot on this roof.", "☀️");
+            }
+
+            updateGameHUD();
+            drawSkyline();
+
+            setTimeout(() => {
+                gameIndex++;
+                if (gameIndex < gameQuestions.length) {
+                    loadGameQuestion();
+                } else {
+                    finishGame();
+                }
+            }, 1150);
+        }
+
+        function finishGame() {
+            gameActive = false;
+            document.getElementById('gameQuestionArea').classList.add('hidden');
+            const overlay = document.getElementById('gameOverlay');
+            overlay.classList.remove('hidden');
+            document.getElementById('gameOverlayTitle').textContent =
+                greenRoofs >= 6 ? `🎉 Tokyo Cooled Down! (${greenRoofs}/8 Gardens)` : `🌤️ Mission Complete (${greenRoofs}/8 Gardens)`;
+            document.getElementById('gameOverlayDesc').textContent =
+                `You planted ${greenRoofs} lush roof gardens and lowered Tokyo's temperature to ${38 - greenRoofs}°C! Want to play again for a perfect 8/8 green skyline?`;
+            overlay.querySelector('button').textContent = '🔄 Play Again';
+        }
+
+        // Canvas Skyline Renderer
+        function resizeCanvas() {
+            const canvas = document.getElementById('skylineCanvas');
+            if (!canvas) return;
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+        }
+
+        function drawSkyline() {
+            const canvas = document.getElementById('skylineCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+
+            // Sky gradient shifts from warm orange-blue to crisp cool sky blue as greenRoofs increases
+            const ratio = greenRoofs / 8;
+            const skyGrad = ctx.createLinearGradient(0, 0, 0, h);
+            skyGrad.addColorStop(0, ratio > 0.5 ? '#0284c7' : '#f97316');
+            skyGrad.addColorStop(1, ratio > 0.5 ? '#bae6fd' : '#fef08a');
+            ctx.fillStyle = skyGrad;
+            ctx.fillRect(0, 0, w, h);
+
+            // Sun
+            ctx.beginPath();
+            ctx.arc(w - 60, 48, 26, 0, Math.PI * 2);
+            ctx.fillStyle = ratio > 0.5 ? '#fde047' : '#ef4444';
+            ctx.fill();
+
+            // Mt. Fuji silhouette in background
+            ctx.beginPath();
+            ctx.moveTo(w * 0.3, h);
+            ctx.lineTo(w * 0.5, h * 0.28);
+            ctx.lineTo(w * 0.7, h);
+            ctx.closePath();
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+            ctx.fill();
+
+            // Draw 8 Buildings
+            const count = 8;
+            const gap = w * 0.025;
+            const bWidth = (w - gap * (count + 1)) / count;
+            const heights = [0.62, 0.78, 0.55, 0.85, 0.68, 0.74, 0.58, 0.80];
+
+            for (let i = 0; i < count; i++) {
+                const bx = gap + i * (bWidth + gap);
+                const bh = h * heights[i];
+                const by = h - bh;
+
+                // Building body
+                ctx.fillStyle = i < greenRoofs ? '#475569' : '#64748b';
+                ctx.fillRect(bx, by, bWidth, bh);
+
+                // Windows
+                ctx.fillStyle = '#fef08a';
+                const cols = 3;
+                const rows = Math.floor(bh / 22);
+                const winW = bWidth / 6;
+                for (let r = 1; r < rows; r++) {
+                    for (let c = 0; c < cols; c++) {
+                        ctx.fillRect(bx + winW * (c * 1.8 + 0.6), by + r * 20, winW, 10);
+                    }
+                }
+
+                // Roof Garden if unlocked!
+                if (i < greenRoofs) {
+                    // Lush green grass cap
+                    ctx.fillStyle = '#10b981';
+                    ctx.fillRect(bx - 3, by - 10, bWidth + 6, 12);
+
+                    // Little trees & flowers
+                    ctx.fillStyle = '#047857';
+                    ctx.beginPath();
+                    ctx.arc(bx + bWidth * 0.3, by - 16, 10, 0, Math.PI * 2);
+                    ctx.arc(bx + bWidth * 0.7, by - 14, 8, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Colorful flower dots
+                    ctx.fillStyle = '#f43f5e';
+                    ctx.beginPath();
+                    ctx.arc(bx + bWidth * 0.5, by - 11, 3.5, 0, Math.PI * 2);
+                    ctx.fill();
+                } else {
+                    // Hot concrete roof indicator
+                    ctx.fillStyle = '#ef4444';
+                    ctx.fillRect(bx, by - 4, bWidth, 4);
+                }
+            }
+        }
+
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            drawSkyline();
+        });
+
+        // Initialize all sections on load
+        window.onload = function () {
+            renderVocabA();
+            renderVocabB();
+            renderPurpose();
+            renderHeadings();
+            renderTF();
+            renderDetail();
+            initTargetBadges();
+            resizeCanvas();
+            drawSkyline();
+        };
+    </script>
+</body>
+</html>
