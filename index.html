@@ -274,6 +274,10 @@
             class="proj-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-[#2C3539] text-white dark:bg-white dark:text-gray-900 shadow-sm">
             All
           </button>
+          <button onclick="setProjectFilter('Grammar')" data-proj-filter="Grammar"
+            class="proj-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300">
+            Grammar
+          </button>
           <button onclick="setProjectFilter('Reading')" data-proj-filter="Reading"
             class="proj-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300">
             Reading
@@ -281,10 +285,6 @@
           <button onclick="setProjectFilter('Vocabulary')" data-proj-filter="Vocabulary"
             class="proj-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300">
             Vocabulary
-          </button>
-          <button onclick="setProjectFilter('Grammar')" data-proj-filter="Grammar"
-            class="proj-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300">
-            Grammar
           </button>
         </div>
 
@@ -886,7 +886,7 @@
             <input value="${esc(p.link)}" onchange="siteData.projects[${idx}].link=this.value" placeholder="External Link URL (Optional)" class="w-full p-1.5 rounded border text-xs dark:bg-gray-900 dark:border-gray-700">
             <div class="flex flex-wrap items-center gap-2.5 pt-1">
               <span class="text-xs font-semibold text-gray-500">Category Tags:</span>
-              ${['Reading', 'Vocabulary', 'Grammar'].map(tag => `
+              ${['Grammar', 'Reading', 'Vocabulary'].map(tag => `
                 <label class="inline-flex items-center gap-1.5 text-xs cursor-pointer select-none bg-gray-50 dark:bg-gray-900 px-2.5 py-1 rounded-full border border-gray-200 dark:border-gray-700">
                   <input type="checkbox" ${((siteData.projects[idx] && siteData.projects[idx].tags) || []).includes(tag) ? 'checked' : ''} onchange="toggleProjectTag(${idx}, '${tag}', this.checked)" class="accent-[#FF85A2] rounded">
                   <span>${tag}</span>
