@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What are you watching right now? - Vocabulary Game</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #ecfdf5 0%, #e0f2fe 100%);
+        }
+
+        /* Input validation states */
+        .correct {
+            background-color: #dcfce7 !important;
+            border-color: #22c55e !important;
+            color: #15803d !important;
+        }
+
+        .incorrect {
+            background-color: #fee2e2 !important;
+            border-color: #ef4444 !important;
+            color: #b91c1c !important;
+            animation: shake 0.35s ease-in-out;
+        }
+
+        .revealed {
+            background-color: #fef3c7 !important;
+            border-color: #f59e0b !important;
+            color: #b45309 !important;
+        }
+
+        .input-box {
+            transition: all 0.2s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-4px); }
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-pop {
+            animation: popIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-3 sm:p-6">
+
+    <!-- Main Worksheet Card -->
+    <div class="max-w-3xl w-full bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200">
+        
+        <!-- Top Credit Banner -->
+        <div class="bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-medium">
+            <div class="flex items-center space-x-2">
+                <svg class="w-4 h-4 text-emerald-200 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                </svg>
+                <span class="tracking-wide font-semibold">Designed by Miss Sasirus Rukchart (T. Nana)</span>
+            </div>
+            <span class="bg-white/20 px-2.5 py-0.5 rounded-full text-xs">English Vocabulary Practice</span>
+        </div>
+
+        <!-- Header -->
+        <div class="bg-slate-800 text-white p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-start sm:items-center space-x-4">
+                <div class="bg-slate-700/80 p-3 rounded-xl border border-slate-600 shrink-0">
+                    <svg class="w-8 h-8 sm:w-10 sm:h-10 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white">What are you watching right now?</h1>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-1">Complete the comments with the types of movie, show or game.</p>
+                </div>
+            </div>
+
+            <!-- Sound Toggle Button -->
+            <button id="sound-toggle" onclick="toggleSound()" title="Toggle Sound Effects" class="self-end sm:self-center flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-200 text-xs font-medium transition-colors border border-slate-600">
+                <span id="sound-icon">🔊</span>
+                <span id="sound-label">Sound On</span>
+            </button>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full bg-slate-200 h-2">
+            <div id="progress-bar" class="bg-emerald-500 h-2 transition-all duration-500 ease-out" style="width: 0%"></div>
+        </div>
+
+        <!-- Quiz Container -->
+        <div class="p-4 sm:p-7 space-y-5 bg-slate-50/50" id="quiz-container">
+            
+            <!-- Question 1 -->
+            <div class="question-block bg-white p-4 sm:p-5 rounded-xl border border-slate-200/80 shadow-sm hover:border-slate-300 transition-colors">
+                <div class="flex items-center space-x-2.5 mb-2">
+                    <span class="w-7 h-7 rounded-full bg-pink-100 text-pink-700 font-bold text-xs flex items-center justify-center">M</span>
+                    <span class="font-bold text-slate-900 text-sm">Megan</span>
+                    <span class="text-xs text-slate-400">• 2 mins ago</span>
+                </div>
+                <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                    There's a great <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-100 text-slate-700 font-bold text-xs">1</span> 
+                    <input type="text" id="q1" class="input-box border-b-2 border-slate-400 focus:border-blue-600 bg-slate-50 focus:bg-white rounded-t px-2 py-0.5 outline-none w-36 sm:w-40 text-center text-blue-600 font-semibold mx-1" placeholder="d____ s____" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    on Channel 7. It's all about a large school in Manhattan where the students decide to change the rules.
+                </p>
+                <p id="fb-q1" class="text-sm mt-2 hidden font-medium"></p>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="question-block bg-white p-4 sm:p-5 rounded-xl border border-slate-200/80 shadow-sm hover:border-slate-300 transition-colors">
+                <div class="flex items-center space-x-2.5 mb-2">
+                    <span class="w-7 h-7 rounded-full bg-purple-100 text-purple-700 font-bold text-xs flex items-center justify-center">J</span>
+                    <span class="font-bold text-slate-900 text-sm">Jenna</span>
+                    <span class="text-xs text-slate-400">• 5 mins ago</span>
+                </div>
+                <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                    Cool! We watch a lot of <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-100 text-slate-700 font-bold text-xs">2</span> 
+                    <input type="text" id="q2" class="input-box border-b-2 border-slate-400 focus:border-blue-600 bg-slate-50 focus:bg-white rounded-t px-2 py-0.5 outline-none w-28 sm:w-32 text-center text-blue-600 font-semibold mx-1" placeholder="t____" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    because they're exciting and you never know what's going to happen until the end.
+                </p>
+                <p id="fb-q2" class="text-sm mt-2 hidden font-medium"></p>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="question-block bg-white p-4 sm:p-5 rounded-xl border border-slate-200/80 shadow-sm hover:border-slate-300 transition-colors">
+                <div class="flex items-center space-x-2.5 mb-2">
+                    <span class="w-7 h-7 rounded-full bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center">P</span>
+                    <span class="font-bold text-slate-900 text-sm">Paddy</span>
+                    <span class="text-xs text-slate-400">• 8 mins ago</span>
+                </div>
+                <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                    I'm watching The Avengers right now. It's a series of <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-100 text-slate-700 font-bold text-xs">3</span> 
+                    <input type="text" id="q3" class="input-box border-b-2 border-slate-400 focus:border-blue-600 bg-slate-50 focus:bg-white rounded-t px-2 py-0.5 outline-none w-40 sm:w-44 text-center text-blue-600 font-semibold mx-1" placeholder="s____ m____" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    about a group of friends (Iron Man™, the Hulk™, Captain America™) who save the world.
+                </p>
+                <p id="fb-q3" class="text-sm mt-2 hidden font-medium"></p>
+            </div>
+
+            <!-- Question 4 -->
+            <div class="question-block bg-white p-4 sm:p-5 rounded-xl border border-slate-200/80 shadow-sm hover:border-slate-300 transition-colors">
+                <div class="flex items-center space-x-2.5 mb-2">
+                    <span class="w-7 h-7 rounded-full bg-red-100 text-red-700 font-bold text-xs flex items-center justify-center">J</span>
+                    <span class="font-bold text-slate-900 text-sm">Jules</span>
+                    <span class="text-xs text-slate-400">• 12 mins ago</span>
+                </div>
+                <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                    Nice one Paddy! I love scary movies, so when I'm free, I watch <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-100 text-slate-700 font-bold text-xs">4</span> 
+                    <input type="text" id="q4" class="input-box border-b-2 border-slate-400 focus:border-blue-600 bg-slate-50 focus:bg-white rounded-t px-2 py-0.5 outline-none w-36 sm:w-40 text-center text-blue-600 font-semibold mx-1" placeholder="h____ m____" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">.
+                </p>
+                <p id="fb-q4" class="text-sm mt-2 hidden font-medium"></p>
+            </div>
+
+            <!-- Question 5 & 6 -->
+            <div class="question-block bg-white p-4 sm:p-5 rounded-xl border border-slate-200/80 shadow-sm hover:border-slate-300 transition-colors">
+                <div class="flex items-center space-x-2.5 mb-2">
+                    <span class="w-7 h-7 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs flex items-center justify-center">C</span>
+                    <span class="font-bold text-slate-900 text-sm">Chris</span>
+                    <span class="text-xs text-slate-400">• 15 mins ago</span>
+                </div>
+                <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                    My friends and I prefer playing games. There's a new <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-100 text-slate-700 font-bold text-xs">5</span> 
+                    <input type="text" id="q5" class="input-box border-b-2 border-slate-400 focus:border-blue-600 bg-slate-50 focus:bg-white rounded-t px-2 py-0.5 outline-none w-36 sm:w-40 text-center text-blue-600 font-semibold mx-1" placeholder="a____ g____" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    where you need to save a city from disaster. Right now, we're playing a <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-100 text-slate-700 font-bold text-xs">6</span>
+                    <input type="text" id="q6" class="input-box border-b-2 border-slate-400 focus:border-blue-600 bg-slate-50 focus:bg-white rounded-t px-2 py-0.5 outline-none w-36 sm:w-40 text-center text-blue-600 font-semibold mx-1" placeholder="s____ g____" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    together - we have to catch some more snakes before we can go to the next level.
+                </p>
+                <p id="fb-q5" class="text-sm mt-2 hidden font-medium"></p>
+                <p id="fb-q6" class="text-sm mt-1 hidden font-medium"></p>
+            </div>
+
+            <!-- Question 7 -->
+            <div class="question-block bg-white p-4 sm:p-5 rounded-xl border border-slate-200/80 shadow-sm hover:border-slate-300 transition-colors">
+                <div class="flex items-center space-x-2.5 mb-2">
+                    <span class="w-7 h-7 rounded-full bg-amber-100 text-amber-700 font-bold text-xs flex items-center justify-center">Z</span>
+                    <span class="font-bold text-slate-900 text-sm">Zoë</span>
+                    <span class="text-xs text-slate-400">• 19 mins ago</span>
+                </div>
+                <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                    I agree Chris! Games are exciting, but watching my favorite football team on a <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-100 text-slate-700 font-bold text-xs">7</span> 
+                    <input type="text" id="q7" class="input-box border-b-2 border-slate-400 focus:border-blue-600 bg-slate-50 focus:bg-white rounded-t px-2 py-0.5 outline-none w-36 sm:w-40 text-center text-blue-600 font-semibold mx-1" placeholder="s____ s____" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    is cool too!
+                </p>
+                <p id="fb-q7" class="text-sm mt-2 hidden font-medium"></p>
+            </div>
+
+            <!-- Question 8 -->
+            <div class="question-block bg-white p-4 sm:p-5 rounded-xl border border-slate-200/80 shadow-sm hover:border-slate-300 transition-colors">
+                <div class="flex items-center space-x-2.5 mb-2">
+                    <span class="w-7 h-7 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center">E</span>
+                    <span class="font-bold text-slate-900 text-sm">Ellie</span>
+                    <span class="text-xs text-slate-400">• 23 mins ago</span>
+                </div>
+                <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                    Do any of you guys watch <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-100 text-slate-700 font-bold text-xs">8</span> 
+                    <input type="text" id="q8" class="input-box border-b-2 border-slate-400 focus:border-blue-600 bg-slate-50 focus:bg-white rounded-t px-2 py-0.5 outline-none w-36 sm:w-40 text-center text-blue-600 font-semibold mx-1" placeholder="t____ s____" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">? The final of Star of the Show is on tonight and I'm sure that dance group are going to win.
+                </p>
+                <p id="fb-q8" class="text-sm mt-2 hidden font-medium"></p>
+            </div>
+
+            <!-- Question 9 -->
+            <div class="question-block bg-white p-4 sm:p-5 rounded-xl border border-slate-200/80 shadow-sm hover:border-slate-300 transition-colors">
+                <div class="flex items-center space-x-2.5 mb-2">
+                    <span class="w-7 h-7 rounded-full bg-cyan-100 text-cyan-700 font-bold text-xs flex items-center justify-center">T</span>
+                    <span class="font-bold text-slate-900 text-sm">Tom</span>
+                    <span class="text-xs text-slate-400">• 27 mins ago</span>
+                </div>
+                <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                    I just watched a mind-blowing <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-100 text-slate-700 font-bold text-xs">9</span> 
+                    <input type="text" id="q9" class="input-box border-b-2 border-slate-400 focus:border-blue-600 bg-slate-50 focus:bg-white rounded-t px-2 py-0.5 outline-none w-48 sm:w-52 text-center text-blue-600 font-semibold mx-1" placeholder="s____-f____ m____" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    about astronauts discovering a new galaxy. The special effects were amazing!
+                </p>
+                <p id="fb-q9" class="text-sm mt-2 hidden font-medium"></p>
+            </div>
+
+            <!-- Question 10 -->
+            <div class="question-block bg-white p-4 sm:p-5 rounded-xl border border-slate-200/80 shadow-sm hover:border-slate-300 transition-colors">
+                <div class="flex items-center space-x-2.5 mb-2">
+                    <span class="w-7 h-7 rounded-full bg-rose-100 text-rose-700 font-bold text-xs flex items-center justify-center">S</span>
+                    <span class="font-bold text-slate-900 text-sm">Sarah</span>
+                    <span class="text-xs text-slate-400">• 31 mins ago</span>
+                </div>
+                <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                    My sister always makes me watch a <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-100 text-slate-700 font-bold text-xs">10</span> 
+                    <input type="text" id="q10" class="input-box border-b-2 border-slate-400 focus:border-blue-600 bg-slate-50 focus:bg-white rounded-t px-2 py-0.5 outline-none w-40 sm:w-44 text-center text-blue-600 font-semibold mx-1" placeholder="r____ m____" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    on Valentine's Day. It's always about two people falling in love against all odds.
+                </p>
+                <p id="fb-q10" class="text-sm mt-2 hidden font-medium"></p>
+            </div>
+
+            <!-- Question 11 -->
+            <div class="question-block bg-white p-4 sm:p-5 rounded-xl border border-slate-200/80 shadow-sm hover:border-slate-300 transition-colors">
+                <div class="flex items-center space-x-2.5 mb-2">
+                    <span class="w-7 h-7 rounded-full bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center">M</span>
+                    <span class="font-bold text-slate-900 text-sm">Mike</span>
+                    <span class="text-xs text-slate-400">• 35 mins ago</span>
+                </div>
+                <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                    Even though I'm in high school, I still love waking up early on Saturdays to watch <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-100 text-slate-700 font-bold text-xs">11</span> 
+                    <input type="text" id="q11" class="input-box border-b-2 border-slate-400 focus:border-blue-600 bg-slate-50 focus:bg-white rounded-t px-2 py-0.5 outline-none w-32 sm:w-36 text-center text-blue-600 font-semibold mx-1" placeholder="c____" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">. The animated characters always make me laugh.
+                </p>
+                <p id="fb-q11" class="text-sm mt-2 hidden font-medium"></p>
+            </div>
+
+            <!-- Question 12 -->
+            <div class="question-block bg-white p-4 sm:p-5 rounded-xl border border-slate-200/80 shadow-sm hover:border-slate-300 transition-colors">
+                <div class="flex items-center space-x-2.5 mb-2">
+                    <span class="w-7 h-7 rounded-full bg-teal-100 text-teal-700 font-bold text-xs flex items-center justify-center">A</span>
+                    <span class="font-bold text-slate-900 text-sm">Alex</span>
+                    <span class="text-xs text-slate-400">• 40 mins ago</span>
+                </div>
+                <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                    I'm playing a complex <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-100 text-slate-700 font-bold text-xs">12</span> 
+                    <input type="text" id="q12" class="input-box border-b-2 border-slate-400 focus:border-blue-600 bg-slate-50 focus:bg-white rounded-t px-2 py-0.5 outline-none w-40 sm:w-44 text-center text-blue-600 font-semibold mx-1" placeholder="s____ g____" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    on my PC. You have to plan ahead and build your army carefully to defeat the enemy.
+                </p>
+                <p id="fb-q12" class="text-sm mt-2 hidden font-medium"></p>
+            </div>
+
+            <!-- Question 13 -->
+            <div class="question-block bg-white p-4 sm:p-5 rounded-xl border border-slate-200/80 shadow-sm hover:border-slate-300 transition-colors">
+                <div class="flex items-center space-x-2.5 mb-2">
+                    <span class="w-7 h-7 rounded-full bg-lime-100 text-lime-700 font-bold text-xs flex items-center justify-center">L</span>
+                    <span class="font-bold text-slate-900 text-sm">Lisa</span>
+                    <span class="text-xs text-slate-400">• 44 mins ago</span>
+                </div>
+                <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                    I get so hungry when I watch that <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-100 text-slate-700 font-bold text-xs">13</span> 
+                    <input type="text" id="q13" class="input-box border-b-2 border-slate-400 focus:border-blue-600 bg-slate-50 focus:bg-white rounded-t px-2 py-0.5 outline-none w-36 sm:w-40 text-center text-blue-600 font-semibold mx-1" placeholder="c____ s____" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">! The chefs compete to make the most delicious desserts in just one hour.
+                </p>
+                <p id="fb-q13" class="text-sm mt-2 hidden font-medium"></p>
+            </div>
+
+            <!-- Question 14 -->
+            <div class="question-block bg-white p-4 sm:p-5 rounded-xl border border-slate-200/80 shadow-sm hover:border-slate-300 transition-colors">
+                <div class="flex items-center space-x-2.5 mb-2">
+                    <span class="w-7 h-7 rounded-full bg-violet-100 text-violet-700 font-bold text-xs flex items-center justify-center">B</span>
+                    <span class="font-bold text-slate-900 text-sm">Ben</span>
+                    <span class="text-xs text-slate-400">• 48 mins ago</span>
+                </div>
+                <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                    In this new <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-100 text-slate-700 font-bold text-xs">14</span> 
+                    <input type="text" id="q14" class="input-box border-b-2 border-slate-400 focus:border-blue-600 bg-slate-50 focus:bg-white rounded-t px-2 py-0.5 outline-none w-48 sm:w-52 text-center text-blue-600 font-semibold mx-1" placeholder="r____-p____ g____" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">, I get to be a wizard exploring a magical kingdom. I can level up my character and learn new spells.
+                </p>
+                <p id="fb-q14" class="text-sm mt-2 hidden font-medium"></p>
+            </div>
+
+            <!-- Question 15 -->
+            <div class="question-block bg-white p-4 sm:p-5 rounded-xl border border-slate-200/80 shadow-sm hover:border-slate-300 transition-colors">
+                <div class="flex items-center space-x-2.5 mb-2">
+                    <span class="w-7 h-7 rounded-full bg-fuchsia-100 text-fuchsia-700 font-bold text-xs flex items-center justify-center">N</span>
+                    <span class="font-bold text-slate-900 text-sm">Nina</span>
+                    <span class="text-xs text-slate-400">• 52 mins ago</span>
+                </div>
+                <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                    After a long day at school, I like to relax with a good <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-100 text-slate-700 font-bold text-xs">15</span> 
+                    <input type="text" id="q15" class="input-box border-b-2 border-slate-400 focus:border-blue-600 bg-slate-50 focus:bg-white rounded-t px-2 py-0.5 outline-none w-36 sm:w-40 text-center text-blue-600 font-semibold mx-1" placeholder="c____ s____" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">. It's full of jokes and hilarious situations.
+                </p>
+                <p id="fb-q15" class="text-sm mt-2 hidden font-medium"></p>
+            </div>
+
+            <!-- Question 16 -->
+            <div class="question-block bg-white p-4 sm:p-5 rounded-xl border border-slate-200/80 shadow-sm hover:border-slate-300 transition-colors">
+                <div class="flex items-center space-x-2.5 mb-2">
+                    <span class="w-7 h-7 rounded-full bg-sky-100 text-sky-700 font-bold text-xs flex items-center justify-center">D</span>
+                    <span class="font-bold text-slate-900 text-sm">David</span>
+                    <span class="text-xs text-slate-400">• 56 mins ago</span>
+                </div>
+                <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                    My little brother is addicted to a <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-100 text-slate-700 font-bold text-xs">16</span> 
+                    <input type="text" id="q16" class="input-box border-b-2 border-slate-400 focus:border-blue-600 bg-slate-50 focus:bg-white rounded-t px-2 py-0.5 outline-none w-44 sm:w-48 text-center text-blue-600 font-semibold mx-1" placeholder="c____ g____" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">. He spends hours building huge block cities and rollercoasters.
+                </p>
+                <p id="fb-q16" class="text-sm mt-2 hidden font-medium"></p>
+            </div>
+
+            <!-- Question 17 -->
+            <div class="question-block bg-white p-4 sm:p-5 rounded-xl border border-slate-200/80 shadow-sm hover:border-slate-300 transition-colors">
+                <div class="flex items-center space-x-2.5 mb-2">
+                    <span class="w-7 h-7 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs flex items-center justify-center">E</span>
+                    <span class="font-bold text-slate-900 text-sm">Emma</span>
+                    <span class="text-xs text-slate-400">• 1 hr ago</span>
+                </div>
+                <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                    For my science project, I watched a fascinating <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-100 text-slate-700 font-bold text-xs">17</span> 
+                    <input type="text" id="q17" class="input-box border-b-2 border-slate-400 focus:border-blue-600 bg-slate-50 focus:bg-white rounded-t px-2 py-0.5 outline-none w-36 sm:w-40 text-center text-blue-600 font-semibold mx-1" placeholder="d____" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    about the lives of penguins in Antarctica. It was very educational.
+                </p>
+                <p id="fb-q17" class="text-sm mt-2 hidden font-medium"></p>
+            </div>
+
+            <!-- Question 18 -->
+            <div class="question-block bg-white p-4 sm:p-5 rounded-xl border border-slate-200/80 shadow-sm hover:border-slate-300 transition-colors">
+                <div class="flex items-center space-x-2.5 mb-2">
+                    <span class="w-7 h-7 rounded-full bg-purple-100 text-purple-700 font-bold text-xs flex items-center justify-center">C</span>
+                    <span class="font-bold text-slate-900 text-sm">Chloe</span>
+                    <span class="text-xs text-slate-400">• 1 hr ago</span>
+                </div>
+                <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                    Did you see the <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-100 text-slate-700 font-bold text-xs">18</span> 
+                    <input type="text" id="q18" class="input-box border-b-2 border-slate-400 focus:border-blue-600 bg-slate-50 focus:bg-white rounded-t px-2 py-0.5 outline-none w-36 sm:w-40 text-center text-blue-600 font-semibold mx-1" placeholder="m____ s____" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    last night? All my favorite bands performed their top hits live on stage.
+                </p>
+                <p id="fb-q18" class="text-sm mt-2 hidden font-medium"></p>
+            </div>
+
+            <!-- Question 19 -->
+            <div class="question-block bg-white p-4 sm:p-5 rounded-xl border border-slate-200/80 shadow-sm hover:border-slate-300 transition-colors">
+                <div class="flex items-center space-x-2.5 mb-2">
+                    <span class="w-7 h-7 rounded-full bg-amber-100 text-amber-700 font-bold text-xs flex items-center justify-center">J</span>
+                    <span class="font-bold text-slate-900 text-sm">James</span>
+                    <span class="text-xs text-slate-400">• 1 hr ago</span>
+                </div>
+                <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                    We went to the theater to see a <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-100 text-slate-700 font-bold text-xs">19</span> 
+                    <input type="text" id="q19" class="input-box border-b-2 border-slate-400 focus:border-blue-600 bg-slate-50 focus:bg-white rounded-t px-2 py-0.5 outline-none w-28 sm:w-32 text-center text-blue-600 font-semibold mx-1" placeholder="m____" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">. The actors were singing and dancing the entire time to tell the story!
+                </p>
+                <p id="fb-q19" class="text-sm mt-2 hidden font-medium"></p>
+            </div>
+
+            <!-- Question 20 -->
+            <div class="question-block bg-white p-4 sm:p-5 rounded-xl border border-slate-200/80 shadow-sm hover:border-slate-300 transition-colors">
+                <div class="flex items-center space-x-2.5 mb-2">
+                    <span class="w-7 h-7 rounded-full bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center">K</span>
+                    <span class="font-bold text-slate-900 text-sm">Kevin</span>
+                    <span class="text-xs text-slate-400">• 2 hrs ago</span>
+                </div>
+                <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                    I'm playing a multiplayer <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-100 text-slate-700 font-bold text-xs">20</span> 
+                    <input type="text" id="q20" class="input-box border-b-2 border-slate-400 focus:border-blue-600 bg-slate-50 focus:bg-white rounded-t px-2 py-0.5 outline-none w-36 sm:w-40 text-center text-blue-600 font-semibold mx-1" placeholder="s____ g____" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    online with my friends. We are currently winning the virtual basketball championship!
+                </p>
+                <p id="fb-q20" class="text-sm mt-2 hidden font-medium"></p>
+            </div>
+
+            <!-- Question 21 -->
+            <div class="question-block bg-white p-4 sm:p-5 rounded-xl border border-slate-200/80 shadow-sm hover:border-slate-300 transition-colors">
+                <div class="flex items-center space-x-2.5 mb-2">
+                    <span class="w-7 h-7 rounded-full bg-pink-100 text-pink-700 font-bold text-xs flex items-center justify-center">A</span>
+                    <span class="font-bold text-slate-900 text-sm">Anna</span>
+                    <span class="text-xs text-slate-400">• 2 hrs ago</span>
+                </div>
+                <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                    My dream is to visit Japan after watching a <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-100 text-slate-700 font-bold text-xs">21</span> 
+                    <input type="text" id="q21" class="input-box border-b-2 border-slate-400 focus:border-blue-600 bg-slate-50 focus:bg-white rounded-t px-2 py-0.5 outline-none w-36 sm:w-40 text-center text-blue-600 font-semibold mx-1" placeholder="t____ s____" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    about Tokyo. The host visited all the best street food spots and temples.
+                </p>
+                <p id="fb-q21" class="text-sm mt-2 hidden font-medium"></p>
+            </div>
+
+            <!-- Question 22 -->
+            <div class="question-block bg-white p-4 sm:p-5 rounded-xl border border-slate-200/80 shadow-sm hover:border-slate-300 transition-colors">
+                <div class="flex items-center space-x-2.5 mb-2">
+                    <span class="w-7 h-7 rounded-full bg-red-100 text-red-700 font-bold text-xs flex items-center justify-center">R</span>
+                    <span class="font-bold text-slate-900 text-sm">Ryan</span>
+                    <span class="text-xs text-slate-400">• 2 hrs ago</span>
+                </div>
+                <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                    I love the fast-paced car chases and explosions in a good <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-100 text-slate-700 font-bold text-xs">22</span> 
+                    <input type="text" id="q22" class="input-box border-b-2 border-slate-400 focus:border-blue-600 bg-slate-50 focus:bg-white rounded-t px-2 py-0.5 outline-none w-36 sm:w-40 text-center text-blue-600 font-semibold mx-1" placeholder="a____ m____" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">. It really gets your adrenaline pumping!
+                </p>
+                <p id="fb-q22" class="text-sm mt-2 hidden font-medium"></p>
+            </div>
+        </div>
+
+        <!-- Inline Confirmation Banner for Showing Answers -->
+        <div id="reveal-confirm" class="hidden bg-amber-50 border-t border-amber-200 px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <span class="text-sm text-amber-800 font-medium">Reveal all remaining answers?</span>
+            <div class="flex space-x-2">
+                <button onclick="hideRevealConfirm()" class="px-3 py-1 text-xs font-semibold text-slate-600 bg-white border border-slate-300 rounded-lg hover:bg-slate-50">Cancel</button>
+                <button onclick="revealAllAnswers()" class="px-3 py-1 text-xs font-semibold text-white bg-amber-600 rounded-lg hover:bg-amber-700">Yes, Show Answers</button>
+            </div>
+        </div>
+
+        <!-- Sticky Controls Footer -->
+        <div class="sticky bottom-0 bg-white/95 backdrop-blur-md p-4 sm:px-7 sm:py-5 flex flex-wrap justify-between items-center gap-3 border-t border-slate-200 shadow-[0_-4px_12px_rgba(0,0,0,0.04)] z-20">
+            <div id="score-display" class="flex items-center space-x-2">
+                <span class="text-sm sm:text-base font-bold text-slate-800">Score:</span>
+                <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-sm sm:text-base">
+                    <span id="current-score">0</span> / 22
+                </span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                <button onclick="showRevealConfirm()" class="px-3.5 py-2 text-xs sm:text-sm text-amber-700 bg-amber-50 border border-amber-200 rounded-xl hover:bg-amber-100 font-semibold transition-colors">
+                    Show Answers
+                </button>
+                <button onclick="resetQuiz()" class="px-3.5 py-2 text-xs sm:text-sm text-slate-600 bg-white border border-slate-300 rounded-xl hover:bg-slate-100 font-semibold transition-colors">
+                    Reset
+                </button>
+                <button onclick="checkAnswers()" class="px-5 py-2 text-xs sm:text-sm bg-blue-600 text-white rounded-xl hover:bg-blue-700 active:scale-95 font-bold shadow-md shadow-blue-600/20 transition-all">
+                    Check Answers
+                </button>
+            </div>
+        </div>
+
+        <!-- Footer Credit -->
+        <div class="bg-slate-100 px-6 py-3 text-center text-xs text-slate-500 border-t border-slate-200">
+            Designed by <span class="font-semibold text-slate-700">Miss Sasirus Rukchart (T. Nana)</span>
+        </div>
+    </div>
+
+    <!-- Success Message Modal -->
+    <div id="success-message" class="hidden fixed inset-0 bg-slate-900/60 flex items-center justify-center p-4 z-50 backdrop-blur-sm">
+        <div class="modal-pop bg-white rounded-2xl shadow-2xl max-w-md w-full p-8 text-center border border-slate-100">
+            <div class="text-6xl mb-4">🎉</div>
+            <h2 class="text-3xl font-extrabold text-emerald-600 mb-2">Excellent Work!</h2>
+            <p class="text-base sm:text-lg text-slate-600 mb-2">You got all <span class="font-bold text-slate-900">22 / 22</span> answers correct!</p>
+            <p class="text-xs text-slate-400 mb-6">Designed by Miss Sasirus Rukchart (T. Nana)</p>
+            <button onclick="closeSuccessMessage()" class="w-full py-3 bg-emerald-500 text-white rounded-xl hover:bg-emerald-600 font-bold shadow-lg shadow-emerald-500/30 transition-all text-base">
+                Play Again
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const totalQuestions = 22;
+        let soundEnabled = true;
+
+        // Accepted answers dictionary (primary canonical answer is index 0)
+        const answers = {
+            'q1': ['drama series'],
+            'q2': ['thrillers', 'thriller'],
+            'q3': ['superhero movies', 'superhero movie'],
+            'q4': ['horror movies', 'horror movie'],
+            'q5': ['action game', 'action games'],
+            'q6': ['snake game', 'snakes game', 'snake games'],
+            'q7': ['sports show', 'sports shows'],
+            'q8': ['talent shows', 'talent show'],
+            'q9': ['science-fiction movie', 'science fiction movie', 'sci-fi movie', 'science-fiction movies', 'science fiction movies'],
+            'q10': ['romantic movie', 'romance movie', 'romantic movies'],
+            'q11': ['cartoons', 'cartoon'],
+            'q12': ['strategy game', 'strategy games'],
+            'q13': ['cooking show', 'cooking shows'],
+            'q14': ['role-playing game', 'role playing game', 'rpg', 'role-playing games'],
+            'q15': ['comedy show', 'comedy shows', 'comedy'],
+            'q16': ['construction game', 'construction games'],
+            'q17': ['documentary', 'documentaries'],
+            'q18': ['music show', 'music shows'],
+            'q19': ['musical', 'musicals'],
+            'q20': ['sports game', 'sport game', 'sports games'],
+            'q21': ['travel show', 'travel shows'],
+            'q22': ['action movie', 'action movies']
+        };
+
+        // Lightweight Web Audio API Synthesizer (no external audio URLs needed)
+        function playTone(type) {
+            if (!soundEnabled) return;
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                const ctx = new AudioCtx();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                const now = ctx.currentTime;
+                if (type === 'correct') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, now); // C5
+                    osc.frequency.setValueAtTime(659.25, now + 0.08); // E5
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                } else if (type === 'wrong') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.setValueAtTime(180, now + 0.1);
+                    gain.gain.setValueAtTime(0.1, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                } else if (type === 'fanfare') {
+                    const notes = [523.25, 659.25, 783.99, 1046.50];
+                    notes.forEach((freq, idx) => {
+                        const o = ctx.createOscillator();
+                        const g = ctx.createGain();
+                        o.connect(g);
+                        g.connect(ctx.destination);
+                        o.type = 'sine';
+                        o.frequency.setValueAtTime(freq, now + idx * 0.1);
+                        g.gain.setValueAtTime(0.15, now + idx * 0.1);
+                        g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.1 + 0.35);
+                        o.start(now + idx * 0.1);
+                        o.stop(now + idx * 0.1 + 0.35);
+                    });
+                }
+            } catch (e) {
+                // Ignore audio errors if blocked by browser autoplay policy
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+            document.getElementById('sound-label').textContent = soundEnabled ? 'Sound On' : 'Sound Off';
+        }
+
+        function updateProgress(score) {
+            document.getElementById('current-score').textContent = score;
+            const percentage = Math.round((score / totalQuestions) * 100);
+            document.getElementById('progress-bar').style.width = `${percentage}%`;
+        }
+
+        function checkAnswers() {
+            let score = 0;
+            let newlyCorrect = 0;
+            let anyIncorrect = false;
+            let firstFocusTarget = null;
+
+            for (let i = 1; i <= totalQuestions; i++) {
+                const inputId = `q${i}`;
+                const inputEl = document.getElementById(inputId);
+                const feedbackEl = document.getElementById(`fb-${inputId}`);
+                const wasAlreadyLocked = inputEl.disabled;
+
+                // Normalize input
+                const userAnswer = inputEl.value.trim().toLowerCase().replace(/\s+/g, ' ');
+                const correctAnswers = answers[inputId];
+
+                // Reset visual classes
+                inputEl.classList.remove('correct', 'incorrect', 'revealed', 'border-red-500', 'border-slate-400');
+                feedbackEl.classList.add('hidden');
+                feedbackEl.classList.remove('text-emerald-600', 'text-red-600', 'text-amber-600');
+
+                if (userAnswer === '') {
+                    // Empty input
+                    inputEl.classList.add('border-red-400');
+                    if (!firstFocusTarget) firstFocusTarget = inputEl;
+                } else if (correctAnswers.includes(userAnswer)) {
+                    // Correct answer
+                    score++;
+                    if (!wasAlreadyLocked) newlyCorrect++;
+
+                    inputEl.classList.add('correct', 'border');
+                    inputEl.classList.remove('border-b-2', 'text-blue-600');
+                    inputEl.disabled = true;
+
+                    feedbackEl.textContent = "✓ Correct!";
+                    feedbackEl.classList.remove('hidden');
+                    feedbackEl.classList.add('text-emerald-600');
+                } else {
+                    // Incorrect answer
+                    anyIncorrect = true;
+                    if (!firstFocusTarget) firstFocusTarget = inputEl;
+
+                    inputEl.classList.add('incorrect', 'border');
+                    inputEl.classList.remove('border-b-2', 'text-blue-600');
+
+                    const hintPattern = inputEl.getAttribute('placeholder');
+                    feedbackEl.textContent = `✗ Try again. Clue: ${hintPattern}`;
+                    feedbackEl.classList.remove('hidden');
+                    feedbackEl.classList.add('text-red-600');
+                }
+            }
+
+            updateProgress(score);
+
+            if (score === totalQuestions) {
+                playTone('fanfare');
+                setTimeout(() => {
+                    document.getElementById('success-message').classList.remove('hidden');
+                }, 400);
+            } else {
+                if (newlyCorrect > 0) {
+                    playTone('correct');
+                } else if (anyIncorrect) {
+                    playTone('wrong');
+                }
+                if (firstFocusTarget) {
+                    firstFocusTarget.focus();
+                }
+            }
+        }
+
+        function showRevealConfirm() {
+            document.getElementById('reveal-confirm').classList.remove('hidden');
+        }
+
+        function hideRevealConfirm() {
+            document.getElementById('reveal-confirm').classList.add('hidden');
+        }
+
+        function revealAllAnswers() {
+            hideRevealConfirm();
+            let score = 0;
+
+            for (let i = 1; i <= totalQuestions; i++) {
+                const inputId = `q${i}`;
+                const inputEl = document.getElementById(inputId);
+                const feedbackEl = document.getElementById(`fb-${inputId}`);
+
+                if (inputEl.disabled && inputEl.classList.contains('correct')) {
+                    score++;
+                    continue;
+                }
+
+                inputEl.value = answers[inputId][0];
+                inputEl.disabled = true;
+                inputEl.classList.remove('incorrect', 'border-b-2', 'border-slate-400', 'border-red-400', 'text-blue-600');
+                inputEl.classList.add('revealed', 'border');
+
+                feedbackEl.textContent = `Answer: ${answers[inputId][0]}`;
+                feedbackEl.classList.remove('hidden', 'text-red-600', 'text-emerald-600');
+                feedbackEl.classList.add('text-amber-700');
+            }
+
+            updateProgress(score);
+        }
+
+        function resetQuiz() {
+            hideRevealConfirm();
+            updateProgress(0);
+            document.getElementById('success-message').classList.add('hidden');
+
+            for (let i = 1; i <= totalQuestions; i++) {
+                const inputId = `q${i}`;
+                const inputEl = document.getElementById(inputId);
+                const feedbackEl = document.getElementById(`fb-${inputId}`);
+
+                inputEl.value = '';
+                inputEl.disabled = false;
+                inputEl.classList.remove('correct', 'incorrect', 'revealed', 'border', 'border-red-400', 'border-red-500');
+                inputEl.classList.add('border-b-2', 'border-slate-400', 'text-blue-600');
+
+                feedbackEl.classList.add('hidden');
+                feedbackEl.textContent = '';
+            }
+
+            document.getElementById('q1').focus();
+        }
+
+        function closeSuccessMessage() {
+            resetQuiz();
+        }
+
+        // Pressing Enter checks answers and jumps to the next unfilled/incorrect box
+        document.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                checkAnswers();
+            }
+        });
+
+        window.onload = function () {
+            document.getElementById('q1').focus();
+        };
+    </script>
+</body>
+</html>
