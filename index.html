@@ -254,51 +254,47 @@
   </section>
 
   <!-- Projects Showcase Carousel -->
+  <!-- Projects Showcase Carousel -->
   <section id="projects" class="py-20 px-6 bg-white/55 dark:bg-darkCard/40 scroll-mt-24">
     <div class="max-w-6xl mx-auto reveal">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+      <div class="flex items-end justify-between mb-6 gap-4">
         <div>
           <span class="text-primary font-semibold text-sm uppercase tracking-wider">MY SHOWCASE</span>
           <h2 class="text-3xl md:text-4xl font-bold mt-2">Educational Games & Projects</h2>
         </div>
-        <div class="flex items-center gap-2">
-          <div class="flex flex-wrap items-center gap-2">
-          <!-- ช่อง Search ที่เพิ่มเข้ามา -->
-          <div class="relative flex-1 sm:flex-initial">
-            <i class="fa-solid fa-magnifying-glass text-gray-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-            <input type="text" id="project-search" oninput="renderSite()" placeholder="Search games..."
-              class="w-full sm:w-48 pl-9 pr-3 py-1.5 rounded-full text-xs bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 focus:outline-none focus:border-primary transition">
-          </div>
-
-          <!-- ปุ่ม All / Reading / Vocabulary / Grammar ของเดิม -->
-          <div class="flex flex-wrap items-center gap-1.5 mr-1">
-            <button onclick="setProjectFilter('All')" data-proj-filter="All"
-              class="proj-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-[#2C3539] text-white dark:bg-white dark:text-gray-900 shadow-sm">
-              All
-            </button>
-            ...
-          <div class="flex flex-wrap items-center gap-1.5 mr-2">
-            <button onclick="setProjectFilter('All')" data-proj-filter="All"
-              class="proj-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-[#2C3539] text-white dark:bg-white dark:text-gray-900 shadow-sm">
-              All
-            </button>
-            <button onclick="setProjectFilter('Reading')" data-proj-filter="Reading"
-              class="proj-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300">
-              Reading
-            </button>
-            <button onclick="setProjectFilter('Vocabulary')" data-proj-filter="Vocabulary"
-              class="proj-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300">
-              Vocabulary
-            </button>
-            <button onclick="setProjectFilter('Grammar')" data-proj-filter="Grammar"
-              class="proj-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300">
-              Grammar
-            </button>
-          </div>
+        <div class="flex items-center gap-2 shrink-0">
           <button onclick="scrollCarousel('projects-carousel', -360)" class="w-10 h-10 rounded-full bg-white dark:bg-darkCard border border-gray-200 dark:border-gray-700 shadow-sm hover:border-primary hover:text-primary hover:scale-110 transition flex items-center justify-center"><i class="fa-solid fa-chevron-left text-sm"></i></button>
           <button onclick="scrollCarousel('projects-carousel', 360)" class="w-10 h-10 rounded-full bg-white dark:bg-darkCard border border-gray-200 dark:border-gray-700 shadow-sm hover:border-primary hover:text-primary hover:scale-110 transition flex items-center justify-center"><i class="fa-solid fa-chevron-right text-sm"></i></button>
         </div>
       </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-8">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button onclick="setProjectFilter('All')" data-proj-filter="All"
+            class="proj-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-[#2C3539] text-white dark:bg-white dark:text-gray-900 shadow-sm">
+            All
+          </button>
+          <button onclick="setProjectFilter('Reading')" data-proj-filter="Reading"
+            class="proj-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300">
+            Reading
+          </button>
+          <button onclick="setProjectFilter('Vocabulary')" data-proj-filter="Vocabulary"
+            class="proj-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300">
+            Vocabulary
+          </button>
+          <button onclick="setProjectFilter('Grammar')" data-proj-filter="Grammar"
+            class="proj-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300">
+            Grammar
+          </button>
+        </div>
+
+        <div class="relative w-full sm:w-64">
+          <i class="fa-solid fa-magnifying-glass text-gray-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input type="text" id="project-search" oninput="renderSite()" placeholder="Search games..."
+            class="w-full pl-9 pr-4 py-2 rounded-full text-xs bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-sm focus:outline-none focus:border-primary transition">
+        </div>
+      </div>
+
       <div id="projects-carousel" class="flex gap-6 overflow-x-auto snap-x snap-mandatory py-2 pb-6 no-scrollbar scroll-smooth"></div>
     </div>
   </section>
