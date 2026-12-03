@@ -20,785 +20,301 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            primary: '#FF85A2',
-            secondary: '#8EC5FF',
-            accent: '#FFD166',
-            bgLight: '#FFF9FB',
-            textDark: '#2D3748',
-            darkBg: '#121520',
-            darkCard: '#1C2132'
-          },
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            heading: ['Poppins', 'sans-serif']
-          }
-        }
-      }
-    };
-  </script>
-  <style>
-    body { font-family: 'Inter', sans-serif; overflow-x: hidden; }
-    h1, h2, h3, h4, .font-heading { font-family: 'Poppins', sans-serif; }
-    .glass { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
-    .dark .glass { background: rgba(28, 33, 50, 0.85); }
-    .gradient-text { background: linear-gradient(135deg, #FF85A2 0%, #8EC5FF 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    @keyframes blobMove {
-      0%, 100% { transform: translate(0px, 0px) scale(1); }
-      33% { transform: translate(28px, -36px) scale(1.08); }
-      66% { transform: translate(-22px, 24px) scale(0.94); }
-    }
-    .animate-blob { animation: blobMove 12s infinite ease-in-out; }
-    .animation-delay-2000 { animation-delay: 2s; }
-    .animation-delay-4000 { animation-delay: 4s; }
-
-    @keyframes floatY { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
-    .animate-float { animation: floatY 4s ease-in-out infinite; }
-    .animate-float-delayed { animation: floatY 4.6s ease-in-out 1.2s infinite; }
-
-    @keyframes slowSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    .animate-spin-slow { animation: slowSpin 26s linear infinite; }
-
-    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-    .typing-cursor { display: inline-block; width: 2.5px; height: 1.15em; background-color: #FF85A2; margin-left: 4px; vertical-align: middle; animation: blink 0.85s infinite; }
-
-    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-
-    .skill-bar-fill { width: 0%; transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
-
-    @keyframes modalPop { from { opacity: 0; transform: scale(0.94) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
-    .modal-pop { animation: modalPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-
-    .card-hover { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease; }
-    .card-hover:hover { transform: translateY(-6px); box-shadow: 0 20px 35px -12px rgba(255, 133, 162, 0.22); }
-    .dark .card-hover:hover { box-shadow: 0 20px 35px -12px rgba(142, 197, 255, 0.16); }
-  </style>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  body, p, span, a, button, input, textarea, select {
-    font-family: 'Plus Jakarta Sans', 'Anuphan', sans-serif !important;
-  }
-  h1, h2, h3, h4 {
-    font-family: 'Playfair Display', 'Anuphan', serif;
-  }
-</style>
-</head>
-<body class="bg-bgLight text-textDark dark:bg-darkBg dark:text-gray-100 transition-colors duration-300 antialiased relative">
-
-  <!-- Smooth Loading Screen -->
-  <div id="page-loader" class="fixed inset-0 z-[200] bg-bgLight dark:bg-darkBg flex flex-col items-center justify-center transition-opacity duration-500">
-    <div class="w-12 h-12 rounded-full border-4 border-pink-100 border-t-primary animate-spin mb-3"></div>
-    <p class="text-xs font-medium text-gray-400 tracking-widest uppercase">Loading...</p>
-  </div>
-  <div id="scroll-progress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-primary via-accent to-secondary z-[60] pointer-events-none transition-all duration-150" style="width: 0%;"></div>
-
-  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
-    <div class="absolute -top-24 -left-24 w-80 h-80 md:w-[28rem] md:h-[28rem] bg-primary/20 dark:bg-primary/10 rounded-full blur-3xl animate-blob"></div>
-    <div class="absolute top-1/3 -right-24 w-80 h-80 md:w-[26rem] md:h-[26rem] bg-secondary/25 dark:bg-secondary/10 rounded-full blur-3xl animate-blob animation-delay-2000"></div>
-    <div class="absolute -bottom-24 left-1/3 w-72 h-72 md:w-96 md:h-96 bg-accent/25 dark:bg-accent/10 rounded-full blur-3xl animate-blob animation-delay-4000"></div>
-  </div>
-
-  <!-- Navbar -->
-  <header id="main-header" class="fixed top-0 left-0 right-0 z-50 px-4 py-3 transition-all duration-300">
-    <nav id="main-nav" class="max-w-6xl mx-auto glass rounded-full px-6 py-3 shadow-lg border border-pink-100 dark:border-gray-700 flex items-center justify-between transition-all duration-300">
-      <a href="#home" class="font-heading font-bold text-xl flex items-center gap-2 text-primary group">
-        <span class="w-9 h-9 rounded-full bg-gradient-to-tr from-primary to-secondary text-white flex items-center justify-center shadow group-hover:rotate-12 transition-transform duration-300">
-          <i class="fa-solid fa-graduation-cap text-sm"></i>
-        </span>
-        <span id="nav-brand">Sasirus Rukchart</span>
-      </a>
-
-      <div class="hidden lg:flex items-center gap-1 font-medium text-sm">
-        <a href="#about" class="px-3 py-2 rounded-full hover:bg-pink-50 dark:hover:bg-gray-800 hover:text-primary transition">About</a>
-        <a href="#philosophy" class="px-3 py-2 rounded-full hover:bg-pink-50 dark:hover:bg-gray-800 hover:text-primary transition">Philosophy</a>
-        <a href="#projects" class="px-3 py-2 rounded-full hover:bg-pink-50 dark:hover:bg-gray-800 hover:text-primary transition">Projects</a>
-        <a href="#certificates" class="px-3 py-2 rounded-full hover:bg-pink-50 dark:hover:bg-gray-800 hover:text-primary transition">Certificates</a>
-        <a href="#skills" class="px-3 py-2 rounded-full hover:bg-pink-50 dark:hover:bg-gray-800 hover:text-primary transition">Skills</a>
-        <a href="#testimonials" class="px-3 py-2 rounded-full hover:bg-pink-50 dark:hover:bg-gray-800 hover:text-primary transition">Testimonials</a>
-        <a href="#contact" class="px-4 py-2 rounded-full bg-gradient-to-r from-primary to-pink-400 text-white hover:shadow-md hover:scale-105 transition ml-1">Contact</a>
-      </div>
-
-      <div class="flex items-center gap-2">
-        <button onclick="openAdminModal()" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-gray-100 dark:bg-gray-800 hover:bg-pink-100 dark:hover:bg-gray-700 transition flex items-center gap-1.5">
-          <i class="fa-solid fa-sliders"></i> Admin
-        </button>
-        <button onclick="toggleTheme()" class="w-9 h-9 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center hover:scale-110 transition" title="Toggle Theme">
-          <i id="theme-icon" class="fa-solid fa-moon text-gray-600 dark:text-yellow-300"></i>
-        </button>
-        <button onclick="toggleMobileMenu()" class="lg:hidden w-9 h-9 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
-          <i class="fa-solid fa-bars"></i>
-        </button>
-      </div>
-    </nav>
-
-    <div id="mobile-menu" class="hidden lg:hidden max-w-6xl mx-auto mt-2 glass rounded-2xl p-4 shadow-xl border border-pink-100 dark:border-gray-700 flex-col gap-2 text-sm font-medium">
-      <a href="#about" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-pink-50 dark:hover:bg-gray-800">About</a>
-      <a href="#philosophy" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-pink-50 dark:hover:bg-gray-800">Philosophy</a>
-      <a href="#projects" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-pink-50 dark:hover:bg-gray-800">Projects</a>
-      <a href="#certificates" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-pink-50 dark:hover:bg-gray-800">Certificates & Awards</a>
-      <a href="#skills" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-pink-50 dark:hover:bg-gray-800">Skills</a>
-      <a href="#testimonials" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-pink-50 dark:hover:bg-gray-800">Testimonials</a>
-      <a href="#contact" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl bg-primary text-white text-center">Contact</a>
-    </div>
-  </header>
-
-  <!-- Hero Section -->
-  <section id="home" class="pt-32 pb-24 px-6 relative">
-    <div class="max-w-6xl mx-auto flex flex-col-reverse lg:flex-row items-center gap-12">
-      <div class="w-full lg:w-1/2 text-center lg:text-left reveal visible">
-        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pink-100/90 dark:bg-pink-900/40 text-primary text-xs font-semibold mb-4 shadow-sm">
-          <span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
-          Welcome to my space
-        </span>
-        <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-3">
-          Hello, I'm <span id="hero-name" class="gradient-text">Nana.</span>
-        </h1>
-        <div class="text-lg md:text-2xl font-semibold text-gray-700 dark:text-gray-200 mb-5 min-h-[2rem] flex items-center justify-center lg:justify-start">
-          <span id="hero-typing"></span><span class="typing-cursor"></span>
-        </div>
-        <p id="hero-bio" class="text-gray-500 dark:text-gray-400 leading-relaxed mb-8 max-w-xl mx-auto lg:mx-0">
-          Transforming language learning through creativity, empathy, and next-generation educational technology. Let's make learning an unforgettable adventure.
-        </p>
-        <div class="flex flex-wrap justify-center lg:justify-start gap-4">
-          <a href="#projects" class="px-7 py-3.5 rounded-full bg-gradient-to-r from-primary to-pink-400 text-white font-semibold shadow-lg shadow-pink-200 dark:shadow-none hover:scale-105 hover:shadow-xl transition-all duration-300">Explore Showcase</a>
-          <a href="#contact" class="px-7 py-3.5 rounded-full bg-white dark:bg-darkCard border border-gray-200 dark:border-gray-700 font-semibold hover:border-primary hover:text-primary hover:scale-105 transition-all duration-300">Contact Me &rarr;</a>
-        </div>
-      </div>
-
-      <div class="w-full lg:w-1/2 flex justify-center reveal visible">
-        <div class="relative w-64 h-64 md:w-96 md:h-96">
-          <div class="absolute inset-0 border-4 border-dashed border-secondary/60 rounded-full pointer-events-none animate-spin-slow"></div>
-          <div class="absolute inset-4 rounded-full overflow-hidden border-4 border-white dark:border-gray-800 shadow-2xl bg-pink-50 group">
-            <img id="hero-img" src="https://placehold.co/600x600/FF85A2/FFFFFF?text=Teacher+Nana" alt="Teacher Nana" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-          </div>
-          <div class="absolute top-6 -left-4 glass px-4 py-2 rounded-2xl shadow-lg border border-white/60 dark:border-gray-700 text-xs font-semibold flex items-center gap-2 animate-float pointer-events-none">
-            <i class="fa-solid fa-apple-whole text-primary"></i> Educator Profile
-          </div>
-          <div class="absolute bottom-8 -right-4 glass px-4 py-2 rounded-2xl shadow-lg border border-white/60 dark:border-gray-700 text-xs font-semibold flex items-center gap-2 animate-float-delayed pointer-events-none">
-            <i class="fa-solid fa-robot text-secondary"></i> AI in Education
-          </div>
-          <div class="absolute -top-2 right-10 text-accent text-2xl animate-pulse pointer-events-none"><i class="fa-solid fa-sparkles"></i></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- About Section -->
-  <section id="about" class="py-20 px-6 bg-white/55 dark:bg-darkCard/40 scroll-mt-24">
-    <div class="max-w-6xl mx-auto reveal">
-      <div class="text-center mb-12">
-        <span class="text-primary font-semibold text-sm uppercase tracking-wider">INTRODUCTION</span>
-        <h2 class="text-3xl md:text-4xl font-bold mt-2">About Me</h2>
-      </div>
-      <div class="grid md:grid-cols-3 gap-6">
-        <div class="md:col-span-2 bg-white dark:bg-darkCard p-8 rounded-3xl shadow-sm border border-pink-50 dark:border-gray-800 card-hover">
-          <h3 class="text-xl font-bold mb-3 text-primary">Who I Am</h3>
-          <p id="about-text" class="text-gray-600 dark:text-gray-300 leading-relaxed mb-6"></p>
-          <div class="grid sm:grid-cols-2 gap-4 text-sm">
-            <div class="p-4 rounded-2xl bg-bgLight dark:bg-gray-800/60 hover:bg-pink-50/70 dark:hover:bg-gray-800 transition">
-              <div class="font-bold text-primary mb-1"><i class="fa-solid fa-graduation-cap mr-1"></i> Education</div>
-              <div id="about-edu" class="text-gray-600 dark:text-gray-300"></div>
-            </div>
-            <div class="p-4 rounded-2xl bg-bgLight dark:bg-gray-800/60 hover:bg-blue-50/70 dark:hover:bg-gray-800 transition">
-              <div class="font-bold text-secondary mb-1"><i class="fa-solid fa-school mr-1"></i> Focus</div>
-              <div id="about-focus" class="text-gray-600 dark:text-gray-300"></div>
-            </div>
-          </div>
-        </div>
-        <div class="bg-gradient-to-br from-primary to-secondary p-8 rounded-3xl text-white shadow-lg flex flex-col justify-center card-hover">
-          <i class="fa-solid fa-quote-left text-3xl opacity-60 mb-4"></i>
-          <p id="about-mission" class="text-lg font-medium leading-relaxed mb-4"></p>
-          <div class="text-sm opacity-90 font-semibold">— T. Nana</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Philosophy & AI Section -->
-  <section id="philosophy" class="py-20 px-6 scroll-mt-24">
-    <div class="max-w-6xl mx-auto reveal">
-      <div class="text-center mb-12">
-        <span class="text-secondary font-semibold text-sm uppercase tracking-wider">Core Values</span>
-        <h2 class="text-3xl md:text-4xl font-bold mt-2">How I Teach</h2>
-      </div>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <div class="bg-white dark:bg-darkCard p-6 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-800 card-hover group">
-          <div class="w-12 h-12 rounded-2xl bg-pink-100 text-primary flex items-center justify-center text-xl mb-4 group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300"><i class="fa-solid fa-heart"></i></div>
-          <h3 class="font-bold text-lg mb-2">Heart-Centered</h3>
-          <p class="text-sm text-gray-500 dark:text-gray-400">Building a warm, judgment-free space where every learner feels seen, heard, and brave enough to try.</p>
-        </div>
-        <div class="bg-white dark:bg-darkCard p-6 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-800 card-hover group">
-          <div class="w-12 h-12 rounded-2xl bg-blue-100 text-secondary flex items-center justify-center text-xl mb-4 group-hover:scale-110 group-hover:-rotate-6 transition-transform duration-300"><i class="fa-solid fa-gamepad"></i></div>
-          <h3 class="font-bold text-lg mb-2">Playful Active</h3>
-          <p class="text-sm text-gray-500 dark:text-gray-400">Turning everyday English into interactive quests, creative games, and joyful shared adventures.</p>
-        </div>
-        <div class="bg-white dark:bg-darkCard p-6 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-800 card-hover group">
-          <div class="w-12 h-12 rounded-2xl bg-yellow-100 text-yellow-600 flex items-center justify-center text-xl mb-4 group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
-          <h3 class="font-bold text-lg mb-2">Smart & Creative EdTech</h3>
-          <p class="text-sm text-gray-500 dark:text-gray-400">Blending AI with custom-built web apps and visual media to spark curiosity and prepare learners for the future.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Projects Showcase Carousel -->
-  <section id="projects" class="py-20 px-6 bg-white/55 dark:bg-darkCard/40 scroll-mt-24">
-    <div class="max-w-6xl mx-auto reveal">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
-        <div>
-          <span class="text-primary font-semibold text-sm uppercase tracking-wider">MY SHOWCASE</span>
-          <h2 class="text-3xl md:text-4xl font-bold mt-2">Educational Games & Projects</h2>
-        </div>
-        <div class="flex items-center gap-2">
-          <div class="flex flex-wrap items-center gap-1.5 mr-2">
-              <button onclick="setProjectFilter('All')" data-proj-filter="All"
-                class="proj-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-[#2C3539] text-white dark:bg-white dark:text-gray-900 shadow-sm">
-                All
-              </button>
-              <button onclick="setProjectFilter('Reading')" data-proj-filter="Reading"
-                class="proj-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300">
-                Reading
-              </button>
-              <button onclick="setProjectFilter('Vocabulary')" data-proj-filter="Vocabulary"
-                class="proj-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300">
-                Vocabulary
-              </button>
-              <button onclick="setProjectFilter('Grammar')" data-proj-filter="Grammar"
-                class="proj-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300">
-                Grammar
-              </button>
-            </div>
-          <button onclick="scrollCarousel('projects-carousel', -360)" class="w-10 h-10 rounded-full bg-white dark:bg-darkCard border border-gray-200 dark:border-gray-700 shadow-sm hover:border-primary hover:text-primary hover:scale-110 transition flex items-center justify-center"><i class="fa-solid fa-chevron-left text-sm"></i></button>
-          <button onclick="scrollCarousel('projects-carousel', 360)" class="w-10 h-10 rounded-full bg-white dark:bg-darkCard border border-gray-200 dark:border-gray-700 shadow-sm hover:border-primary hover:text-primary hover:scale-110 transition flex items-center justify-center"><i class="fa-solid fa-chevron-right text-sm"></i></button>
-        </div>
-      </div>
-      <div id="projects-carousel" class="flex gap-6 overflow-x-auto snap-x snap-mandatory py-2 pb-6 no-scrollbar scroll-smooth"></div>
-    </div>
-  </section>
-
-  <!-- Certificates Showcase Carousel -->
-  <section id="certificates" class="py-20 px-6 scroll-mt-24">
-    <div class="max-w-6xl mx-auto reveal">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
-        <div>
-          <span class="text-yellow-500 font-semibold text-sm uppercase tracking-wider">Honors & Development</span>
-          <h2 class="text-3xl md:text-4xl font-bold mt-2">Certificates & Achievements</h2>
-        </div>
-        <div class="flex items-center gap-2">
-          <div class="flex items-center gap-1.5 mr-2">
-              <button id="cert-sort-newest" onclick="setCertSort('newest')"
-                class="px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-[#2C3539] text-white dark:bg-white dark:text-gray-900 shadow-sm">
-                Newest
-              </button>
-              <button id="cert-sort-oldest" onclick="setCertSort('oldest')"
-                class="px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300">
-                Oldest
-              </button>
-            </div>
-          <button onclick="scrollCarousel('certificates-carousel', -380)" class="w-10 h-10 rounded-full bg-white dark:bg-darkCard border border-gray-200 dark:border-gray-700 shadow-sm hover:border-primary hover:text-primary hover:scale-110 transition flex items-center justify-center"><i class="fa-solid fa-chevron-left text-sm"></i></button>
-          <button onclick="scrollCarousel('certificates-carousel', 380)" class="w-10 h-10 rounded-full bg-white dark:bg-darkCard border border-gray-200 dark:border-gray-700 shadow-sm hover:border-primary hover:text-primary hover:scale-110 transition flex items-center justify-center"><i class="fa-solid fa-chevron-right text-sm"></i></button>
-        </div>
-      </div>
-      <div id="certificates-carousel" class="flex gap-6 overflow-x-auto snap-x snap-mandatory py-2 pb-6 no-scrollbar scroll-smooth"></div>
-    </div>
-  </section>
-
-  <!-- Skills Section -->
-  <section id="skills" class="py-20 px-6 bg-white/55 dark:bg-darkCard/40 scroll-mt-24">
-    <div class="max-w-4xl mx-auto reveal" id="skills-reveal-wrapper">
-      <div class="text-center mb-12">
-        <span class="text-secondary font-semibold text-sm uppercase tracking-wider">Expertise</span>
-        <h2 class="text-3xl md:text-4xl font-bold mt-2">Skills & Tools</h2>
-      </div>
-      <div id="skills-list" class="grid sm:grid-cols-2 gap-6 bg-white dark:bg-darkCard p-8 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-800 card-hover"></div>
-    </div>
-  </section>
-
-  <!-- Testimonials Showcase Carousel -->
-  <section id="testimonials" class="py-20 px-6 scroll-mt-24">
-    <div class="max-w-6xl mx-auto reveal">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
-        <div>
-          <span class="text-primary font-semibold text-sm uppercase tracking-wider">Voices & Feedback</span>
-          <h2 class="text-3xl md:text-4xl font-bold mt-2">Testimonials</h2>
-        </div>
-        <div class="flex items-center gap-2">
-          <!-- ปุ่มเลือกเรียงลำดับรีวิว -->
-            <div class="flex items-center gap-1.5 mr-2">
-              <button id="sort-newest" onclick="setTestimonialSort('newest')"
-                class="px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-[#2C3539] text-white dark:bg-white dark:text-gray-900 shadow-sm">
-                Newest
-              </button>
-              <button id="sort-oldest" onclick="setTestimonialSort('oldest')"
-                class="px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300">
-                Oldest
-              </button>
-            </div>
-          <button onclick="scrollCarousel('testimonials-carousel', -360)" class="w-10 h-10 rounded-full bg-white dark:bg-darkCard border border-gray-200 dark:border-gray-700 shadow-sm hover:border-primary hover:text-primary hover:scale-110 transition flex items-center justify-center"><i class="fa-solid fa-chevron-left text-sm"></i></button>
-          <button onclick="scrollCarousel('testimonials-carousel', 360)" class="w-10 h-10 rounded-full bg-white dark:bg-darkCard border border-gray-200 dark:border-gray-700 shadow-sm hover:border-primary hover:text-primary hover:scale-110 transition flex items-center justify-center"><i class="fa-solid fa-chevron-right text-sm"></i></button>
-        </div>
-      </div>
-      <div id="testimonials-carousel" class="flex gap-6 overflow-x-auto snap-x snap-mandatory py-2 pb-6 no-scrollbar scroll-smooth"></div>
-    </div>
-  </section>
-
-  <!-- Contact Section -->
-  <section id="contact" class="py-20 px-6 bg-white/55 dark:bg-darkCard/40 scroll-mt-24">
-    <div class="max-w-5xl mx-auto reveal">
-      <div class="text-center mb-12">
-        <span class="text-primary font-semibold text-sm uppercase tracking-wider">Get in Touch</span>
-        <h2 class="text-3xl md:text-4xl font-bold mt-2">Contact Me</h2>
-      </div>
-      <div class="grid md:grid-cols-2 gap-8 items-start">
-        <div id="contact-info-box" class="bg-white dark:bg-darkCard p-8 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-800 space-y-5 card-hover">
-          <h3 class="font-bold text-xl mb-2">Connect with Me</h3>
-          <div id="contact-channels" class="space-y-4 text-sm"></div>
-          <div id="contact-socials" class="flex flex-wrap gap-3 pt-3"></div>
-        </div>
-
-        <form id="contact-form" onsubmit="handleContactSubmit(event)" class="bg-white dark:bg-darkCard p-8 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-800 space-y-4 card-hover">
-          <h3 class="font-bold text-xl mb-2">Send a Message</h3>
-          <input type="text" id="msg-name" required placeholder="Your Name" class="w-full px-4 py-3 rounded-xl bg-bgLight dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition">
-          <input type="email" id="msg-email" required placeholder="Your Email" class="w-full px-4 py-3 rounded-xl bg-bgLight dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition">
-          <input type="text" id="msg-subject" required placeholder="Subject" class="w-full px-4 py-3 rounded-xl bg-bgLight dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition">
-          <textarea id="msg-body" rows="4" required placeholder="Your Message..." class="w-full px-4 py-3 rounded-xl bg-bgLight dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition"></textarea>
-          <button type="submit" id="msg-btn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-primary to-pink-400 text-white font-semibold hover:opacity-95 hover:scale-[1.02] active:scale-[0.98] shadow-md transition">Send Message</button>
-          <p id="msg-status" class="text-xs text-center hidden"></p>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="py-8 px-6 text-center text-sm text-gray-500 border-t border-gray-100 dark:border-gray-800">
-    <p>&copy;2025 <span id="footer-name">Miss Sasirus Rukchart</span></p>
-  </footer>
-
-  <!-- Scroll-to-Top Floating Button -->
-  <button id="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-gradient-to-tr from-primary to-secondary text-white shadow-lg flex items-center justify-center opacity-0 translate-y-4 pointer-events-none transition-all duration-300 hover:scale-110">
-    <i class="fa-solid fa-arrow-up"></i>
-  </button>
-
-  <!-- Lightbox Preview Modal -->
-  <div id="lightbox-modal" onclick="closeLightbox(event)" class="fixed inset-0 z-[110] hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="relative max-w-4xl w-full bg-white dark:bg-darkCard rounded-3xl overflow-hidden shadow-2xl modal-pop" onclick="event.stopPropagation()">
-      <button onclick="closeLightbox()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-black/50 text-white hover:bg-black/70 hover:rotate-90 flex items-center justify-center transition duration-300"><i class="fa-solid fa-xmark"></i></button>
-      <div class="bg-gray-100 dark:bg-gray-900 flex items-center justify-center max-h-[70vh] overflow-hidden">
-        <img id="lb-img" src="" alt="Preview" class="w-full h-full object-contain max-h-[70vh]">
-      </div>
-      <div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h3 id="lb-title" class="font-bold text-lg"></h3>
-          <p id="lb-sub" class="text-sm text-gray-500 dark:text-gray-400"></p>
-        </div>
-        <a id="lb-link" href="#" target="_blank" class="hidden px-5 py-2.5 rounded-full bg-primary text-white text-xs font-semibold hover:opacity-90 transition inline-flex items-center gap-2 shrink-0">Open Original Link <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-      </div>
-    </div>
-  </div>
-
-  <!-- Admin Modal -->
-  <div id="admin-modal" class="fixed inset-0 z-[100] hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-darkCard w-full max-w-2xl max-h-[90vh] rounded-3xl shadow-2xl overflow-hidden flex flex-col modal-pop">
-      <div class="px-6 py-4 bg-gradient-to-r from-primary to-secondary text-white flex justify-between items-center">
-        <h3 class="font-bold text-lg"><i class="fa-solid fa-sliders mr-2"></i>Admin Panel</h3>
-        <button onclick="closeAdminModal()" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-
-      <div id="admin-login-view" class="p-8 text-center space-y-4">
-        <p class="text-sm text-gray-500 dark:text-gray-400">Enter your Admin PIN to edit website content</p>
-        <input type="password" id="admin-pin-input" placeholder="Enter PIN" onkeydown="if(event.key==='Enter') verifyAdminPin()" class="w-48 text-center px-4 py-2.5 rounded-xl border border-gray-300 dark:border-gray-600 dark:bg-gray-800 focus:outline-none focus:border-primary">
-        <div><button onclick="verifyAdminPin()" class="px-6 py-2.5 rounded-xl bg-primary text-white font-semibold hover:opacity-90 transition">Sign In</button></div>
-        <p id="pin-error" class="text-xs text-red-500 hidden">Incorrect PIN. Please try again.</p>
-      </div>
-
-      <div id="admin-editor-view" class="hidden flex-1 overflow-y-auto p-6 space-y-6 text-sm">
-        <div class="space-y-3">
-          <h4 class="font-bold text-primary border-b pb-1">1. Hero & Profile Photo</h4>
-          <div class="grid sm:grid-cols-2 gap-3">
-            <div><label class="text-xs text-gray-500">Header / Brand Name</label><input id="ed-name" class="w-full p-2 rounded-lg border dark:bg-gray-800 dark:border-gray-700"></div>
-            <div><label class="text-xs text-gray-500">Hero Name (Hello, I'm ...)</label><input id="ed-hero-name" class="w-full p-2 rounded-lg border dark:bg-gray-800 dark:border-gray-700"></div>
-          </div>
-          <div><label class="text-xs text-gray-500">Rotating Roles (separate with | )</label><input id="ed-subtitle" class="w-full p-2 rounded-lg border dark:bg-gray-800 dark:border-gray-700"></div>
-          <div><label class="text-xs text-gray-500">Profile Image URL</label><input id="ed-img" class="w-full p-2 rounded-lg border dark:bg-gray-800 dark:border-gray-700"></div>
-          <div><label class="text-xs text-gray-500">Short Bio</label><textarea id="ed-bio" rows="2" class="w-full p-2 rounded-lg border dark:bg-gray-800 dark:border-gray-700"></textarea></div>
-        </div>
-
-        <div class="space-y-3">
-          <h4 class="font-bold text-primary border-b pb-1">2. About Me</h4>
-          <div><label class="text-xs text-gray-500">Biography</label><textarea id="ed-about" rows="2" class="w-full p-2 rounded-lg border dark:bg-gray-800 dark:border-gray-700"></textarea></div>
-          <div class="grid sm:grid-cols-2 gap-3">
-            <div><label class="text-xs text-gray-500">Education</label><input id="ed-edu" class="w-full p-2 rounded-lg border dark:bg-gray-800 dark:border-gray-700"></div>
-            <div><label class="text-xs text-gray-500">Specialization</label><input id="ed-focus" class="w-full p-2 rounded-lg border dark:bg-gray-800 dark:border-gray-700"></div>
-          </div>
-          <div><label class="text-xs text-gray-500">Teaching Mission</label><input id="ed-mission" class="w-full p-2 rounded-lg border dark:bg-gray-800 dark:border-gray-700"></div>
-        </div>
-
-        <div class="space-y-3">
-          <div class="flex justify-between items-center border-b pb-1">
-            <h4 class="font-bold text-primary">3. Projects & Games Showcase</h4>
-            <button onclick="addProjectRow()" class="text-xs px-2.5 py-1 rounded-lg bg-pink-100 text-primary font-semibold">+ Add Project</button>
-          </div>
-          <div id="ed-projects-list" class="space-y-3"></div>
-        </div>
-
-        <div class="space-y-3">
-          <div class="flex justify-between items-center border-b pb-1">
-            <h4 class="font-bold text-primary">4. Certificates & Achievements Showcase</h4>
-            <button onclick="addCertRow()" class="text-xs px-2.5 py-1 rounded-lg bg-yellow-100 text-yellow-700 font-semibold">+ Add Certificate</button>
-          </div>
-          <div id="ed-certs-list" class="space-y-3"></div>
-        </div>
-
-        <div class="space-y-3">
-          <div class="flex justify-between items-center border-b pb-1">
-            <h4 class="font-bold text-primary">5. Skills & Tools (Toggle Show/Hide)</h4>
-            <button onclick="addSkillRow()" class="text-xs px-2.5 py-1 rounded-lg bg-purple-100 text-purple-600 font-semibold">+ Add Skill</button>
-          </div>
-          <div id="ed-skills-list" class="space-y-2.5"></div>
-        </div>
-
-        <div class="space-y-3">
-          <div class="flex justify-between items-center border-b pb-1">
-            <h4 class="font-bold text-primary">6. Testimonials (Feedback)</h4>
-            <button onclick="addTestimonialRow()" class="text-xs px-2.5 py-1 rounded-lg bg-blue-100 text-blue-600 font-semibold">+ Add Feedback</button>
-          </div>
-          <div id="ed-testimonials-list" class="space-y-3"></div>
-        </div>
-
-        <div class="space-y-3">
-          <h4 class="font-bold text-primary border-b pb-1">7. Contact Channels (Toggle Show/Hide)</h4>
-          <div class="space-y-2">
-            <div class="flex items-center gap-2"><input type="checkbox" id="vis-email"><span class="w-20 text-xs">Email</span><input id="ed-email" class="flex-1 p-2 rounded-lg border dark:bg-gray-800 dark:border-gray-700"></div>
-            <div class="flex items-center gap-2"><input type="checkbox" id="vis-location"><span class="w-20 text-xs">Location</span><input id="ed-location" class="flex-1 p-2 rounded-lg border dark:bg-gray-800 dark:border-gray-700"></div>
-            <div class="flex items-center gap-2"><input type="checkbox" id="vis-facebook"><span class="w-20 text-xs">Facebook</span><input id="ed-facebook" placeholder="https://facebook.com/..." class="flex-1 p-2 rounded-lg border dark:bg-gray-800 dark:border-gray-700"></div>
-            <div class="flex items-center gap-2"><input type="checkbox" id="vis-instagram"><span class="w-20 text-xs">Instagram</span><input id="ed-instagram" placeholder="https://instagram.com/..." class="flex-1 p-2 rounded-lg border dark:bg-gray-800 dark:border-gray-700"></div>
-            <div class="flex items-center gap-2"><input type="checkbox" id="vis-line"><span class="w-20 text-xs">LINE</span><input id="ed-line" placeholder="https://line.me/ti/p/..." class="flex-1 p-2 rounded-lg border dark:bg-gray-800 dark:border-gray-700"></div>
-          </div>
-          <div class="pt-2">
-            <label class="text-xs text-gray-500">Change Admin PIN (Leave blank to keep current PIN)</label>
-            <input id="ed-new-pin" type="password" placeholder="New PIN" class="w-full p-2 rounded-lg border dark:bg-gray-800 dark:border-gray-700">
-          </div>
-        </div>
-      </div>
-
-      <div id="admin-footer" class="hidden px-6 py-4 bg-gray-50 dark:bg-gray-800/80 border-t dark:border-gray-700 flex justify-between items-center">
-        <span id="save-status" class="text-xs text-gray-500">Ready to save</span>
-        <button onclick="saveAllChanges()" id="save-btn" class="px-6 py-2.5 rounded-xl bg-green-500 text-white font-semibold hover:bg-green-600 transition">
-          <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Save All Changes
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    // =========================================================================
-    // วางลิงก์ Google Apps Script Web App (/exec) ของคุณตรงนี้
-    // =========================================================================
-    const API_URL = "https://script.google.com/macros/s/AKfycbwsz4qxe_HPy_wvY07zk3uSkde2-1Todc9mK9W_Ys6aHjP_YB6SG4PD2q32o0NPWJm3jA/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycbzk0xcMhydJBACgPiZQmnfADjK_G53Oo-odrL8XF9gm3HoOX265dhELDaKOsql6W6ZJNg/exec";
 
     const defaultData = {
-  "adminPin": "1234",
-  "name": "Sasirus Rukchart",
-  "heroName": "Nana.",
-  "subtitle": "English Teacher | Interactive Media Creator | AI Explorer",
-  "bio": "English teacher, digital game creator, and lifelong learner. On a mission to make language learning warm, joyful, and fearless.",
-  "img": "nanaprofile2.jpg",
-  "about": "Hi, I'm Nana—an English teacher who believes learning works best when students feel safe, curious, and genuinely excited to participate. I love designing interactive web games, blending Active Learning with AI, and turning everyday English lessons into memorable experiences where every mistake is just a step forward.",
-  "edu": "B.Ed. in English (Second-Class Honors), SSRU",
-  "focus": "Active Learning, Gamification & AI EdTech",
-  "mission": "Make mistakes, ask questions, have fun—and watch yourself grow.",
-  "projects": [
-    {
-      "title": "Print Your Own Home: Spot the Error",
-      "desc": "An interactive 20-question Spot-the-Error reading game featuring an original text reference to check comprehension and details from the passage about 3D-printed houses.",
-      "tech": "AI/EdTech/HTML",
-      "img": "proj-3d-printing.png",
-      "link": "https://sas1rus.github.io/kru.nana/game_3d_printing.html",
-      "tags": ["Reading"]
-    },
-    {
-      "title": "Car-Free Days: Spot the Error",
-      "desc": "An interactive 20-question detective reading game featuring an original text reference to identify factual errors and verify comprehension of the \"Car-Free Days\" article.",
-      "tech": "AI/EdTech/HTML",
-      "img": "proj-car-free-days-error.png",
-      "link": "https://sas1rus.github.io/kru.nana/game_car_free_days_error_spot.html",
-      "tags": ["Reading"]
-    },
-    {
-      "title": "Car-Free Days: Interactive Lesson",
-      "desc": "An interactive 4-stage vocabulary and reading lesson featuring flip-card definitions, passage reading, and a 24-point comprehension challenge on eco-friendly European cities.",
-      "tech": "AI/EdTech/HTML",
-      "img": "proj-car-free-days-interactive.png",
-      "link": "https://sas1rus.github.io/kru.nana/game_car_free_days_interactive.html",
-      "tags": ["Reading", "Vocabulary"]
-    },
-    {
-      "title": "First Conditional Master",
-      "desc": "An interactive grammar lesson and practice game featuring audio-supported rules, future possibility examples, and challenges on the First Conditional structure.",
-      "tech": "AI/EdTech/HTML",
-      "img": "proj-first-conditional.png",
-      "link": "https://sas1rus.github.io/kru.nana/game_first_conditional_interactive.html",
-      "tags": ["Grammar"]
-    },
-    {
-      "title": "Meet Jenk: iCoolKid",
-      "desc": "An interactive reading and vocabulary lesson featuring audio narration, clickable keyword definitions, a quiz game, and True/False challenges about teen tech entrepreneur Jenk Oz.",
-      "tech": "AI/EdTech/HTML",
-      "img": "proj-jenk-icoolkid.png",
-      "link": "https://sas1rus.github.io/kru.nana/game_jenk_icoolkid.html",
-      "tags": ["Reading", "Vocabulary"]
-    },
-    {
-      "title": "Present Perfect Quest",
-      "desc": "An interactive grammar adventure featuring formula breakdowns, sentence builders, time signal challenges, and a V3 memory game on the Present Perfect tense.",
-      "tech": "AI/EdTech/HTML",
-      "img": "proj-present-perfect.png",
-      "link": "https://sas1rus.github.io/kru.nana/game_present_perfect.html",
-      "tags": ["Grammar"]
-    },
-    {
-      "title": "Error Detective: Roof Gardens",
-      "desc": "An interactive 20-case detective reading game to spot factual errors and type the correct terms based on the \"Tokyo Roof Gardens\" passage.",
-      "tech": "AI/EdTech/HTML",
-      "img": "proj-roof-gardens-error.png",
-      "link": "https://sas1rus.github.io/kru.nana/game_roof_gardens_error_spot.html",
-      "tags": ["Reading"]
-    },
-    {
-      "title": "Roof Gardens: Greening the Concrete Jungle",
-      "desc": "An interactive 5-stage reading and vocabulary module featuring audio narration, clickable word spotlights, a writing studio, and an eco-rooftop game exploring urban heat and Tokyo's roof gardens.",
-      "tech": "AI/EdTech/HTML",
-      "img": "proj-roof-gardens-interactive.png",
-      "link": "https://sas1rus.github.io/kru.nana/game_roof_gardens_interactive.html",
-      "tags": ["Reading", "Vocabulary"]
-    },
-    {
-      "title": "Rooms & Furniture: Emoji Word Guess",
-      "desc": "An interactive 22-question emoji word-guessing game where students decode visual clues, use letter hints, and manage lives to master English vocabulary for rooms and furniture.",
-      "tech": "AI/EdTech/HTML",
-      "img": "proj-room-furniture-emoji.png",
-      "link": "https://sas1rus.github.io/kru.nana/game_room_furniture_emoji.html",
-      "tags": ["Vocabulary"]
-    },
-    {
-      "title": "The Shower Timer: Interactive Lesson",
-      "desc": "An interactive 5-stage reading and vocabulary lesson featuring a live shower timer simulator, clickable keyword definitions, sequence ordering, a water-saving quiz, and an ad creator studio.",
-      "tech": "AI/EdTech/HTML",
-      "img": "proj-the-shower-timer.png",
-      "link": "https://sas1rus.github.io/kru.nana/game_the_shower_timer.html",
-      "tags": ["Reading", "Vocabulary"]
-    },
-    {
-      "title": "Future Predictions: Will & Might",
-      "desc": "An interactive grammar module featuring clear rules for affirmative, negative, and question forms, guided practice exercises, and a challenge game on making future predictions with \"will\" and \"might\".",
-      "tech": "AI/EdTech/HTML",
-      "img": "proj-will-might.png",
-      "link": "https://sas1rus.github.io/kru.nana/game_will_might_grammar_lesson.html",
-      "tags": ["Grammar"]
-    },
-    {
-      "title": "English Quiz: Will vs Might",
-      "desc": "An interactive 20-question grammar quiz testing the use of modal verbs \"will\" for certainty, promises, and instant decisions versus \"might\" for weak possibilities and uncertainty.",
-      "tech": "AI/EdTech/HTML",
-      "img": "proj-will-vs-might.png",
-      "link": "https://sas1rus.github.io/kru.nana/game_will_vs_might.html",
-      "tags": ["Grammar"]
-    },
-    {
-      "title": "Wind Farms: Clean Power from the Wind",
-      "desc": "An interactive 4-stage reading and vocabulary module featuring audio-supported word definitions, a clue-hunting passage, a vocabulary game, and a 30-point comprehension quiz on green wind energy.",
-      "tech": "AI/EdTech/HTML",
-      "img": "proj-wind-farms.png",
-      "link": "https://sas1rus.github.io/kru.nana/game_wind_farms_interactive.html",
-      "tags": ["Reading", "Vocabulary"]
-    },
-    {
-      "title": "Zero Conditional Master",
-      "desc": "An interactive grammar lesson and practice game featuring audio-supported rules, memory hacks, and challenges on using the Zero Conditional for scientific facts, general truths, and daily routines.",
-      "tech": "AI/EdTech/HTML",
-      "img": "proj-zero-conditional.png",
-      "link": "https://sas1rus.github.io/kru.nana/game_zero_conditional.html",
-      "tags": ["Grammar"]
-    },
-    {
-      "title": "Zero vs. First Conditional",
-      "desc": "An interactive grammar comparison lesson and practice game with audio support, helping students distinguish between the Zero Conditional for general truths and the First Conditional for specific future possibilities.",
-      "tech": "AI/EdTech/HTML",
-      "img": "proj-zero-first-conditional.png",
-      "link": "https://sas1rus.github.io/kru.nana/game_zero_first_conditional_interactive.html",
-      "tags": ["Grammar"]
-    },
-    {
-      "title": "What Are You Watching Right Now?",
-      "desc": "An interactive 22-question vocabulary game styled like social media comments, where students use letter clues and context to identify different types of movies, TV shows, and games.",
-      "tech": "AI/EdTech/HTML",
-      "img": "proj-what-are-you-watching.png",
-      "link": "https://sas1rus.github.io/kru.nana/game_what_are_you_watching_right_now.html",
-      "tags": ["Vocabulary"]
-    }
-  ],
-  "certificates": [
-    {
-      "title": "Canva AI helps reduce workload and energize teachers",
-      "issuer": "Canva Education",
-      "year": "2025",
-      "type": "Training",
-      "img": "cert-canva-ai-teacher.jpg",
-      "link": "",
-      "date": "2025-12-20"
-    },
-    {
-      "title": "Talk the Talk: Fun & Effective Speaking Activities for Teens",
-      "issuer": "Thai Wattana Panich และ Macmillan Education",
-      "year": "2025",
-      "type": "Training",
-      "img": "cert-talk-the-talk-2025.jpg",
-      "link": "",
-      "date": "2025-12-13"
-    },
-    {
-      "title": "โครงการอบรมเชิงปฏิบัติการออนไลน์ Google Gemini AI for Education",
-      "issuer": "คณะครุศาสตร์ จุฬาฯ และ Google for Education",
-      "year": "2025",
-      "type": "Training",
-      "img": "cert-gemini-ai-education.jpg",
-      "link": "",
-      "date": "2025-11-22"
-    },
-    {
-      "title": "Coaching and Mentoring โดยใช้เทคโนโลยีดิจิทัล",
-      "issuer": "โรงเรียนธรรมศาสตร์คลองหลวงวิทยาคม",
-      "year": "2026",
-      "type": "Training",
-      "img": "cert-coaching-digital.jpg",
-      "link": "",
-      "date": "2026-04-01"
-    },
-    {
-      "title": "Cyber Smart Classroom: ป้องกันภัยไซเบอร์ในยุค AI สำหรับครูและนักเรียน",
-      "issuer": "สสวท., สพฐ., ETDA และ Microsoft",
-      "year": "2026",
-      "type": "Training",
-      "img": "cert-cyber-smart-classroom.jpg",
-      "link": "",
-      "date": "2026-03-25"
-    },
-    {
-      "title": "ครูผู้ช่วยสู่การเป็นครูมืออาชีพ",
-      "issuer": "สำนักงานเขตพื้นที่การศึกษามัธยมศึกษาปทุมธานี",
-      "year": "2026",
-      "type": "Training",
-      "img": "cert-assistant-teacher.jpg",
-      "link": "",
-      "date": "2026-08-28"
-    },
-    {
-      "title": "English Camp 2026",
-      "issuer": "SINE",
-      "year": "2026",
-      "type": "Activity",
-      "img": "cert-english-camp-2026.jpg",
-      "link": "",
-      "date": "2026-02-14"
-    },
-    {
-      "title": "ENGLISH DAY CAMP 2026",
-      "issuer": "SINE",
-      "year": "2026",
-      "type": "Activity",
-      "img": "cert-english-day-camp-2026.jpg",
-      "link": "",
-      "date": "2026-09-26"
-    },
-    {
-      "title": "English for Thai Teacher Training",
-      "issuer": "SINE",
-      "year": "2026",
-      "type": "Training",
-      "img": "cert-thai-teacher-training.jpg",
-      "link": "",
-      "date": "2026-03-31"
-    },
-    {
-      "title": "งานสัปดาห์ห้องสมุด 2569",
-      "issuer": "โรงเรียนธรรมศาสตร์คลองหลวงวิทยาคม",
-      "year": "2026",
-      "type": "Activity",
-      "img": "cert-library-week-2026.jpg",
-      "link": "",
-      "date": "2026-08-24"
-    },
-    {
-      "title": "วินัยสร้างสุข ครูยุคใหม่",
-      "issuer": "โรงเรียนธรรมศาสตร์คลองหลวงวิทยาคม",
-      "year": "2026",
-      "type": "Training",
-      "img": "cert-positive-discipline.jpg",
-      "link": "",
-      "date": "2026-04-02"
-    },
-    {
-      "title": "โครงการพัฒนาทักษะการออกแบบประเด็นท้าทายตามข้อตกลงในการพัฒนางาน (PA)",
-      "issuer": "โรงเรียนธรรมศาสตร์คลองหลวงวิทยาคม",
-      "year": "2026",
-      "type": "Training",
-      "img": "cert-wpa-training.jpg",
-      "link": "",
-      "date": "2026-07-19"
-    },
-    {
-      "title": "ครูผู้ฝึกสอนนักเรียน ได้รับรางวัลระดับเหรียญทอง กิจกรรมการแข่งขันสะครสั้นภาษาอังกฤษ (Skit) ระดับชั้น ม.1 - 3",
-      "issuer": "สำนักงานเขตพื้นที่การศึกษามัธยมศึกษาปทุมธานี",
-      "year": "2026",
-      "type": "Award",
-      "img": "cert-skit-m1-3-gold.png",
-      "link": "",
-      "date": "2026-11-20"
-    }
-  ],
-  "skills": [
-    { "level": 90, "name": "English Teaching" },
-    { "level": 92, "name": "AI & EdTech Tools" },
-    { "level": 90, "name": "Canva & Visual Design" },
-    { "name": "Google Workspace", "level": 90 },
-    { "name": "Educational Game Design", "level": 93 },
-    { "name": "Classroom Management", "level": 94 }
-  ],
-  "testimonials": [
-    { "role": "Student", "author": "M.4 Student (1/2026)", "quote": "ครูนานะสอนดี เข้าสอนตรงเวลามีกิจกรรมให้ทำสอนสนุก" },
-    { "quote": "สอนสนุกมีเกมให้เล่นสนุกมากเลยค่ะ", "author": "M.3 Student (1/2026)", "role": "Student" },
-    { "quote": "หนูชอบครูนานะมากเลยค่ะ ชอบที่พาทำกิจกรรมเยอะแบบนั้นรู้สึกเรียนแล้วเข้าใจมากกว่าเลยค่ะ พอได้แข่งก็อยากจะเก่งกว่าคนที่ได้เยอะกว่ามาก ๆ เลยค่ะ แต่บางครั้งสอนหนูเล่นก่อนก็ดีนะคะหนูอ่านไม่ออก รักครูนานะที่สุดเลยค่าาา", "author": "M.3 Student (1/2026)", "role": "Student" },
-    { "quote": "คุณครูใจดี น่ารักมากค่ะ", "author": "M.3 Student (1/2026)", "role": "Student" },
-    { "quote": "ครูนานะเป็นครูที่น่ารักมาก ๆ เลยค่ะ ถึงหนูจะเรียนไม่ค่อยเข้าใจแต่หนูมีความสุขมากค่ะ", "author": "M.4 Student (1/2026)", "role": "Student" },
-    { "quote": "อยากเรียนกับครูอีกค่า", "author": "M.3 Student (1/2026)", "role": "Student" },
-    { "quote": "สอนดีมากสนุกมากค่ะ เรียนแล้วเป็นกันเองมากคุยเล่นได้ มีเกมให้เล่นบ่อย ๆ สอนไม่เครียด รักอาจารย์นานะค่ะ", "author": "M.4 Student (1/2026)", "role": "Student" },
-    { "quote": "หนูชอบที่ครูนานะให้เล่นเกมค่ะ หนูรู้สึกว่าเนื้อหาตอนเล่นเกมจำง่ายค่ะ", "author": "M.3 Student (1/2026)", "role": "Student" },
-    { "quote": "ชอบที่ครูให้เล่นเกมมากค่ะ", "author": "M.3 Student (1/2026)", "role": "Student" },
-    { "quote": "ผมอยากให้ครูบอกคำแปลบางคำที่บางคนรู้บางคนอาจจะไม่รู้บ่อย ๆ", "author": "M.4 Student (1/2026)", "role": "Student" }
-  ],
-  "contact": {
-    "email": "sasirus.r@thk.ac.th",
-    "showEmail": true,
-    "location": "Thammasat Khlongluang Withayakhom School, Foreign Languages Dept., Room 312",
-    "showLocation": true,
-    "facebook": "https://www.facebook.com/share/1E7WSuvccQ/?mibextid=wwXIfr",
-    "showFacebook": true,
-    "instagram": "https://www.instagram.com/sasirus.r?hvrq=MXdnN3I1bmR1eWl6MQ%3D%3D&utm_source=qr",
-    "showInstagram": true,
-    "line": "https://line.me/ti/p/jOiO_KvwvT",
-    "showLine": true
-  }
-};
+      "adminPin": "Nn112990",
+      "name": "Sasirus Rukchart",
+      "heroName": "Nana.",
+      "subtitle": "English Teacher | Interactive Media Creator | AI Explorer",
+      "bio": "English teacher, digital game creator, and lifelong learner. On a mission to make language learning warm, joyful, and fearless.",
+      "img": "nanaprofile2.jpg",
+      "about": "Hi, I'm Nana—an English teacher who believes learning works best when students feel safe, curious, and genuinely excited to participate. I love designing interactive web games, blending Active Learning with AI, and turning everyday English lessons into memorable experiences where every mistake is just a step forward.",
+      "edu": "B.Ed. in English (Second-Class Honors), SSRU",
+      "focus": "Active Learning, Gamification & AI EdTech",
+      "mission": "Make mistakes, ask questions, have fun—and watch yourself grow.",
+      "projects": [
+        {
+          "title": "Print Your Own Home: Spot the Error",
+          "desc": "An interactive 20-question Spot-the-Error reading game featuring an original text reference to check comprehension and details from the passage about 3D-printed houses.",
+          "tech": "AI/EdTech/HTML",
+          "img": "proj-3d-printing.png",
+          "link": "https://sas1rus.github.io/kru.nana/game_3d_printing.html",
+          "tags": ["Reading"]
+        },
+        {
+          "title": "Car-Free Days: Spot the Error",
+          "desc": "An interactive 20-question detective reading game featuring an original text reference to identify factual errors and verify comprehension of the \"Car-Free Days\" article.",
+          "tech": "AI/EdTech/HTML",
+          "img": "proj-car-free-days-error.png",
+          "link": "https://sas1rus.github.io/kru.nana/game_car_free_days_error_spot.html",
+          "tags": ["Reading"]
+        },
+        {
+          "title": "Car-Free Days: Interactive Lesson",
+          "desc": "An interactive 4-stage vocabulary and reading lesson featuring flip-card definitions, passage reading, and a 24-point comprehension challenge on eco-friendly European cities.",
+          "tech": "AI/EdTech/HTML",
+          "img": "proj-car-free-days-interactive.png",
+          "link": "https://sas1rus.github.io/kru.nana/game_car_free_days_interactive.html",
+          "tags": ["Reading", "Vocabulary"]
+        },
+        {
+          "title": "First Conditional Master",
+          "desc": "An interactive grammar lesson and practice game featuring audio-supported rules, future possibility examples, and challenges on the First Conditional structure.",
+          "tech": "AI/EdTech/HTML",
+          "img": "proj-first-conditional.png",
+          "link": "https://sas1rus.github.io/kru.nana/game_first_conditional_interactive.html",
+          "tags": ["Grammar"]
+        },
+        {
+          "title": "Meet Jenk: iCoolKid",
+          "desc": "An interactive reading and vocabulary lesson featuring audio narration, clickable keyword definitions, a quiz game, and True/False challenges about teen tech entrepreneur Jenk Oz.",
+          "tech": "AI/EdTech/HTML",
+          "img": "proj-jenk-icoolkid.png",
+          "link": "https://sas1rus.github.io/kru.nana/game_jenk_icoolkid.html",
+          "tags": ["Reading", "Vocabulary"]
+        },
+        {
+          "title": "Present Perfect Quest",
+          "desc": "An interactive grammar adventure featuring formula breakdowns, sentence builders, time signal challenges, and a V3 memory game on the Present Perfect tense.",
+          "tech": "AI/EdTech/HTML",
+          "img": "proj-present-perfect.png",
+          "link": "https://sas1rus.github.io/kru.nana/game_present_perfect.html",
+          "tags": ["Grammar"]
+        },
+        {
+          "title": "Error Detective: Roof Gardens",
+          "desc": "An interactive 20-case detective reading game to spot factual errors and type the correct terms based on the \"Tokyo Roof Gardens\" passage.",
+          "tech": "AI/EdTech/HTML",
+          "img": "proj-roof-gardens-error.png",
+          "link": "https://sas1rus.github.io/kru.nana/game_roof_gardens_error_spot.html",
+          "tags": ["Reading"]
+        },
+        {
+          "title": "Roof Gardens: Greening the Concrete Jungle",
+          "desc": "An interactive 5-stage reading and vocabulary module featuring audio narration, clickable word spotlights, a writing studio, and an eco-rooftop game exploring urban heat and Tokyo's roof gardens.",
+          "tech": "AI/EdTech/HTML",
+          "img": "proj-roof-gardens-interactive.png",
+          "link": "https://sas1rus.github.io/kru.nana/game_roof_gardens_interactive.html",
+          "tags": ["Reading", "Vocabulary"]
+        },
+        {
+          "title": "Rooms & Furniture: Emoji Word Guess",
+          "desc": "An interactive 22-question emoji word-guessing game where students decode visual clues, use letter hints, and manage lives to master English vocabulary for rooms and furniture.",
+          "tech": "AI/EdTech/HTML",
+          "img": "proj-room-furniture-emoji.png",
+          "link": "https://sas1rus.github.io/kru.nana/game_room_furniture_emoji.html",
+          "tags": ["Vocabulary"]
+        },
+        {
+          "title": "The Shower Timer: Interactive Lesson",
+          "desc": "An interactive 5-stage reading and vocabulary lesson featuring a live shower timer simulator, clickable keyword definitions, sequence ordering, a water-saving quiz, and an ad creator studio.",
+          "tech": "AI/EdTech/HTML",
+          "img": "proj-the-shower-timer.png",
+          "link": "https://sas1rus.github.io/kru.nana/game_the_shower_timer.html",
+          "tags": ["Reading", "Vocabulary"]
+        },
+        {
+          "title": "Future Predictions: Will & Might",
+          "desc": "An interactive grammar module featuring clear rules for affirmative, negative, and question forms, guided practice exercises, and a challenge game on making future predictions with \"will\" and \"might\".",
+          "tech": "AI/EdTech/HTML",
+          "img": "proj-will-might.png",
+          "link": "https://sas1rus.github.io/kru.nana/game_will_might_grammar_lesson.html",
+          "tags": ["Grammar"]
+        },
+        {
+          "title": "English Quiz: Will vs Might",
+          "desc": "An interactive 20-question grammar quiz testing the use of modal verbs \"will\" for certainty, promises, and instant decisions versus \"might\" for weak possibilities and uncertainty.",
+          "tech": "AI/EdTech/HTML",
+          "img": "proj-will-vs-might.png",
+          "link": "https://sas1rus.github.io/kru.nana/game_will_vs_might.html",
+          "tags": ["Grammar"]
+        },
+        {
+          "title": "Wind Farms: Clean Power from the Wind",
+          "desc": "An interactive 4-stage reading and vocabulary module featuring audio-supported word definitions, a clue-hunting passage, a vocabulary game, and a 30-point comprehension quiz on green wind energy.",
+          "tech": "AI/EdTech/HTML",
+          "img": "proj-wind-farms.png",
+          "link": "https://sas1rus.github.io/kru.nana/game_wind_farms_interactive.html",
+          "tags": ["Reading", "Vocabulary"]
+        },
+        {
+          "title": "Zero Conditional Master",
+          "desc": "An interactive grammar lesson and practice game featuring audio-supported rules, memory hacks, and challenges on using the Zero Conditional for scientific facts, general truths, and daily routines.",
+          "tech": "AI/EdTech/HTML",
+          "img": "proj-zero-conditional.png",
+          "link": "https://sas1rus.github.io/kru.nana/game_zero_conditional.html",
+          "tags": ["Grammar"]
+        },
+        {
+          "title": "Zero vs. First Conditional",
+          "desc": "An interactive grammar comparison lesson and practice game with audio support, helping students distinguish between the Zero Conditional for general truths and the First Conditional for specific future possibilities.",
+          "tech": "AI/EdTech/HTML",
+          "img": "proj-zero-first-conditional.png",
+          "link": "https://sas1rus.github.io/kru.nana/game_zero_first_conditional_interactive.html",
+          "tags": ["Grammar"]
+        },
+        {
+          "title": "What Are You Watching Right Now?",
+          "desc": "An interactive 22-question vocabulary game styled like social media comments, where students use letter clues and context to identify different types of movies, TV shows, and games.",
+          "tech": "AI/EdTech/HTML",
+          "img": "proj-what-are-you-watching.png",
+          "link": "https://sas1rus.github.io/kru.nana/game_what_are_you_watching_right_now.html",
+          "tags": ["Vocabulary"]
+        }
+      ],
+      "certificates": [
+        {
+          "title": "Canva AI helps reduce workload and energize teachers",
+          "issuer": "Canva Education",
+          "year": "2025",
+          "type": "Training",
+          "img": "cert-canva-ai-teacher.jpg",
+          "link": "",
+          "date": "2025-12-20"
+        },
+        {
+          "title": "Talk the Talk: Fun & Effective Speaking Activities for Teens",
+          "issuer": "Thai Wattana Panich และ Macmillan Education",
+          "year": "2025",
+          "type": "Training",
+          "img": "cert-talk-the-talk-2025.jpg",
+          "link": "",
+          "date": "2025-12-13"
+        },
+        {
+          "title": "โครงการอบรมเชิงปฏิบัติการออนไลน์ Google Gemini AI for Education",
+          "issuer": "คณะครุศาสตร์ จุฬาฯ และ Google for Education",
+          "year": "2025",
+          "type": "Training",
+          "img": "cert-gemini-ai-education.jpg",
+          "link": "",
+          "date": "2025-11-22"
+        },
+        {
+          "title": "Coaching and Mentoring โดยใช้เทคโนโลยีดิจิทัล",
+          "issuer": "โรงเรียนธรรมศาสตร์คลองหลวงวิทยาคม",
+          "year": "2026",
+          "type": "Training",
+          "img": "cert-coaching-digital.jpg",
+          "link": "",
+          "date": "2026-04-01"
+        },
+        {
+          "title": "Cyber Smart Classroom: ป้องกันภัยไซเบอร์ในยุค AI สำหรับครูและนักเรียน",
+          "issuer": "สสวท., สพฐ., ETDA และ Microsoft",
+          "year": "2026",
+          "type": "Training",
+          "img": "cert-cyber-smart-classroom.jpg",
+          "link": "",
+          "date": "2026-03-25"
+        },
+        {
+          "title": "ครูผู้ช่วยสู่การเป็นครูมืออาชีพ",
+          "issuer": "สำนักงานเขตพื้นที่การศึกษามัธยมศึกษาปทุมธานี",
+          "year": "2026",
+          "type": "Training",
+          "img": "cert-assistant-teacher.jpg",
+          "link": "",
+          "date": "2026-08-28"
+        },
+        {
+          "title": "English Camp 2026",
+          "issuer": "SINE",
+          "year": "2026",
+          "type": "Activity",
+          "img": "cert-english-camp-2026.jpg",
+          "link": "",
+          "date": "2026-02-14"
+        },
+        {
+          "title": "ENGLISH DAY CAMP 2026",
+          "issuer": "SINE",
+          "year": "2026",
+          "type": "Activity",
+          "img": "cert-english-day-camp-2026.jpg",
+          "link": "",
+          "date": "2026-09-26"
+        },
+        {
+          "title": "English for Thai Teacher Training",
+          "issuer": "SINE",
+          "year": "2026",
+          "type": "Training",
+          "img": "cert-thai-teacher-training.jpg",
+          "link": "",
+          "date": "2026-03-31"
+        },
+        {
+          "title": "งานสัปดาห์ห้องสมุด 2569",
+          "issuer": "โรงเรียนธรรมศาสตร์คลองหลวงวิทยาคม",
+          "year": "2026",
+          "type": "Activity",
+          "img": "cert-library-week-2026.jpg",
+          "link": "",
+          "date": "2026-08-24"
+        },
+        {
+          "title": "วินัยสร้างสุข ครูยุคใหม่",
+          "issuer": "โรงเรียนธรรมศาสตร์คลองหลวงวิทยาคม",
+          "year": "2026",
+          "type": "Training",
+          "img": "cert-positive-discipline.jpg",
+          "link": "",
+          "date": "2026-04-02"
+        },
+        {
+          "title": "โครงการพัฒนาทักษะการออกแบบประเด็นท้าทายตามข้อตกลงในการพัฒนางาน (PA)",
+          "issuer": "โรงเรียนธรรมศาสตร์คลองหลวงวิทยาคม",
+          "year": "2026",
+          "type": "Training",
+          "img": "cert-wpa-training.jpg",
+          "link": "",
+          "date": "2026-07-19"
+        },
+        {
+          "title": "ครูผู้ฝึกสอนนักเรียน ได้รับรางวัลระดับเหรียญทอง กิจกรรมการแข่งขันสะครสั้นภาษาอังกฤษ (Skit) ระดับชั้น ม.1 - 3",
+          "issuer": "สำนักงานเขตพื้นที่การศึกษามัธยมศึกษาปทุมธานี",
+          "year": "2026",
+          "type": "Award",
+          "img": "cert-skit-m1-3-gold.png",
+          "link": "",
+          "date": "2026-11-20"
+        }
+      ],
+      "skills": [
+        { "level": 90, "name": "English Teaching" },
+        { "level": 92, "name": "AI & EdTech Tools" },
+        { "level": 90, "name": "Canva & Visual Design" },
+        { "name": "Google Workspace", "level": 90 },
+        { "name": "Educational Game Design", "level": 93 },
+        { "name": "Classroom Management", "level": 94 }
+      ],
+      "testimonials": [
+        { "role": "Student", "author": "M.4 Student (1/2026)", "quote": "ครูนานะสอนดี เข้าสอนตรงเวลามีกิจกรรมให้ทำสอนสนุก" },
+        { "quote": "สอนสนุกมีเกมให้เล่นสนุกมากเลยค่ะ", "author": "M.3 Student (1/2026)", "role": "Student" },
+        { "quote": "หนูชอบครูนานะมากเลยค่ะ ชอบที่พาทำกิจกรรมเยอะแบบนั้นรู้สึกเรียนแล้วเข้าใจมากกว่าเลยค่ะ พอได้แข่งก็อยากจะเก่งกว่าคนที่ได้เยอะกว่ามาก ๆ เลยค่ะ แต่บางครั้งสอนหนูเล่นก่อนก็ดีนะคะหนูอ่านไม่ออก รักครูนานะที่สุดเลยค่าาา", "author": "M.3 Student (1/2026)", "role": "Student" },
+        { "quote": "คุณครูใจดี น่ารักมากค่ะ", "author": "M.3 Student (1/2026)", "role": "Student" },
+        { "quote": "ครูนานะเป็นครูที่น่ารักมาก ๆ เลยค่ะ ถึงหนูจะเรียนไม่ค่อยเข้าใจแต่หนูมีความสุขมากค่ะ", "author": "M.4 Student (1/2026)", "role": "Student" },
+        { "quote": "อยากเรียนกับครูอีกค่า", "author": "M.3 Student (1/2026)", "role": "Student" },
+        { "quote": "สอนดีมากสนุกมากค่ะ เรียนแล้วเป็นกันเองมากคุยเล่นได้ มีเกมให้เล่นบ่อย ๆ สอนไม่เครียด รักอาจารย์นานะค่ะ", "author": "M.4 Student (1/2026)", "role": "Student" },
+        { "quote": "หนูชอบที่ครูนานะให้เล่นเกมค่ะ หนูรู้สึกว่าเนื้อหาตอนเล่นเกมจำง่ายค่ะ", "author": "M.3 Student (1/2026)", "role": "Student" },
+        { "quote": "ชอบที่ครูให้เล่นเกมมากค่ะ", "author": "M.3 Student (1/2026)", "role": "Student" },
+        { "quote": "ผมอยากให้ครูบอกคำแปลบางคำที่บางคนรู้บางคนอาจจะไม่รู้บ่อย ๆ", "author": "M.4 Student (1/2026)", "role": "Student" }
+      ],
+      "contact": {
+        "email": "sasirus.r@thk.ac.th",
+        "showEmail": true,
+        "location": "Thammasat Khlongluang Withayakhom School, Foreign Languages Dept., Room 312",
+        "showLocation": true,
+        "facebook": "https://www.facebook.com/share/1E7WSuvccQ/?mibextid=wwXIfr",
+        "showFacebook": true,
+        "instagram": "https://www.instagram.com/sasirus.r?hvrq=MXdnN3I1bmR1eWl6MQ%3D%3D&utm_source=qr",
+        "showInstagram": true,
+        "line": "https://line.me/ti/p/jOiO_KvwvT",
+        "showLine": true
+      }
+    };
 
     let siteData = JSON.parse(JSON.stringify(defaultData));
     let currentPinUsed = "";
@@ -950,7 +466,7 @@
             </div>
           </div>`;
       });
-    const activeProjs = (siteData.projects || []).filter(p => !window.projectFilter || window.projectFilter === 'All' || (p.tags || []).includes(window.projectFilter));
+      const activeProjs = (siteData.projects || []).filter(p => !window.projectFilter || window.projectFilter === 'All' || (p.tags || []).includes(window.projectFilter));
       if (activeProjs.length === 0) {
         projGrid.innerHTML = '<p class="text-sm text-gray-400 py-8">No materials in this category yet.</p>';
       } else {
@@ -962,7 +478,8 @@
           }
         });
       }
-     const certGrid = document.getElementById('certificates-carousel');
+
+      const certGrid = document.getElementById('certificates-carousel');
       certGrid.innerHTML = '';
       (siteData.certificates || defaultData.certificates).map((c, i) => ({ ...c, _idx: i })).sort((a, b) => (window.certSort || 'newest') === 'newest' ? getCertTime(b) - getCertTime(a) : getCertTime(a) - getCertTime(b)).forEach(c => {
         const certImg = c.img || 'https://placehold.co/800x560/FFF0F5/FF85A2?text=Certificate';
@@ -1016,8 +533,8 @@
       const testGrid = document.getElementById('testimonials-carousel');
       testGrid.innerHTML = '';
       const sortedTestimonials = [...(siteData.testimonials || defaultData.testimonials)];
-if (testimonialSort === 'newest') sortedTestimonials.reverse();
-sortedTestimonials.forEach(t => {
+      if (testimonialSort === 'newest') sortedTestimonials.reverse();
+      sortedTestimonials.forEach(t => {
         const roleLower = String(t.role || '').toLowerCase();
         const badgeStyle = roleLower.includes('supervisor') ? 'bg-yellow-50 dark:bg-yellow-900/30 text-yellow-600 dark:text-yellow-400'
           : roleLower.includes('colleague') ? 'bg-blue-50 dark:bg-blue-900/30 text-secondary'
@@ -1077,7 +594,7 @@ sortedTestimonials.forEach(t => {
 
     function verifyAdminPin() {
       const input = document.getElementById('admin-pin-input').value.trim();
-      if (input === String(siteData.adminPin || "1234")) {
+      if (input === String(siteData.adminPin || "Nn112990")) {
         currentPinUsed = input;
         document.getElementById('admin-login-view').classList.add('hidden');
         document.getElementById('admin-editor-view').classList.remove('hidden');
@@ -1089,7 +606,7 @@ sortedTestimonials.forEach(t => {
     }
 
     function populateEditor() {
-      document.getElementById('ed-name').value = siteData.name || '';document.getElementById('ed-name').value = siteData.name || '';
+      document.getElementById('ed-name').value = siteData.name || '';
       document.getElementById('ed-hero-name').value = siteData.heroName || 'Nana.';
       document.getElementById('ed-subtitle').value = siteData.subtitle || '';
       document.getElementById('ed-img').value = siteData.img || '';
@@ -1128,31 +645,31 @@ sortedTestimonials.forEach(t => {
             <input value="${esc(p.img)}" onchange="siteData.projects[${idx}].img=this.value" placeholder="Preview Image URL" class="w-full p-1.5 rounded border text-xs dark:bg-gray-900 dark:border-gray-700">
             <input value="${esc(p.link)}" onchange="siteData.projects[${idx}].link=this.value" placeholder="External Link URL (Optional)" class="w-full p-1.5 rounded border text-xs dark:bg-gray-900 dark:border-gray-700">
             <div class="flex flex-wrap items-center gap-2.5 pt-1">
-          <span class="text-xs font-semibold text-gray-500">Category Tags:</span>
-          ${['Reading', 'Vocabulary', 'Grammar'].map(tag => `
-            <label class="inline-flex items-center gap-1.5 text-xs cursor-pointer select-none bg-gray-50 dark:bg-gray-900 px-2.5 py-1 rounded-full border border-gray-200 dark:border-gray-700">
-              <input type="checkbox" ${((siteData.projects[idx] && siteData.projects[idx].tags) || []).includes(tag) ? 'checked' : ''} onchange="toggleProjectTag(${idx}, '${tag}', this.checked)" class="accent-[#FF85A2] rounded">
-              <span>${tag}</span>
-            </label>
-          `).join('')}
-        </div>
+              <span class="text-xs font-semibold text-gray-500">Category Tags:</span>
+              ${['Reading', 'Vocabulary', 'Grammar'].map(tag => `
+                <label class="inline-flex items-center gap-1.5 text-xs cursor-pointer select-none bg-gray-50 dark:bg-gray-900 px-2.5 py-1 rounded-full border border-gray-200 dark:border-gray-700">
+                  <input type="checkbox" ${((siteData.projects[idx] && siteData.projects[idx].tags) || []).includes(tag) ? 'checked' : ''} onchange="toggleProjectTag(${idx}, '${tag}', this.checked)" class="accent-[#FF85A2] rounded">
+                  <span>${tag}</span>
+                </label>
+              `).join('')}
+            </div>
           </div>`;
       });
     }
     function addProjectRow() { siteData.projects.push({ title: "New Project", desc: "Short description...", tech: "EdTech", img: "", link: "" }); renderEditorProjects(); }
     function removeProjectRow(idx) { siteData.projects.splice(idx, 1); renderEditorProjects(); }
     function moveProjectRow(idx, dir) {
-  const t = idx + dir;
-  if (t < 0 || t >= siteData.projects.length) return;
-  [siteData.projects[idx], siteData.projects[t]] = [siteData.projects[t], siteData.projects[idx]];
-  renderEditorProjects();
-}
-function moveCertRow(idx, dir) {
-  const t = idx + dir;
-  if (t < 0 || t >= siteData.certificates.length) return;
-  [siteData.certificates[idx], siteData.certificates[t]] = [siteData.certificates[t], siteData.certificates[idx]];
-  renderEditorCerts();
-}
+      const t = idx + dir;
+      if (t < 0 || t >= siteData.projects.length) return;
+      [siteData.projects[idx], siteData.projects[t]] = [siteData.projects[t], siteData.projects[idx]];
+      renderEditorProjects();
+    }
+    function moveCertRow(idx, dir) {
+      const t = idx + dir;
+      if (t < 0 || t >= siteData.certificates.length) return;
+      [siteData.certificates[idx], siteData.certificates[t]] = [siteData.certificates[t], siteData.certificates[idx]];
+      renderEditorCerts();
+    }
 
     function renderEditorCerts() {
       const list = document.getElementById('ed-certs-list'); list.innerHTML = '';
@@ -1209,7 +726,7 @@ function moveCertRow(idx, dir) {
     function removeTestimonialRow(idx) { siteData.testimonials.splice(idx, 1); renderEditorTestimonials(); }
 
     async function saveAllChanges() {
-      siteData.name = document.getElementById('ed-name').value;siteData.name = document.getElementById('ed-name').value;
+      siteData.name = document.getElementById('ed-name').value;
       siteData.heroName = document.getElementById('ed-hero-name').value;
       siteData.subtitle = document.getElementById('ed-subtitle').value;
       siteData.img = document.getElementById('ed-img').value;
@@ -1241,8 +758,13 @@ function moveCertRow(idx, dir) {
             body: JSON.stringify({ action: 'save', pin: currentPinUsed, data: siteData })
           });
           const json = await res.json();
-          statusEl.textContent = json.success ? "Saved to Google Sheets!" : "Save failed: " + json.message;
-          if (json.success && newPin) currentPinUsed = newPin;
+          if (json.success) {
+            localStorage.setItem('nana_profile_cache', JSON.stringify(siteData));
+            statusEl.textContent = "Saved to Google Sheets!";
+            if (newPin) currentPinUsed = newPin;
+          } else {
+            statusEl.textContent = "Save failed: " + json.message;
+          }
         } catch (err) {
           statusEl.textContent = "Error: " + err.message;
         } finally {
@@ -1332,183 +854,186 @@ function moveCertRow(idx, dir) {
       setupScrollAnimations();
       loadFromCloud();
     });
+
     let testimonialSort = 'newest';
 
-function setTestimonialSort(order) {
-  testimonialSort = order;
+    function setTestimonialSort(order) {
+      testimonialSort = order;
 
-  const btnNewest = document.getElementById('sort-newest');
-  const btnOldest = document.getElementById('sort-oldest');
-  const activeClass = "px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-[#2C3539] text-white dark:bg-white dark:text-gray-900 shadow-sm";
-  const inactiveClass = "px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300";
+      const btnNewest = document.getElementById('sort-newest');
+      const btnOldest = document.getElementById('sort-oldest');
+      const activeClass = "px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-[#2C3539] text-white dark:bg-white dark:text-gray-900 shadow-sm";
+      const inactiveClass = "px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300";
 
-  if (btnNewest && btnOldest) {
-    btnNewest.className = order === 'newest' ? activeClass : inactiveClass;
-    btnOldest.className = order === 'oldest' ? activeClass : inactiveClass;
-  }
+      if (btnNewest && btnOldest) {
+        btnNewest.className = order === 'newest' ? activeClass : inactiveClass;
+        btnOldest.className = order === 'oldest' ? activeClass : inactiveClass;
+      }
 
-  renderSite(); // <-- อย่าลืมเช็กชื่อฟังก์ชันนี้ให้ตรงกับในข้อ 3 นะครับ
-}
-  // ระบบย่อ-ขยายรายการใน Admin Panel (Certificates & Testimonials)
-const collapsedAdminSections = {};
-
-function setCardCollapsed(card, collapse) {
-  const header = card.firstElementChild;
-  if (!header) return;
-
-  let preview = header.querySelector('.admin-card-preview');
-  if (!preview) {
-    preview = document.createElement('span');
-    preview.className = 'admin-card-preview text-xs font-normal text-gray-500 dark:text-gray-400 truncate flex-1 min-w-0 mx-2';
-    const titleSpan = header.querySelector('span');
-    if (titleSpan) {
-      titleSpan.classList.add('shrink-0');
-      titleSpan.after(preview);
-    }
-  }
-
-  const firstInput = card.querySelector('input, textarea');
-  const val = firstInput ? firstInput.value.trim() : '';
-  preview.textContent = collapse && val ? `— ${val}` : '';
-
-  Array.from(card.children).forEach((child, idx) => {
-    if (idx > 0) child.classList.toggle('hidden', collapse);
-  });
-
-  const cardBtn = header.querySelector('.admin-card-toggle');
-  if (cardBtn) {
-    cardBtn.innerHTML = collapse
-      ? '<i class="fa-solid fa-chevron-down"></i>'
-      : '<i class="fa-solid fa-chevron-up"></i>';
-    cardBtn.title = collapse ? 'กางออก' : 'ย่อเก็บ';
-  }
-  card.dataset.collapsed = collapse ? '1' : '0';
-}
-
-function toggleAdminSection(listId, toggleBtn) {
-  const list = document.getElementById(listId);
-  if (!list) return;
-  const nextState = !collapsedAdminSections[listId];
-  collapsedAdminSections[listId] = nextState;
-
-  Array.from(list.children).forEach(card => setCardCollapsed(card, nextState));
-
-  toggleBtn.innerHTML = nextState
-    ? '<i class="fa-solid fa-up-right-and-down-left-from-center mr-1"></i> กางรายการทั้งหมด'
-    : '<i class="fa-solid fa-down-left-and-up-right-to-center mr-1"></i> ย่อรายการทั้งหมด';
-}
-
-function setupAdminCollapsible() {
-  const targetLists = Array.from(document.querySelectorAll('[id^="ed-"]')).filter(el =>
-    el.id.includes('proj') || el.id.includes('cert') || el.id.includes('test')
-  );
-
-  targetLists.forEach(list => {
-    collapsedAdminSections[list.id] = true; // ตั้งค่าเริ่มต้นให้ย่อไว้ตลอด
-
-    if (!document.getElementById(`toggle-btn-${list.id}`)) {
-      const bar = document.createElement('div');
-      bar.className = 'flex justify-end mb-2';
-      bar.innerHTML = `
-        <button type="button" id="toggle-btn-${list.id}" onclick="toggleAdminSection('${list.id}', this)"
-          class="px-3 py-1 rounded-lg text-xs font-semibold bg-gray-200/80 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200 transition">
-          <i class="fa-solid fa-up-right-and-down-left-from-center mr-1"></i> กางรายการทั้งหมด
-        </button>
-      `;
-      list.parentNode.insertBefore(bar, list);
+      renderSite();
     }
 
-    const enhanceCards = () => {
-      const isSectionCollapsed = !!collapsedAdminSections[list.id];
-      Array.from(list.children).forEach(card => {
-        const header = card.firstElementChild;
-        if (!header) return;
+    const collapsedAdminSections = {};
 
-        if (!header.querySelector('.admin-card-toggle')) {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'admin-card-toggle px-2 py-0.5 rounded bg-gray-200 dark:bg-gray-700 text-xs text-gray-600 dark:text-gray-300 hover:bg-gray-300 transition';
-          btn.innerHTML = '<i class="fa-solid fa-chevron-up"></i>';
-          btn.title = 'ย่อเก็บ';
-          btn.onclick = () => setCardCollapsed(card, card.dataset.collapsed !== '1');
+    function setCardCollapsed(card, collapse) {
+      const header = card.firstElementChild;
+      if (!header) return;
 
-          const rightBox = header.lastElementChild;
-          if (rightBox && rightBox.tagName === 'DIV') {
-            rightBox.classList.add('shrink-0');
-            rightBox.prepend(btn);
-          } else {
-            header.appendChild(btn);
-          }
+      let preview = header.querySelector('.admin-card-preview');
+      if (!preview) {
+        preview = document.createElement('span');
+        preview.className = 'admin-card-preview text-xs font-normal text-gray-500 dark:text-gray-400 truncate flex-1 min-w-0 mx-2';
+        const titleSpan = header.querySelector('span');
+        if (titleSpan) {
+          titleSpan.classList.add('shrink-0');
+          titleSpan.after(preview);
         }
+      }
 
-        if (isSectionCollapsed) {
-          const firstInput = card.querySelector('input, textarea');
-          const val = firstInput ? firstInput.value.trim() : '';
-          const isNewItem = !val || val === 'New Project';
-          setCardCollapsed(card, !isNewItem);
-        }
+      const firstInput = card.querySelector('input, textarea');
+      const val = firstInput ? firstInput.value.trim() : '';
+      preview.textContent = collapse && val ? `— ${val}` : '';
+
+      Array.from(card.children).forEach((child, idx) => {
+        if (idx > 0) child.classList.toggle('hidden', collapse);
       });
-    };
 
-    enhanceCards();
-    const observer = new MutationObserver(enhanceCards);
-    observer.observe(list, { childList: true });
-  });
-}
+      const cardBtn = header.querySelector('.admin-card-toggle');
+      if (cardBtn) {
+        cardBtn.innerHTML = collapse
+          ? '<i class="fa-solid fa-chevron-down"></i>'
+          : '<i class="fa-solid fa-chevron-up"></i>';
+        cardBtn.title = collapse ? 'กางออก' : 'ย่อเก็บ';
+      }
+      card.dataset.collapsed = collapse ? '1' : '0';
+    }
 
-setupAdminCollapsible();
+    function toggleAdminSection(listId, toggleBtn) {
+      const list = document.getElementById(listId);
+      if (!list) return;
+      const nextState = !collapsedAdminSections[listId];
+      collapsedAdminSections[listId] = nextState;
+
+      Array.from(list.children).forEach(card => setCardCollapsed(card, nextState));
+
+      toggleBtn.innerHTML = nextState
+        ? '<i class="fa-solid fa-up-right-and-down-left-from-center mr-1"></i> กางรายการทั้งหมด'
+        : '<i class="fa-solid fa-down-left-and-up-right-to-center mr-1"></i> ย่อรายการทั้งหมด';
+    }
+
+    function setupAdminCollapsible() {
+      const targetLists = Array.from(document.querySelectorAll('[id^="ed-"]')).filter(el =>
+        el.id.includes('proj') || el.id.includes('cert') || el.id.includes('test')
+      );
+
+      targetLists.forEach(list => {
+        collapsedAdminSections[list.id] = true;
+
+        if (!document.getElementById(`toggle-btn-${list.id}`)) {
+          const bar = document.createElement('div');
+          bar.className = 'flex justify-end mb-2';
+          bar.innerHTML = `
+            <button type="button" id="toggle-btn-${list.id}" onclick="toggleAdminSection('${list.id}', this)"
+              class="px-3 py-1 rounded-lg text-xs font-semibold bg-gray-200/80 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200 transition">
+              <i class="fa-solid fa-up-right-and-down-left-from-center mr-1"></i> กางรายการทั้งหมด
+            </button>
+          `;
+          list.parentNode.insertBefore(bar, list);
+        }
+
+        const enhanceCards = () => {
+          const isSectionCollapsed = !!collapsedAdminSections[list.id];
+          Array.from(list.children).forEach(card => {
+            const header = card.firstElementChild;
+            if (!header) return;
+
+            if (!header.querySelector('.admin-card-toggle')) {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'admin-card-toggle px-2 py-0.5 rounded bg-gray-200 dark:bg-gray-700 text-xs text-gray-600 dark:text-gray-300 hover:bg-gray-300 transition';
+              btn.innerHTML = '<i class="fa-solid fa-chevron-up"></i>';
+              btn.title = 'ย่อเก็บ';
+              btn.onclick = () => setCardCollapsed(card, card.dataset.collapsed !== '1');
+
+              const rightBox = header.lastElementChild;
+              if (rightBox && rightBox.tagName === 'DIV') {
+                rightBox.classList.add('shrink-0');
+                rightBox.prepend(btn);
+              } else {
+                header.appendChild(btn);
+              }
+            }
+
+            if (isSectionCollapsed) {
+              const firstInput = card.querySelector('input, textarea');
+              const val = firstInput ? firstInput.value.trim() : '';
+              const isNewItem = !val || val === 'New Project';
+              setCardCollapsed(card, !isNewItem);
+            }
+          });
+        };
+
+        enhanceCards();
+        const observer = new MutationObserver(enhanceCards);
+        observer.observe(list, { childList: true });
+      });
+    }
+
+    setupAdminCollapsible();
+
     function getCertTime(c) {
-  if (c.date) {
-    const [y, m, d] = c.date.split('-').map(Number);
-    return new Date(y, m - 1, d).getTime();
-  }
-  let y = parseInt(c.year, 10) || 0;
-  if (y > 2400) y -= 543;
-  return new Date(y, 0, 1).getTime();
-}
+      if (c.date) {
+        const [y, m, d] = c.date.split('-').map(Number);
+        return new Date(y, m - 1, d).getTime();
+      }
+      let y = parseInt(c.year, 10) || 0;
+      if (y > 2400) y -= 543;
+      return new Date(y, 0, 1).getTime();
+    }
 
-function formatCertDate(c) {
-  if (!c.date) return c.year || '';
-  const [y, m, d] = c.date.split('-').map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString('en-GB', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric'
-  });
-}
+    function formatCertDate(c) {
+      if (!c.date) return c.year || '';
+      const [y, m, d] = c.date.split('-').map(Number);
+      return new Date(y, m - 1, d).toLocaleDateString('en-GB', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric'
+      });
+    }
 
-function toggleProjectTag(idx, tag, isChecked) {
-  if (!siteData.projects[idx]) return;
-  if (!Array.isArray(siteData.projects[idx].tags)) siteData.projects[idx].tags = [];
-  if (isChecked) {
-    if (!siteData.projects[idx].tags.includes(tag)) siteData.projects[idx].tags.push(tag);
-  } else {
-    siteData.projects[idx].tags = siteData.projects[idx].tags.filter(t => t !== tag);
-  }
-}
+    function toggleProjectTag(idx, tag, isChecked) {
+      if (!siteData.projects[idx]) return;
+      if (!Array.isArray(siteData.projects[idx].tags)) siteData.projects[idx].tags = [];
+      if (isChecked) {
+        if (!siteData.projects[idx].tags.includes(tag)) siteData.projects[idx].tags.push(tag);
+      } else {
+        siteData.projects[idx].tags = siteData.projects[idx].tags.filter(t => t !== tag);
+      }
+    }
 
-function setProjectFilter(tag) {
-  window.projectFilter = tag;
-  const activeClass = "proj-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-[#2C3539] text-white dark:bg-white dark:text-gray-900 shadow-sm";
-  const inactiveClass = "proj-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300";
-  document.querySelectorAll('.proj-filter-btn').forEach(btn => {
-    btn.className = btn.getAttribute('data-proj-filter') === tag ? activeClass : inactiveClass;
-  });
-  renderSite();
-}
+    function setProjectFilter(tag) {
+      window.projectFilter = tag;
+      const activeClass = "proj-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-[#2C3539] text-white dark:bg-white dark:text-gray-900 shadow-sm";
+      const inactiveClass = "proj-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300";
+      document.querySelectorAll('.proj-filter-btn').forEach(btn => {
+        btn.className = btn.getAttribute('data-proj-filter') === tag ? activeClass : inactiveClass;
+      });
+      renderSite();
+    }
+
     function setCertSort(order) {
-  window.certSort = order;
-  const btnNewest = document.getElementById('cert-sort-newest');
-  const btnOldest = document.getElementById('cert-sort-oldest');
-  const activeClass = "px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-[#2C3539] text-white dark:bg-white dark:text-gray-900 shadow-sm";
-  const inactiveClass = "px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300";
+      window.certSort = order;
+      const btnNewest = document.getElementById('cert-sort-newest');
+      const btnOldest = document.getElementById('cert-sort-oldest');
+      const activeClass = "px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-[#2C3539] text-white dark:bg-white dark:text-gray-900 shadow-sm";
+      const inactiveClass = "px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300";
 
-  if (btnNewest && btnOldest) {
-    btnNewest.className = order === 'newest' ? activeClass : inactiveClass;
-    btnOldest.className = order === 'oldest' ? activeClass : inactiveClass;
-  }
-  renderSite();
-}
+      if (btnNewest && btnOldest) {
+        btnNewest.className = order === 'newest' ? activeClass : inactiveClass;
+        btnOldest.className = order === 'oldest' ? activeClass : inactiveClass;
+      }
+      renderSite();
+    }
   </script>
 </body>
 </html>
